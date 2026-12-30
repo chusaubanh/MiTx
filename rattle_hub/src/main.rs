@@ -176,28 +176,40 @@ fn main() {
         .ok()
         .and_then(|p| p.parent().map(PathBuf::from))
         .unwrap_or_else(|| env::current_dir().unwrap());
-    let hub_dir = if exe_dir.join("bridge").is_dir() {
-        exe_dir.clone()
-    } else if env::current_dir().unwrap().join("bridge").is_dir() {
-        env::current_dir().unwrap()
-    } else if env::current_dir().unwrap().join("rattle_hub").join("bridge").is_dir() {
-        env::current_dir().unwrap().join("rattle_hub")
-    } else {
-        exe_dir
+    let in_cargo_target = exe_dir
+        .file_name()
+        .is_some_and(|n| n == "release" || n == "debug")
+        && exe_dir
+            .parent()
+            .and_then(|p| p.file_name())
+            .is_some_and(|n| n == "target");
+    let (hub_dir, default_base_dir) = if exe_dir.join("bridge").is_dir() {
+        let base = exe_dir
+            .parent()
+            .map(PathBuf::from)
+            .unwrap_or_else(|| exe_dir.clone());
+        (exe_dir.clone(), base)
+    } else if in_cargo_target {
+        let hub = exe_dir
             .parent()
             .and_then(|p| p.parent())
             .map(PathBuf::from)
-            .unwrap_or(exe_dir)
+            .unwrap_or_else(|| exe_dir.clone());
+        let base = hub
+            .parent()
+            .map(PathBuf::from)
+            .unwrap_or_else(|| hub.clone());
+        (hub, base)
+    } else {
+        // Portable standalone release (e.g. MiTx.exe inside unzipped folder)
+        (exe_dir.clone(), exe_dir.clone())
     };
     let base_dir = if let Some(d) = data_dir_arg {
         d
     } else if fixtures_mode {
         hub_dir.join("tests").join("fixtures")
     } else {
-        hub_dir
-            .parent()
-            .map(PathBuf::from)
-            .unwrap_or_else(|| hub_dir.clone())
+        default_base_dir
     };
 
     let store = Arc::new(HubStore::new(base_dir, hub_dir));

@@ -1,0 +1,87 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.2.1)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rattle_hub
+
+      - name: Run unit tests
+        working-directory: rattle_hub
+        run: cargo test --locked
+
+      - name: Build release binary
+        working-directory: rattle_hub
+        run: cargo build --release --locked
+
+      - name: Package portable Windows archive
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            "${{ inputs.tag }}"
+          } else {
+            "${{ github.ref_name }}"
+          }
+          $pkgDir = "dist_pkg/MiTx"
+          New-Item -ItemType Directory -Force -Path $pkgDir | Out-Null
+          Copy-Item "rattle_hub/target/release/transcrible-hub.exe" "$pkgDir/MiTx.exe"
+          Copy-Item "rattle_hub/MCP_AGENT_GUIDE.md" "$pkgDir/MCP_AGENT_GUIDE.md"
+          Copy-Item "LICENSE" "$pkgDir/LICENSE"
+          @"
+          MiTx $tag — Private, Offline Meeting Suite for Windows
+          ======================================================
+
+          Quick Start:
+          1. Make sure FFmpeg is installed and available on PATH:
+             winget install Gyan.FFmpeg
+          2. Double-click MiTx.exe (Input/, Output/, and data/ are created right next to it).
+          3. Drag & drop any meeting audio file (.m4a, .mp3, .wav, .flac, .ogg, .mp4, .webm)
+             onto the MiTx window and click transcribe.
+
+          First run with TinyASR (~35 MB INT4) downloads models automatically into data/models/tinyasr/.
+          No Python, no Conda, no GPU, and no cloud account required.
+
+          Connect AI Assistants (MCP):
+          Open Settings & AI -> Step 2 inside MiTx for 1-click setup (Antigravity, Cursor, Claude Desktop)
+          or copy the prompt directly into your AI assistant chat. See MCP_AGENT_GUIDE.md for details.
+          "@ | Set-Content -Path "$pkgDir/QUICKSTART.txt" -Encoding UTF8
+
+          $zipName = "MiTx-$tag-windows-x64.zip"
+          Compress-Archive -Path "$pkgDir/*" -DestinationPath $zipName -Force
+          $hash = (Get-FileHash -Path $zipName -Algorithm SHA256).Hash.ToLower()
+          "$hash  $zipName" | Set-Content -Path "SHA256SUMS.txt" -Encoding UTF8
+          Write-Output "ZIP_NAME=$zipName" >> $env:GITHUB_ENV
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          name: "MiTx ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }} — Private Offline Meeting Suite for Windows"
+          generate_release_notes: true
+          files: |
+            ${{ env.ZIP_NAME }}
+            SHA256SUMS.txt

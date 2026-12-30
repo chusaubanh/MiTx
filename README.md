@@ -1,214 +1,232 @@
 <div align="center">
 
-<img src="rattle_hub/assets/favicon.svg" width="80" height="80" alt="MiTx logo" />
+<img src="rattle_hub/assets/favicon.svg" width="84" height="84" alt="MiTx — Private Offline Meeting Suite logo" />
 
 # MiTx
 
-**Sổ tay Cuộc họp thuần Native Rust cho Windows**  
-Gỡ băng tiếng Việt cục bộ · Tóm tắt & quản lý việc cần làm · Kết nối trực tiếp AI Agent qua MCP
+### Private, Offline Meeting Suite for Windows
 
-[![Rust](https://img.shields.io/badge/Rust-Native%20Desktop-18181B?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
-[![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4?style=flat-square&logo=windows&logoColor=white)](#cài-đặt--sử-dụng-nhanh)
-[![TinyASR](https://img.shields.io/badge/TinyASR-35%20MB%20INT4-F59E0B?style=flat-square)](#so-sánh-2-chế-độ-nhận-dạng)
-[![MCP](https://img.shields.io/badge/MCP-12%20Tools-10B981?style=flat-square)](#tích-hợp-trợ-lý-ai-mcp)
-[![Safety](https://img.shields.io/badge/forbid(unsafe__code)-100%25%20Safe-2563EB?style=flat-square)](#kiến-trúc--cấu-trúc-dự-án)
-[![License](https://img.shields.io/badge/License-MIT-6B7280?style=flat-square)](LICENSE)
+**Fast local speech-to-text · AI-ready meeting notes · Action-item tracker · Built-in MCP server**  
+Turn messy meeting recordings into structured notes, decisions, and follow-ups — 100% on your PC, with zero cloud uploads and zero setup friction.
+
+<p>
+  <a href="https://github.com/chusaubanh/MiTx/releases/latest">
+    <img src="https://img.shields.io/badge/Download-MiTx%20v0.2.0%20(Windows)-2563EB?style=for-the-badge&logo=windows&logoColor=white" alt="Download MiTx for Windows" />
+  </a>
+</p>
+
+<p>
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-Native%20Desktop-18181B?style=flat-square&logo=rust&logoColor=white" alt="Built with Rust" /></a>
+  <a href="#two-built-in-speech-recognition-engines"><img src="https://img.shields.io/badge/TinyASR-35%20MB%20INT4-F59E0B?style=flat-square" alt="TinyASR 35 MB INT4" /></a>
+  <a href="#ai-assistant-integration-mcp-server"><img src="https://img.shields.io/badge/MCP%20Server-12%20Tools-10B981?style=flat-square" alt="MCP Server 12 Tools" /></a>
+  <a href="#privacy--architecture"><img src="https://img.shields.io/badge/forbid(unsafe__code)-100%25%20Safe-0EA5E9?style=flat-square" alt="100% safe Rust" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6B7280?style=flat-square" alt="MIT License" /></a>
+</p>
 
 <br />
 
-<img src="docs/screenshots/meetings-light.png" alt="Giao diện MiTx — Sổ tay Cuộc họp (Light Mode)" width="100%" />
+<img src="docs/screenshots/meetings-light.png" alt="MiTx — Private Offline Meeting Notes & Transcription Desktop App for Windows" width="100%" />
 
 </div>
 
 ---
 
-## Tại sao chọn MiTx?
+## Why MiTx?
 
-**MiTx** được xây dựng dành cho **người dùng không rành kỹ thuật**: mở app, kéo thả file ghi âm vào cửa sổ, bấm gỡ băng — và đọc, sao chép hoặc nhờ trợ lý AI tóm tắt ngay trong **1 cú nhấp chuột**.
+Most meeting apps either upload private conversations to someone else's cloud, force you to wrestle with Python environments, or stop at a raw wall of text.
 
-| | Tính năng nổi bật |
+**MiTx** is a complete, **local-first meeting productivity suite** compiled to a single lightweight Windows executable. Built for everyday, non-technical users — just drag a recording onto the window and get clean, searchable meeting minutes with one-click actions to read, copy, summarize with AI, and track every commitment.
+
+### What MiTx Does — End to End
+
+| Stage | Feature |
 |---|---|
-| **Siêu nhẹ, không cần GPU** | Tích hợp sẵn [**TinyASR**](https://github.com/dkaraush/tinyasr) (INT4 Zipformer, ~35 MB) chạy **thuần Rust**, tự tải model lần đầu, không cần Python, không cần Conda hay card đồ họa rời. |
-| **Chế độ GPU chuẩn cao nhất** | Tùy chọn **PhoWhisper Large (CT2 · fp16)** cho máy có GPU NVIDIA, độ chính xác tiếng Việt tối ưu và hỗ trợ tách tên người nói. |
-| **100% cục bộ & riêng tư** | Toàn bộ file âm thanh, biên bản và danh sách việc cần làm đều lưu ngay trên máy (`Input/`, `Output/`, `data/`). Không tải dữ liệu họp lên máy chủ bên thứ ba. |
-| **Thao tác 1-click sau khi gỡ băng** | Gỡ xong tự thông báo & cập nhật ngay, kèm 4 nút hành động liền tay: **`Xem biên bản →`**, **`Copy nội dung`**, **`Nhờ AI tóm tắt`**, **`Mở file`**. |
-| **Kiểm soát hàng chờ thông minh** | Có sẵn nút **`Dừng`** từng lượt và **`Dừng tất cả`** để giải phóng hàng chờ khi cần, chặn hoàn toàn lỗi kẹt tiến trình cũ. |
-| **Trợ lý AI qua MCP** | Tích hợp **MCP Server** (STDIO & Streamable HTTP) với **12 công cụ**. Hỗ trợ gắn tự động 1-click cho **Antigravity**, **Cursor**, **Claude Desktop** hoặc 1 nút copy cho mọi AI Client khác. |
-| **Giao diện Apple Minimalist** | Hai chế độ **Sáng / Tối**, kéo-thả âm thanh 0-click, tìm kiếm xuyên biên bản, `Ctrl+K` Command Palette, Smart Radar cảnh báo việc quá hạn/treo nhiều tuần. |
+| **1. Capture** | **Zero-click drag & drop** audio import (`.m4a`, `.mp3`, `.wav`, `.flac`, `.ogg`, `.mp4`, `.webm`). Copies safely into `Input/` without ever renaming or deleting originals. |
+| **2. Transcribe** | **Offline speech-to-text** with two built-in engines: ultra-light **TinyASR (35 MB, no GPU/Python)** or **PhoWhisper Large (NVIDIA GPU, highest accuracy)**. |
+| **3. Control** | Real-time progress bars with **per-job `Stop`** and **`Stop all`** controls to instantly cancel stuck jobs and free the queue. |
+| **4. Act Immediately** | When transcription finishes, MiTx auto-refreshes, notifies you, and surfaces **4 one-click actions**: **Read Transcript →**, **Copy Text**, **Summarize with AI**, and **Open File**. |
+| **5. Remember** | **Full-text snippet search** across every transcript, **`Ctrl+K` Spotlight Command Palette**, and contextual **Pre-Meeting Briefs** when filtering by teammate. |
+| **6. Follow Through** | Built-in **Action-Item Tracker** with **Smart Radar** alerts (*Overdue by X days*, *Stale / Blocked*) and a strict status state machine. |
+| **7. Connect AI** | Native **MCP Server** (`STDIO` + `Streamable HTTP`) with **12 tools** and 1-click auto-setup for **Antigravity**, **Cursor**, and **Claude Desktop**. |
 
 ---
 
-## Giao diện ứng dụng
+## Screenshots
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/screenshots/meetings-light.png" alt="Cuộc họp — Light Mode" /><br />
-      <sub><b>Cuộc họp (Sáng)</b> — Đọc biên bản, tóm tắt AI & trích đoạn tìm kiếm</sub>
+      <img src="docs/screenshots/meetings-light.png" alt="MiTx Meeting Workspace in Light Mode" /><br />
+      <sub><b>Meetings (Light)</b> — AI summary, decisions, speaker turns & instant copy</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/screenshots/meetings-dark.png" alt="Cuộc họp — Dark Mode" /><br />
-      <sub><b>Cuộc họp (Tối)</b> — Đồng bộ toàn bộ bảng màu & control macOS</sub>
+      <img src="docs/screenshots/meetings-dark.png" alt="MiTx Meeting Workspace in Dark Mode" /><br />
+      <sub><b>Meetings (Dark)</b> — Native-feeling macOS-inspired dark palette</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/screenshots/queue-light.png" alt="Gỡ băng mới" /><br />
-      <sub><b>Gỡ băng mới</b> — Kéo-thả file, tiến độ trực tiếp, Dừng / Dọn lịch sử</sub>
+      <img src="docs/screenshots/queue-light.png" alt="MiTx Offline Transcription Queue" /><br />
+      <sub><b>Transcription Queue</b> — Drag & drop import, live progress, Stop & Clear History</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/screenshots/setup-light.png" alt="Cài đặt & Kết nối AI" /><br />
-      <sub><b>Cài đặt & AI</b> — Quét cấu hình, gắn MCP 1-click & chọn model</sub>
+      <img src="docs/screenshots/setup-light.png" alt="MiTx Hardware Diagnostics and One-Click MCP Setup" /><br />
+      <sub><b>Setup & AI (MCP)</b> — Hardware scan, 1-click AI pairing & engine picker</sub>
     </td>
   </tr>
 </table>
 
-> *Toàn bộ ảnh chụp màn hình đều sử dụng bộ dữ liệu giả lập (`--fixtures`) — không chứa nội dung cuộc họp thực tế.*
+> *All screenshots use synthetic fixture data (`--fixtures`). No real meeting recordings or transcripts are included in this repository.*
 
 ---
 
-## So sánh 2 chế độ nhận dạng
+## Two Built-in Speech Recognition Engines
 
-| Tiêu chí | TinyASR Siêu nhẹ (`tinyasr-vi-int4`) | PhoWhisper Large (`pho-whisper-large-ct2`) |
+Pick the engine that matches your computer — **MiTx** runs both offline and switches seamlessly in **Settings & AI → Step 3**.
+
+| Feature | TinyASR Lite (`tinyasr-vi-int4`) | PhoWhisper Large (`pho-whisper-large-ct2`) |
 |---|---|---|
-| **Dung lượng model** | ~35 MB (+ VAD ~2.1 MB, TinyPar ~0.8 MB) | ~3 GB (CT2) |
-| **Yêu cầu phần cứng** | Chạy mượt trên **mọi CPU**, không cần GPU | Khuyên dùng GPU NVIDIA ≥ 4 GB VRAM (CUDA) |
-| **Cài Python / Conda** | **Không cần** (thuần Rust) | Cần môi trường Python (`setup.bat`) |
-| **Tốc độ đo thực tế** *(i5-10400F, 8 luồng CPU)* | **~1.33s cho 30s audio** (~22.5× realtime) | Nhanh với CUDA `fp16` |
-| **Tách người nói** | Một luồng có mốc thời gian `[MM:SS]` | Có (hỗ trợ gán tên người nói) |
-| **Phù hợp khi** | Máy yếu, gỡ băng nhanh, dùng ngay không cài đặt | Cuộc họp dài cần độ chính xác tối đa & tách vai |
+| **Runtime** | **Pure Rust** (zero Python, zero Conda) | Optional Python bridge (`setup.bat`) |
+| **Model Download** | **~35 MB** INT4 Zipformer *(auto-downloaded on first run)* | ~3 GB (CTranslate2) |
+| **Hardware Needed** | **Any CPU** — no GPU required | NVIDIA GPU with ≥ 4 GB VRAM (CUDA) |
+| **Measured Speed** *(i5-10400F, 8 CPU threads)* | **1.33s for 30s audio** (~22.5× faster than real time) | Fast with CUDA `fp16` |
+| **Timestamps & Formatting** | `[MM:SS]` timestamps, punctuation & TinyPar paragraphs | Full sentence transcript + speaker diarization |
+| **Best For** | Weak/office PCs, instant portable use, quick drafts | High-accuracy long meetings with speaker attribution |
 
 ---
 
-## Cài đặt & Sử dụng nhanh
+## Quick Start
 
-### Yêu cầu tối thiểu
-- **Windows 10 / 11** (64-bit)
-- **FFmpeg** trong `PATH` (`winget install Gyan.FFmpeg`)
-- **Rust toolchain** (chỉ cần khi tự biên dịch từ mã nguồn)
+### Option 1: Download Portable Release (No Setup Required)
 
-### Chạy ứng dụng Desktop (`MiTx`)
+1. Download **`MiTx-v0.2.0-windows-x64.zip`** from the [**Latest Releases page**](https://github.com/chusaubanh/MiTx/releases/latest).
+2. Make sure **FFmpeg** is available on your PC:
+   ```powershell
+   winget install Gyan.FFmpeg
+   ```
+3. Unzip anywhere (for example `C:\Tools\MiTx\`) and double-click **`MiTx.exe`**.  
+   MiTx automatically creates `Input/`, `Output/`, and `data/` right beside the executable — **100% portable**.
+4. Drag & drop any recording onto the window, pick **TinyASR Lite** (the default), and click **Transcribe**.
+
+### Option 2: Build from Source
 
 ```powershell
 git clone https://github.com/chusaubanh/MiTx.git
 cd MiTx/rattle_hub
 
-# Biên dịch bản release tối ưu
+cargo test
 cargo build --release
 
-# Mở ứng dụng
-.\start_hub.bat
-# hoặc chạy trực tiếp:
+# Run MiTx using the local workspace
 .\target\release\transcrible-hub.exe
+
+# Or launch with clean demo fixtures (never touches Input/ or Output/)
+.\target\release\transcrible-hub.exe --fixtures
 ```
 
-> **Kiểm thử với dữ liệu mẫu (không đụng tới `Input/` hay `Output/` thật):**
-> ```powershell
-> .\target\release\transcrible-hub.exe --fixtures
-> ```
+### Optional: Python / GPU CLI Pipeline
 
-### Quy trình 3 bước cho người dùng mới
-1. **Kéo thả file ghi âm** (`.m4a`, `.mp3`, `.wav`, `.flac`, `.ogg`, `.mp4`, `.webm`) vào bất kỳ đâu trên cửa sổ **MiTx** — app tự sao chép vào `Input/` (không bao giờ xóa/đổi tên bản gốc).
-2. Vào **Cài đặt & AI → Bước 3**, chọn **`TinyASR Siêu nhẹ (35 MB · Không cần GPU/Python)`** (hoặc `PhoWhisper Large` nếu có GPU), bấm **Lưu thiết lập**.
-3. Quay lại **Gỡ băng mới**, bấm **`Gỡ băng`** → xong bấm **`Xem biên bản →`**, **`Copy nội dung`** hoặc **`Nhờ AI tóm tắt`**.
-
-### Pipeline CLI tùy chọn (PhoWhisper + tách người nói)
-
-Nếu muốn chạy gỡ băng qua dòng lệnh bằng Python/CUDA:
+For maximum-accuracy PhoWhisper Large with speaker diarization via CLI:
 
 ```powershell
 .\setup.bat
 .\transcribe.bat --list
-.\transcribe.bat "hop-tuan.m4a" --json
+.\transcribe.bat "weekly-sync.m4a" --json
 ```
 
 ---
 
-## Tích hợp Trợ lý AI (MCP)
+## AI Assistant Integration (MCP Server)
 
-**MiTx** mở sẵn máy chủ **Model Context Protocol (MCP)** hỗ trợ cả **STDIO** (hoạt động kể cả khi đã đóng cửa sổ app) và **Streamable HTTP** (`http://127.0.0.1:8765/mcp`).
+**MiTx** ships with a built-in **Model Context Protocol (MCP) server** supporting both **`STDIO`** *(works even when the app window is closed)* and **`Streamable HTTP`** (`http://127.0.0.1:8765/mcp`).
 
-### Cách nhanh nhất (trong app)
-Mở tab **Cài đặt & AI → Bước 2**:
-- Bấm **`Gắn tự động`** cho **Antigravity** / **Cursor** / **Claude Desktop**, **hoặc**
-- Bấm **`Copy để AI tự kết nối`** rồi dán thẳng vào khung chat của AI Agent.
+### One-Click Setup
+Open **Settings & AI → Step 2**:
+1. Click **Auto-install** next to **Antigravity**, **Cursor**, or **Claude Desktop** *(backs up your existing config before merging)*.
+2. **Or** click **Copy for AI** and paste the generated prompt directly into any MCP-compatible AI assistant chat.
 
-### Cấu hình thủ công (STDIO)
+### Manual `STDIO` Configuration
 
 ```json
 {
   "mcpServers": {
     "transcrible-hub": {
-      "command": "C:\\duong-dan\\MiTx\\rattle_hub\\target\\release\\transcrible-hub.exe",
+      "command": "C:\\path\\to\\MiTx\\MiTx.exe",
       "args": ["--stdio"]
     }
   }
 }
 ```
 
-### Danh sách 12 MCP Tools
+> *When running from a Cargo source build, point `command` to `rattle_hub\target\release\transcrible-hub.exe`.*
 
-| Nhóm | Công cụ |
+### 12 Included MCP Tools
+
+| Category | Tools |
 |---|---|
-| **Cấu hình & Gỡ băng** | `get_hardware_profile`, `configure_asr`, `list_audio_files`, `start_transcription`, `get_job_status` |
-| **Đọc & Tìm kiếm** | `list_meetings`, `get_meeting_transcript`, `search_meetings`, `list_action_items` |
-| **Ghi ngược lên UI** | `save_meeting_analysis`, `upsert_action_item`, `update_action_item_status` |
+| **Setup & Transcription** | `get_hardware_profile`, `configure_asr`, `list_audio_files`, `start_transcription`, `get_job_status` |
+| **Search & Reading** | `list_meetings`, `get_meeting_transcript`, `search_meetings`, `list_action_items` |
+| **Write-Back to UI** | `save_meeting_analysis`, `upsert_action_item`, `update_action_item_status` |
 
-Xem hướng dẫn đầy đủ cho AI Agent tại [`rattle_hub/MCP_AGENT_GUIDE.md`](rattle_hub/MCP_AGENT_GUIDE.md).
+See [`rattle_hub/MCP_AGENT_GUIDE.md`](rattle_hub/MCP_AGENT_GUIDE.md) for the full agent protocol.
 
 ---
 
-## Kiến trúc & Cấu trúc dự án
+## Privacy & Architecture
+
+- **Local-first by design:** Your audio files, transcripts, summaries, and action items stay on your disk as plain Markdown/TXT and JSON (`Input/`, `Output/`, `data/`).
+- **Non-destructive:** Original recordings in `Input/` are never renamed, overwritten, or deleted. Raw transcripts are preserved as `.raw.txt`.
+- **Memory-safe Rust:** The desktop crate is compiled with `#![forbid(unsafe_code)]` and passes **14/14 unit tests** covering path traversal protection, action-item FSM rules, MCP JSON-RPC, auto-installer merging, queue cancellation, and transcript linking.
+- **No accidental leaks:** `.gitignore` blocks `/Input/`, `/Output/`, `/data/`, `/config.json`, build targets, audio files, and downloaded AI models.
 
 ```text
 MiTx/
-├── rattle_hub/                 # Ứng dụng Desktop Native Rust (#![forbid(unsafe_code)])
+├── .github/workflows/release.yml   # Automated Windows release builds & SHA256SUMS
+├── rattle_hub/                     # Native Rust desktop suite (eframe / egui)
 │   ├── src/
-│   │   ├── main.rs             # Entry point, MCP HTTP/STDIO server, CLI flags
-│   │   ├── gui.rs              # 4 màn hình Apple Minimalist, Ctrl+K, Drag & Drop
-│   │   ├── theme.rs            # Bảng màu Light/Dark, component chuẩn macOS
-│   │   ├── asr_tiny.rs         # Engine TinyASR thuần Rust + tự tải model lần đầu
-│   │   ├── storage.rs          # Kho Markdown/JSON, hàng chờ, hủy tiến trình, Radar
-│   │   ├── mcp.rs              # 12 MCP tools (JSON-RPC 2.0)
-│   │   ├── mcp_installer.rs    # Dò & gắn tự động MCP cho AI Client
-│   │   ├── action_fsm.rs       # Máy trạng thái công việc (done chỉ mở về in_progress)
-│   │   ├── path_guard.rs       # Chống path traversal
-│   │   └── icon.rs             # Biểu tượng thương hiệu MiTx
-│   ├── assets/                 # icon.ico & favicon.svg
-│   ├── bridge/win_worker.py    # Cầu nối tùy chọn sang PhoWhisper Python/GPU
-│   ├── tests/fixtures/         # Dữ liệu mẫu sạch dùng cho chụp ảnh & kiểm thử UI
-│   ├── HARNESS.md              # Bộ tiêu chuẩn kiểm tra giao diện & UX
-│   └── MCP_AGENT_GUIDE.md      # Giao thức chuẩn cho AI Agent kết nối
-├── docs/screenshots/           # Ảnh chụp giao diện mẫu
-├── app/                        # Pipeline Python PhoWhisper + tách người nói
-├── setup.bat / transcribe.bat  # Kịch bản cài đặt & gỡ băng CLI tùy chọn
-└── LICENSE                     # MIT License
+│   │   ├── main.rs                 # Entry point, portable path resolver, MCP server
+│   │   ├── gui.rs                  # Meetings, Action Tracker, Queue, Setup, Ctrl+K
+│   │   ├── theme.rs                # Apple-inspired Light/Dark design system
+│   │   ├── asr_tiny.rs             # Pure-Rust TinyASR engine + auto model downloader
+│   │   ├── storage.rs              # Markdown/JSON store, queue cancel, Smart Radar
+│   │   ├── mcp.rs                  # 12 MCP tools (JSON-RPC 2.0)
+│   │   ├── mcp_installer.rs        # Auto-detect & merge AI client configs
+│   │   ├── action_fsm.rs           # Action status transition rules
+│   │   ├── path_guard.rs           # Path traversal guard
+│   │   └── icon.rs                 # Embedded MiTx app icon & brand mark
+│   ├── assets/                     # icon.ico & favicon.svg
+│   ├── bridge/win_worker.py        # Optional Python/CUDA PhoWhisper bridge
+│   ├── tests/fixtures/             # Clean synthetic demo dataset
+│   └── MCP_AGENT_GUIDE.md          # Standard MCP onboarding guide for AI agents
+├── docs/screenshots/               # Light & Dark UI previews
+├── app/                            # Optional PhoWhisper + diarization CLI pipeline
+└── LICENSE                         # MIT License
 ```
-
-### Bảo mật & Quy tắc dữ liệu
-- **An toàn bộ nhớ:** Toàn bộ crate `transcrible-hub` bật `#![forbid(unsafe_code)]`.
-- **Bảo toàn bản ghi gốc:** Không bao giờ xóa hoặc đổi tên file trong `Input/`; bản thô luôn được sao lưu với đuôi `.raw.txt`.
-- **Không lộ dữ liệu riêng tư:** `.gitignore` chặn sẵn `/Input/`, `/Output/`, `/data/`, `/config.json`, model nặng và file âm thanh.
 
 ---
 
-## Kiểm thử
+## FAQ
 
-```powershell
-cd rattle_hub
-cargo test
-```
+**Does MiTx work without a dedicated GPU or Python?**  
+Yes. MiTx defaults to **TinyASR Lite (`tinyasr-vi-int4`)**, a ~35 MB INT4 speech recognition model running in pure Rust on CPU. On a mid-range Intel i5-10400F, 30 seconds of audio transcribe in **~1.3 seconds**.
 
-Hiện tại gồm **14/14 unit test** bao phủ `path_guard`, `action_fsm`, `mcp`, `mcp_installer`, `asr_tiny`, `storage` (Smart Radar, dịch lỗi tiếng Việt, hủy tiến trình hàng chờ, liên kết biên bản sau gỡ băng).
+**Does MiTx upload my meeting recordings to the cloud?**  
+No. All transcription, search, and storage happen locally on your Windows machine. The only network request MiTx makes on its own is downloading the TinyASR model files from Hugging Face the first time you run TinyASR Lite.
+
+**Can I use MiTx with Claude Desktop, Cursor, or Antigravity?**  
+Yes. MiTx includes a built-in **MCP Server** with 12 tools. Open **Settings & AI → Step 2** to auto-configure detected clients in one click, or copy the prompt into any MCP-compatible assistant.
+
+**Which languages are supported?**  
+The built-in engines currently target **Vietnamese** meeting transcription (`tinyasr-vi-int4` and `PhoWhisper`). Because MiTx is built on [`dkaraush/tinyasr`](https://github.com/dkaraush/tinyasr) (75 languages), additional language models can be added easily.
 
 ---
 
-## Ghi công
+## Credits
 
-- [**dkaraush/tinyasr**](https://github.com/dkaraush/tinyasr) — Thư viện ASR thuần Rust không dependency & bộ model INT4 tiếng Việt siêu nhẹ.
-- [**VinAI PhoWhisper**](https://github.com/VinAIResearch/PhoWhisper) — Mô hình nhận dạng tiếng Việt độ chính xác cao.
-- [**eframe / egui**](https://github.com/emilk/egui) — Framework GUI thuần Rust mượt mà, nhẹ máy.
+- [**dkaraush/tinyasr**](https://github.com/dkaraush/tinyasr) — Zero-dependency pure-Rust speech recognition & INT4 models.
+- [**VinAI PhoWhisper**](https://github.com/VinAIResearch/PhoWhisper) — High-accuracy Vietnamese ASR models.
+- [**eframe / egui**](https://github.com/emilk/egui) — Lightweight native Rust GUI framework.
 
-## Giấy phép
+## License
 
-Phát hành theo giấy phép [**MIT License**](LICENSE) © 2026 [chusaubanh](https://github.com/chusaubanh).
+Released under the [**MIT License**](LICENSE) © 2026 [chusaubanh](https://github.com/chusaubanh).

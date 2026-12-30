@@ -168,6 +168,8 @@ impl HubStore {
         let input_dir = base_dir.join("Input");
         let output_dir = base_dir.join("Output");
         let _ = fs::create_dir_all(&meetings_dir);
+        let _ = fs::create_dir_all(&input_dir);
+        let _ = fs::create_dir_all(&output_dir);
         Self {
             base_dir,
             hub_dir,
@@ -357,7 +359,7 @@ impl HubStore {
                 "last_mcp_client": null,
                 "last_mcp_seen_at": null,
                 "asr_configured": false,
-                "asr_model": "pho-whisper-large-ct2",
+                "asr_model": "tinyasr-vi-int4",
                 "speakers": [],
                 "dark_mode": false
             }),
