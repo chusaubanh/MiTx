@@ -90,6 +90,7 @@ code {
   background: var(--bg-subtle);
   border: 1px solid var(--border);
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .container {
@@ -567,7 +568,10 @@ summary:focus-visible {
 
 /* Engine comparison table */
 .table-wrap {
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--bg-elevated);
@@ -619,6 +623,14 @@ td {
   align-items: start;
 }
 
+.mcp-grid > *,
+.install-grid > *,
+.tools-grid > *,
+.steps-grid > *,
+.bento-grid > * {
+  min-width: 0;
+}
+
 .mcp-heading {
   margin: 0 0 12px;
   font-size: clamp(1.85rem, 3.2vw, 2.4rem);
@@ -651,18 +663,20 @@ td {
   border-top: 0;
 }
 
-.mcp-list strong {
+.mcp-list li > strong {
   display: block;
   margin-bottom: 3px;
   font-size: 0.96rem;
 }
 
-.mcp-list span {
+.mcp-list li > span {
   font-size: 0.92rem;
   color: var(--ink-secondary);
 }
 
 .code-card {
+  min-width: 0;
+  max-width: 100%;
   border-radius: var(--radius-md);
   background: var(--code-bg);
   color: var(--code-ink);
@@ -695,6 +709,7 @@ td {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -725,10 +740,17 @@ td {
 pre {
   margin: 0;
   padding: 18px 20px;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   font-family: var(--font-mono);
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   line-height: 1.65;
+}
+
+.install-card pre {
+  font-size: 0.77rem;
+  padding: 16px 16px;
 }
 
 pre code {
@@ -737,6 +759,7 @@ pre code {
   background: transparent;
   color: inherit;
   font-size: inherit;
+  white-space: pre;
 }
 
 .tok-key {
@@ -1050,5 +1073,14 @@ details p {
   .tab-btn {
     flex: 1 1 auto;
     padding-inline: 10px;
+  }
+
+  .code-head {
+    flex-wrap: wrap;
+  }
+
+  .code-tab {
+    font-size: 0.72rem;
+    padding-inline: 8px;
   }
 }
