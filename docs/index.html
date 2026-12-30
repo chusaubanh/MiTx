@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MiTx — Private, Offline Meeting Suite for Windows</title>
+    <meta
+      name="description"
+      content="MiTx is a private, offline meeting suite for Windows written in pure Rust. Fast local speech-to-text (TinyASR 35 MB or PhoWhisper GPU), searchable meeting notes, action-item tracker, and a built-in MCP server for AI assistants."
+    />
+    <meta
+      name="keywords"
+      content="MiTx, offline meeting transcription, local speech-to-text Windows, private AI meeting notes, TinyASR, PhoWhisper, MCP server, action item tracker, Rust desktop app, Vietnamese ASR"
+    />
+    <link rel="canonical" href="https://chusaubanh.github.io/MiTx/" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MiTx — Private, Offline Meeting Suite for Windows" />
+    <meta
+      property="og:description"
+      content="Drag in any recording, transcribe offline on CPU in seconds, act in one click, and pair with Antigravity, Cursor, or Claude Desktop via MCP."
+    />
+    <meta property="og:url" content="https://chusaubanh.github.io/MiTx/" />
+    <meta
+      property="og:image"
+      content="https://chusaubanh.github.io/MiTx/screenshots/meetings-light.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MiTx — Private, Offline Meeting Suite for Windows" />
+    <meta
+      name="twitter:description"
+      content="Local-first meeting notes, ultra-light TinyASR (35 MB) speech-to-text, Smart Radar action tracker, and 12-tool MCP server in pure Rust."
+    />
+    <meta
+      name="twitter:image"
+      content="https://chusaubanh.github.io/MiTx/screenshots/meetings-light.png"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "MiTx",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Windows 10, Windows 11",
+        "softwareVersion": "0.2.0",
+        "license": "https://github.com/chusaubanh/MiTx/blob/main/LICENSE",
+        "url": "https://chusaubanh.github.io/MiTx/",
+        "downloadUrl": "https://github.com/chusaubanh/MiTx/releases/latest/download/MiTx-v0.2.0-windows-x64.zip",
+        "description": "Private, offline meeting suite for Windows in pure Rust: local speech-to-text (TinyASR 35 MB / PhoWhisper GPU), searchable meeting notes, action tracker, and built-in MCP server.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="MiTx Home">
+          <img src="favicon.svg" alt="" width="28" height="28" />
+          <span>MiTx</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#preview">Preview</a>
+          <a href="#engines">Engines</a>
+          <a href="#mcp">MCP Server</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle color theme"
+          >
+            Dark
+          </button>
+          <a
+            href="https://github.com/chusaubanh/MiTx/releases/latest"
+            class="btn btn-primary btn-sm"
+          >
+            Download for Windows
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Split Hero (4 text elements max) -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="hero-eyebrow">Open Source · Native Rust · Windows 10/11</span>
+            <h1>Private meetings.<br />Zero cloud uploads.</h1>
+            <p class="hero-sub">
+              Offline speech-to-text, searchable notes, action tracking, and a
+              built-in MCP server — in one portable Windows app.
+            </p>
+            <div class="hero-cta">
+              <a
+                href="https://github.com/chusaubanh/MiTx/releases/latest"
+                class="btn btn-primary btn-lg"
+              >
+                Download for Windows
+              </a>
+              <a href="https://github.com/chusaubanh/MiTx" class="btn btn-secondary btn-lg">
+                View on GitHub
+              </a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img
+              id="heroShot"
+              src="screenshots/meetings-light.png"
+              alt="MiTx desktop meeting workspace showing transcripts, AI summaries, and decisions"
+              width="1296"
+              height="879"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Proof strip -->
+      <section class="proof-strip" aria-label="Key benchmarks">
+        <div class="container proof-grid">
+          <div class="proof-item">
+            <span class="proof-value">3.1 MB</span>
+            <span class="proof-label">Portable Windows release archive</span>
+          </div>
+          <div class="proof-item">
+            <span class="proof-value">22.5×</span>
+            <span class="proof-label">Faster than real time on CPU (TinyASR)</span>
+          </div>
+          <div class="proof-item">
+            <span class="proof-value">12 tools</span>
+            <span class="proof-label">Built-in MCP server (STDIO &amp; HTTP)</span>
+          </div>
+          <div class="proof-item">
+            <span class="proof-value">100% local</span>
+            <span class="proof-label">Audio &amp; notes stay on your PC</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5-cell Asymmetric Bento Grid -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">Complete Meeting Workflow</span>
+            <h2>Built for everyday people, not just engineers.</h2>
+            <p>
+              Drop a recording onto the window, get clean text in seconds, and
+              turn decisions into follow-ups without touching a terminal.
+            </p>
+          </div>
+          <div class="bento-grid">
+            <article class="bento-card bento-7">
+              <span class="bento-tag">Offline Transcription</span>
+              <h3>Two engines built in: ultra-light CPU or full GPU accuracy</h3>
+              <p>
+                Run <strong>TinyASR Lite</strong> (~35 MB INT4 Zipformer) in pure
+                Rust with zero Python or GPU required. Switch to
+                <strong>PhoWhisper Large</strong> whenever you want CUDA fp16
+                accuracy and speaker attribution.
+              </p>
+              <div class="bento-meta">
+                <span class="chip">m4a</span>
+                <span class="chip">mp3</span>
+                <span class="chip">wav</span>
+                <span class="chip">flac</span>
+                <span class="chip">ogg</span>
+                <span class="chip">mp4</span>
+                <span class="chip">webm</span>
+              </div>
+            </article>
+
+            <article class="bento-card bento-5">
+              <span class="bento-tag">One-Click Actions</span>
+              <h3>Never stuck staring at 100%</h3>
+              <p>
+                The moment a job finishes, MiTx refreshes your list and shows
+                four instant buttons: <strong>Read Transcript</strong>,
+                <strong>Copy Text</strong>, <strong>Summarize with AI</strong>,
+                and <strong>Open File</strong>.
+              </p>
+              <div class="bento-meta">
+                <span class="chip">Auto-refresh</span>
+                <span class="chip">Stop / Stop all</span>
+              </div>
+            </article>
+
+            <article class="bento-card bento-4">
+              <span class="bento-tag">Smart Memory</span>
+              <h3>Search every word &amp; brief before calls</h3>
+              <p>
+                Full-text snippet search spans every saved transcript, paired
+                with a <code>Ctrl+K</code> command palette and contextual
+                Pre-Meeting Briefs per teammate.
+              </p>
+            </article>
+
+            <article class="bento-card bento-4">
+              <span class="bento-tag">Action Tracker</span>
+              <h3>Catch overdue commitments early</h3>
+              <p>
+                Track owners, due dates, and meeting links. Smart Radar flags
+                overdue items and work carried across weeks so nothing quietly
+                slips.
+              </p>
+            </article>
+
+            <article class="bento-card bento-4">
+              <span class="bento-tag">Local-First Safety</span>
+              <h3>Non-destructive &amp; memory safe</h3>
+              <p>
+                Original files in <code>Input/</code> are never deleted or
+                renamed. Compiled with <code>#![forbid(unsafe_code)]</code> and
+                plain TXT/JSON storage you always own.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive App Preview -->
+      <section class="section section-alt" id="preview">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">Interface Preview</span>
+            <h2>Calm, focused desktop design.</h2>
+            <p>
+              Switch between screens below. All previews use clean synthetic
+              fixture data (<code>--fixtures</code>) with zero private content.
+            </p>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="MiTx screens">
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              aria-selected="true"
+              data-src="screenshots/meetings-light.png"
+              data-alt="MiTx Meetings workspace in Light Mode"
+              data-caption="Meetings (Light): AI summary, decisions, speaker turns, and 1-click Copy Transcript."
+            >
+              Meetings · Light
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+              data-src="screenshots/meetings-dark.png"
+              data-alt="MiTx Meetings workspace in Dark Mode"
+              data-caption="Meetings (Dark): Unified macOS-inspired dark palette across cards, pills, and inputs."
+            >
+              Meetings · Dark
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+              data-src="screenshots/queue-light.png"
+              data-alt="MiTx offline transcription queue with Stop controls"
+              data-caption="Queue: Drag & drop audio import, live progress bars, per-job Stop, Stop all, and Clear History."
+            >
+              Queue
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+              data-src="screenshots/setup-light.png"
+              data-alt="MiTx hardware scan and 1-click MCP setup"
+              data-caption="Setup & AI: Hardware diagnostics, 1-click MCP pairing, and instant recognition-engine switching."
+            >
+              Setup &amp; AI
+            </button>
+          </div>
+
+          <div class="showcase-frame">
+            <img
+              id="showcaseImg"
+              src="screenshots/meetings-light.png"
+              alt="MiTx Meetings workspace in Light Mode"
+              width="1296"
+              height="879"
+            />
+          </div>
+          <p class="showcase-caption" id="showcaseCaption">
+            Meetings (Light): AI summary, decisions, speaker turns, and 1-click
+            Copy Transcript.
+          </p>
+        </div>
+      </section>
+
+      <!-- Engine Comparison -->
+      <section class="section" id="engines">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">Recognition Engines</span>
+            <h2>Fast on laptops. Accurate on GPUs.</h2>
+            <p>
+              Both engines store transcripts locally in <code>Output/</code> and
+              keep raw backups as <code>.raw.txt</code>.
+            </p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>TinyASR Lite (default)</th>
+                  <th>PhoWhisper Large (optional)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Runtime</td>
+                  <td>Pure Rust — zero Python or Conda</td>
+                  <td>Local Python bridge (<code>setup.bat</code>)</td>
+                </tr>
+                <tr>
+                  <td>Model download</td>
+                  <td>~35 MB INT4 Zipformer (auto on first run)</td>
+                  <td>~3 GB CTranslate2 weights</td>
+                </tr>
+                <tr>
+                  <td>Hardware</td>
+                  <td>Any Windows CPU (no GPU needed)</td>
+                  <td>NVIDIA GPU ≥ 4 GB VRAM (CUDA)</td>
+                </tr>
+                <tr>
+                  <td>Measured speed</td>
+                  <td>1.33s for 30s audio (i5-10400F, 8 threads)</td>
+                  <td>Fast GPU fp16 batching</td>
+                </tr>
+                <tr>
+                  <td>Output format</td>
+                  <td><code>[MM:SS]</code> timestamps &amp; TinyPar paragraphs</td>
+                  <td>Full transcript + speaker diarization</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- MCP Integration -->
+      <section class="section section-alt" id="mcp">
+        <div class="container mcp-grid">
+          <div>
+            <span class="section-kicker">AI Assistant Integration</span>
+            <h2 style="margin: 0 0 12px; font-size: clamp(1.85rem, 3.2vw, 2.4rem); font-weight: 720; letter-spacing: -0.03em; line-height: 1.12;">
+              Pair with your AI assistant in one click.
+            </h2>
+            <p style="margin: 0 0 28px; color: var(--ink-secondary); font-size: 1.02rem;">
+              MiTx exposes a built-in Model Context Protocol (MCP) server over
+              both <code>STDIO</code> and local <code>Streamable HTTP</code> so
+              your AI can read meetings, extract decisions, and write summaries
+              back into the app.
+            </p>
+            <ul class="mcp-list">
+              <li>
+                <strong>1-click auto-install</strong>
+                <span>Detects Antigravity, Cursor, and Claude Desktop, backs up existing config, and merges cleanly.</span>
+              </li>
+              <li>
+                <strong>Works even when MiTx is closed</strong>
+                <span><code>STDIO</code> mode runs directly through <code>MiTx.exe --stdio</code> with zero background daemon.</span>
+              </li>
+              <li>
+                <strong>12 structured MCP tools</strong>
+                <span>Hardware diagnostics, queue control, full-text search, transcript reading, analysis write-back, and action-item updates.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="code-card">
+            <div class="code-head">
+              <span>mcp_config.json (STDIO)</span>
+              <button type="button" class="copy-btn" id="copyMcpBtn">Copy JSON</button>
+            </div>
+            <pre id="mcpSnippet"><code>{
+  <span class="tok-key">"mcpServers"</span>: {
+    <span class="tok-key">"transcrible-hub"</span>: {
+      <span class="tok-key">"command"</span>: <span class="tok-str">"C:\\path\\to\\MiTx\\MiTx.exe"</span>,
+      <span class="tok-key">"args"</span>: [<span class="tok-str">"--stdio"</span>]
+    }
+  }
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">FAQ</span>
+            <h2>Common questions.</h2>
+          </div>
+          <div class="faq-list">
+            <details open>
+              <summary>Does MiTx work without a GPU or Python installed?</summary>
+              <p>
+                Yes. MiTx defaults to TinyASR Lite (a ~35 MB INT4 speech model
+                running directly in Rust on CPU). Unzip the portable release,
+                ensure FFmpeg is installed (<code>winget install Gyan.FFmpeg</code>),
+                and double-click <code>MiTx.exe</code>.
+              </p>
+            </details>
+            <details>
+              <summary>Does MiTx upload my meeting recordings to the cloud?</summary>
+              <p>
+                No. Audio files, transcripts, summaries, and action items stay
+                on your local drive inside <code>Input/</code>,
+                <code>Output/</code>, and <code>data/</code>. The only automatic
+                download is fetching the TinyASR model files from Hugging Face
+                the first time you run TinyASR Lite.
+              </p>
+            </details>
+            <details>
+              <summary>Which AI assistants work with the built-in MCP server?</summary>
+              <p>
+                Any MCP-compatible client works. MiTx detects and configures
+                Antigravity, Cursor, and Claude Desktop automatically, and gives
+                you a 1-click prompt for other tools such as VS Code, Windsurf,
+                or Claude Code.
+              </p>
+            </details>
+            <details>
+              <summary>Which languages are supported right now?</summary>
+              <p>
+                Built-in defaults currently focus on Vietnamese meetings
+                (<code>tinyasr-vi-int4</code> and <code>PhoWhisper Large</code>).
+                Because TinyASR supports 75 languages, additional quantized
+                models can be added cleanly.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom CTA Band -->
+      <section class="cta-band">
+        <div class="container cta-inner">
+          <div>
+            <h2>Ready for calmer, private meetings?</h2>
+            <p>
+              Download the portable Windows build — 3.1 MB, MIT licensed, no
+              account required.
+            </p>
+          </div>
+          <div class="hero-cta">
+            <a
+              href="https://github.com/chusaubanh/MiTx/releases/latest"
+              class="btn btn-primary btn-lg"
+            >
+              Download for Windows
+            </a>
+            <a
+              href="https://github.com/chusaubanh/MiTx/blob/main/rattle_hub/MCP_AGENT_GUIDE.md"
+              class="btn btn-secondary btn-lg"
+            >
+              Read MCP Guide
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>MiTx v0.2.0 · Built in Rust with egui &amp; TinyASR · MIT License</span>
+        <div class="footer-links">
+          <a href="https://github.com/chusaubanh/MiTx">GitHub</a>
+          <a href="https://github.com/chusaubanh/MiTx/releases">Releases</a>
+          <a href="https://github.com/chusaubanh/MiTx/blob/main/LICENSE">License</a>
+          <a href="https://github.com/chusaubanh/MiTx/issues">Issues</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var themeBtn = document.getElementById("themeToggle");
+        var heroShot = document.getElementById("heroShot");
+
+        function applyTheme(mode) {
+          root.setAttribute("data-theme", mode);
+          themeBtn.textContent = mode === "dark" ? "Light" : "Dark";
+          heroShot.src =
+            mode === "dark"
+              ? "screenshots/meetings-dark.png"
+              : "screenshots/meetings-light.png";
+          try {
+            localStorage.setItem("mitx-theme", mode);
+          } catch (e) {}
+        }
+
+        var saved = null;
+        try {
+          saved = localStorage.getItem("mitx-theme");
+        } catch (e) {}
+        if (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          saved = "dark";
+        }
+        applyTheme(saved === "dark" ? "dark" : "light");
+
+        themeBtn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          applyTheme(next);
+        });
+
+        // 4-tab App Showcase
+        var tabs = document.querySelectorAll(".tab-btn");
+        var showcaseImg = document.getElementById("showcaseImg");
+        var showcaseCaption = document.getElementById("showcaseCaption");
+        tabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            tabs.forEach(function (t) {
+              t.setAttribute("aria-selected", "false");
+            });
+            tab.setAttribute("aria-selected", "true");
+            showcaseImg.src = tab.getAttribute("data-src");
+            showcaseImg.alt = tab.getAttribute("data-alt");
+            showcaseCaption.textContent = tab.getAttribute("data-caption");
+          });
+        });
+
+        // Copy MCP JSON
+        var copyBtn = document.getElementById("copyMcpBtn");
+        var mcpSnippet = document.getElementById("mcpSnippet");
+        copyBtn.addEventListener("click", function () {
+          var text = mcpSnippet.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copyBtn.textContent = "Copied";
+              setTimeout(function () {
+                copyBtn.textContent = "Copy JSON";
+              }, 1600);
+            });
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

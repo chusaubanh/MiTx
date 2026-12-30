@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chusaubanh.github.io/MiTx/sitemap.xml

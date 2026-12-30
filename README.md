@@ -10,6 +10,9 @@
 Turn messy meeting recordings into structured notes, decisions, and follow-ups — 100% on your PC, with zero cloud uploads and zero setup friction.
 
 <p>
+  <a href="https://chusaubanh.github.io/MiTx/">
+    <img src="https://img.shields.io/badge/Website-chusaubanh.github.io%2FMiTx-18181B?style=for-the-badge&logo=githubpages&logoColor=white" alt="Visit MiTx Website" />
+  </a>
   <a href="https://github.com/chusaubanh/MiTx/releases/latest">
     <img src="https://img.shields.io/badge/Download-MiTx%20v0.2.0%20(Windows)-2563EB?style=for-the-badge&logo=windows&logoColor=white" alt="Download MiTx for Windows" />
   </a>
