@@ -35,7 +35,8 @@
       name="twitter:image"
       content="https://chusaubanh.github.io/MiTx/screenshots/meetings-light.png"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="preload" as="image" href="screenshots/meetings-light.webp" fetchpriority="high" />
+    <style>:root{--bg:#fafafa;--bg-elevated:#ffffff;--bg-subtle:#f2f3f5;--nav-bg:rgba(250,250,250,0.86);--border:#e5e7eb;--border-strong:#d1d5db;--ink:#18181b;--ink-secondary:#4b5563;--ink-muted:#6b7280;--accent:#0a66ff;--accent-hover:#0052d9;--accent-soft:rgba(10,102,255,0.08);--accent-ink:#ffffff;--shadow-sm:0 1px 2px rgba(24,24,27,0.05);--shadow-lg:0 22px 54px rgba(24,24,27,0.1),0 4px 12px rgba(24,24,27,0.04);--code-bg:#111318;--code-ink:#e5e7eb;--code-muted:#9ca3af;--code-key:#93c5fd;--code-str:#86efac;--radius-sm:10px;--radius-md:16px;--radius-lg:18px;--max-w:1180px;--font-sans:"Segoe UI Variable",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--font-mono:"Cascadia Code","JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace} [data-theme="dark"]{--bg:#0e0f12;--bg-elevated:#16181d;--bg-subtle:#1d2027;--nav-bg:rgba(14,15,18,0.88);--border:#262a33;--border-strong:#363c49;--ink:#f4f4f5;--ink-secondary:#b4bcc9;--ink-muted:#8b94a3;--accent:#3b82f6;--accent-hover:#2563eb;--accent-soft:rgba(59,130,246,0.14);--accent-ink:#ffffff;--shadow-sm:0 1px 2px rgba(0,0,0,0.35);--shadow-lg:0 26px 60px rgba(0,0,0,0.52),0 0 0 1px rgba(255,255,255,0.05);--code-bg:#0b0c0f} *,*::before,*::after{box-sizing:border-box} html{scroll-behavior:smooth;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility} body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);line-height:1.6;overflow-x:hidden;transition:background-color 0.2s ease,color 0.2s ease} img{display:block;max-width:100%;height:auto} a{color:inherit;text-decoration:none} code{font-family:var(--font-mono);font-size:0.86em;padding:2px 6px;border-radius:6px;background:var(--bg-subtle);border:1px solid var(--border);color:var(--ink);white-space:nowrap} .container{width:100%;max-width:var(--max-w);margin-inline:auto;padding-inline:24px} .site-header{position:sticky;top:0;z-index:50;height:64px;background:var(--nav-bg);border-bottom:1px solid var(--border);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px)} @media (prefers-reduced-transparency:reduce){.site-header{background:var(--bg-elevated);backdrop-filter:none;-webkit-backdrop-filter:none} } .nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px} .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;letter-spacing:-0.02em;white-space:nowrap} .brand img{width:28px;height:28px;border-radius:7px} .nav-links{display:flex;align-items:center;gap:22px} .nav-links a{font-size:0.9rem;font-weight:500;color:var(--ink-secondary);white-space:nowrap;transition:color 0.15s ease} .nav-links a:hover{color:var(--ink)} .nav-actions{display:flex;align-items:center;gap:10px} .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding-inline:18px;border-radius:var(--radius-sm);font-family:inherit;font-size:0.9rem;font-weight:600;line-height:1;white-space:nowrap;border:1px solid transparent;cursor:pointer;transition:background-color 0.15s ease,border-color 0.15s ease,transform 0.1s ease,color 0.15s ease} .btn:active{transform:scale(0.98)} .btn:focus-visible,.tab-btn:focus-visible,.code-tab:focus-visible,.theme-toggle:focus-visible,.copy-btn:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .btn-primary{background:var(--accent);color:var(--accent-ink)} .btn-primary:hover{background:var(--accent-hover)} .btn-secondary{background:var(--bg-elevated);color:var(--ink);border-color:var(--border-strong);box-shadow:var(--shadow-sm)} .btn-secondary:hover{background:var(--bg-subtle)} .btn-lg{height:46px;padding-inline:22px;font-size:0.95rem} .btn-sm{height:36px;padding-inline:14px;font-size:0.85rem} .theme-toggle{height:36px;min-width:52px;padding-inline:12px;border-radius:var(--radius-sm);background:var(--bg-elevated);border:1px solid var(--border);color:var(--ink-secondary);font-family:inherit;font-size:0.82rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:color 0.15s ease,background-color 0.15s ease} .theme-toggle:hover{color:var(--ink);background:var(--bg-subtle)} .hero{min-height:min(86dvh,760px);display:flex;align-items:center;padding:5.25rem 0 4rem} .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:48px;align-items:center} .hero-eyebrow{display:inline-block;margin-bottom:14px;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent)} .hero h1{margin:0 0 18px;font-size:clamp(2.4rem,4.6vw,3.85rem);font-weight:750;line-height:1.05;letter-spacing:-0.04em} .hero-sub{margin:0 0 28px;max-width:44ch;font-size:1.12rem;line-height:1.58;color:var(--ink-secondary)} .hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center} .hero-visual,.showcase-frame{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);background:var(--bg-elevated);box-shadow:var(--shadow-lg)} .hero-visual img,.showcase-frame img{width:100%;height:auto;display:block} .proof-strip{border-block:1px solid var(--border);background:var(--bg-elevated);padding:28px 0} .proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px} .proof-item{display:flex;flex-direction:column;gap:2px} .proof-value{font-family:var(--font-mono);font-size:1.45rem;font-weight:700;letter-spacing:-0.03em;color:var(--ink)} .proof-label{font-size:0.875rem;color:var(--ink-muted)} .section{padding:84px 0} .section-alt{background:var(--bg-elevated);border-block:1px solid var(--border)} .section-head{max-width:660px;margin-bottom:42px} .section-kicker{display:block;margin-bottom:10px;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent)} .section-head h2{margin:0 0 12px;font-size:clamp(1.85rem,3.2vw,2.45rem);font-weight:720;line-height:1.12;letter-spacing:-0.03em} .section-head p{margin:0;color:var(--ink-secondary);font-size:1.03rem} .steps-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px} .step-card{border:1px solid var(--border);border-radius:var(--radius-md);padding:24px;background:var(--bg-elevated);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px} .step-num{font-family:var(--font-mono);font-size:0.82rem;font-weight:700;color:var(--accent)} .step-card h3{margin:2px 0 0;font-size:1.08rem;font-weight:700;letter-spacing:-0.01em} .step-card p{margin:0;font-size:0.92rem;color:var(--ink-secondary)} .tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border);margin-bottom:22px} .tab-btn{height:36px;padding-inline:15px;border:0;border-radius:9px;background:transparent;color:var(--ink-secondary);font-family:inherit;font-size:0.86rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:background-color 0.15s ease,color 0.15s ease,box-shadow 0.15s ease} .tab-btn[aria-selected="true"]{background:var(--bg-elevated);color:var(--ink);box-shadow:var(--shadow-sm)} .callout-strip{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px} .callout-item{padding:16px 18px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg)} .callout-item strong{display:block;margin-bottom:4px;font-size:0.92rem;color:var(--ink)} .callout-item span{display:block;font-size:0.87rem;color:var(--ink-secondary);line-height:1.5} .bento-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px} .bento-card{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-md);padding:28px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-sm);transition:border-color 0.2s ease,transform 0.2s ease} .bento-card:hover{border-color:var(--border-strong);transform:translateY(-2px)} .bento-7{grid-column:span 7} .bento-5{grid-column:span 5} .bento-4{grid-column:span 4} .bento-tag{align-self:flex-start;padding:4px 10px;border-radius:999px;font-size:0.74rem;font-weight:600;color:var(--accent);background:var(--accent-soft)} .bento-card h3{margin:4px 0 0;font-size:1.22rem;font-weight:700;letter-spacing:-0.02em} .bento-card p{margin:0;color:var(--ink-secondary);font-size:0.95rem} .bento-meta{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:8px;font-family:var(--font-mono);font-size:0.78rem} .chip{padding:4px 10px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--border);color:var(--ink-secondary)} .table-wrap{max-width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--bg-elevated);box-shadow:var(--shadow-sm)} table{width:100%;border-collapse:collapse;font-size:0.94rem} th,td{padding:15px 20px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top} tbody tr:last-child td{border-bottom:0} th{font-size:0.8rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-muted);background:var(--bg-subtle)} td:first-child{font-weight:600;color:var(--ink);white-space:nowrap} td{color:var(--ink-secondary)} .mcp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:start} .mcp-grid>*,.install-grid>*,.tools-grid>*,.steps-grid>*,.bento-grid>*{min-width:0} .mcp-heading{margin:0 0 12px;font-size:clamp(1.85rem,3.2vw,2.4rem);font-weight:720;letter-spacing:-0.03em;line-height:1.12} .mcp-intro{margin:0 0 24px;color:var(--ink-secondary);font-size:1.02rem} .mcp-list{margin:0;padding:0;list-style:none;display:grid;gap:14px} .mcp-list li{padding-top:14px;border-top:1px solid var(--border)} .mcp-list li:first-child{padding-top:0;border-top:0} .mcp-list li>strong{display:block;margin-bottom:3px;font-size:0.96rem} .mcp-list li>span{font-size:0.92rem;color:var(--ink-secondary)} .code-card{min-width:0;max-width:100%;border-radius:var(--radius-md);background:var(--code-bg);color:var(--code-ink);border:1px solid rgba(255,255,255,0.08);overflow:hidden;box-shadow:var(--shadow-lg)} .code-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.08)} .code-tabs{display:inline-flex;gap:4px} .code-tab{height:28px;padding-inline:10px;border-radius:7px;border:0;background:transparent;color:var(--code-muted);font-family:var(--font-mono);font-size:0.78rem;font-weight:600;white-space:nowrap;cursor:pointer} .code-tab[aria-selected="true"]{background:rgba(255,255,255,0.12);color:#f4f4f5} .copy-btn{height:28px;padding-inline:11px;border-radius:7px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);color:#f4f4f5;font-family:inherit;font-size:0.76rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:background-color 0.15s ease} .copy-btn:hover{background:rgba(255,255,255,0.14)} pre{margin:0;padding:18px 20px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;font-family:var(--font-mono);font-size:0.82rem;line-height:1.65} .install-card pre{font-size:0.77rem;padding:16px 16px} pre code{padding:0;border:0;background:transparent;color:inherit;font-size:inherit;white-space:pre} .tok-key{color:var(--code-key)} .tok-str{color:var(--code-str)} .tok-comment{color:var(--code-muted)} .tools-grid{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px} .tool-group{border:1px solid var(--border);border-radius:var(--radius-md);padding:22px;background:var(--bg)} .tool-group h3{margin:0 0 12px;font-size:0.95rem;font-weight:700;color:var(--ink)} .tool-group ul{margin:0;padding:0;list-style:none;display:grid;gap:8px} .tool-group li{font-size:0.86rem;color:var(--ink-secondary)} .tool-group code{font-size:0.8rem;margin-right:4px} .prompt-card{margin-top:22px;padding:20px 22px;border-radius:var(--radius-md);border:1px solid var(--border);background:var(--accent-soft);display:flex;align-items:flex-start;justify-content:space-between;gap:20px} .prompt-card strong{display:block;margin-bottom:4px;font-size:0.82rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--accent)} .prompt-card p{margin:0;font-size:0.94rem;color:var(--ink);max-width:72ch} .prompt-card .btn{flex-shrink:0} .install-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px} .install-card{border:1px solid var(--border);border-radius:var(--radius-md);padding:26px;background:var(--bg-elevated);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:14px} .install-card h3{margin:0;font-size:1.2rem;font-weight:700;letter-spacing:-0.02em} .install-steps{margin:0;padding-left:20px;color:var(--ink-secondary);font-size:0.94rem;display:grid;gap:8px} .folder-map{margin-top:20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px} .folder-item{padding:16px 18px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-elevated)} .folder-item code{font-weight:700;display:inline-block;margin-bottom:6px} .folder-item p{margin:0;font-size:0.86rem;color:var(--ink-secondary)} .faq-list{max-width:780px;border-top:1px solid var(--border)} details{border-bottom:1px solid var(--border);padding:18px 0} summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:1.02rem;font-weight:650;cursor:pointer;color:var(--ink)} summary::-webkit-details-marker{display:none} summary::after{content:"+";font-size:1.3rem;font-weight:400;color:var(--ink-muted)} details[open] summary::after{content:"−"} details p{margin:12px 0 0;max-width:68ch;color:var(--ink-secondary);font-size:0.95rem} .cta-band{padding:84px 0;border-top:1px solid var(--border);background:var(--bg-elevated)} .cta-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap} .cta-inner h2{margin:0 0 8px;font-size:clamp(1.7rem,3vw,2.25rem);font-weight:720;letter-spacing:-0.03em} .cta-inner p{margin:0;color:var(--ink-secondary);max-width:52ch} .site-footer{border-top:1px solid var(--border);padding:28px 0;font-size:0.875rem;color:var(--ink-muted)} .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap} .footer-links{display:flex;gap:20px} .footer-links a:hover{color:var(--ink)} @media (max-width:1023px){.nav-links{display:none} .hero{min-height:auto;padding:3.5rem 0 3rem} .hero-grid,.mcp-grid,.install-grid{grid-template-columns:1fr;gap:28px} .steps-grid,.folder-map{grid-template-columns:repeat(2,minmax(0,1fr))} .tools-grid,.callout-strip{grid-template-columns:1fr} .bento-7,.bento-5,.bento-4{grid-column:span 12} } @media (max-width:640px){.container{padding-inline:18px} .proof-grid,.steps-grid,.folder-map{grid-template-columns:1fr} .section{padding:60px 0} .nav-actions .btn-sm{display:none} .hero h1{font-size:2.15rem} .prompt-card{flex-direction:column} .tabs{width:100%} .tab-btn{flex:1 1 auto;padding-inline:10px} .code-head{flex-wrap:wrap} .code-tab{font-size:0.72rem;padding-inline:8px} }</style>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -127,7 +128,9 @@
           <div class="hero-visual">
             <img
               id="heroShot"
-              src="screenshots/meetings-light.png"
+              fetchpriority="high"
+              decoding="async"
+              src="screenshots/meetings-light.webp"
               alt="MiTx desktop meeting workspace showing transcripts, AI summaries, and decisions"
               width="1280"
               height="870"
@@ -245,7 +248,9 @@
           <div class="showcase-frame">
             <img
               id="showcaseImg"
-              src="screenshots/meetings-light.png"
+              loading="lazy"
+              decoding="async"
+              src="screenshots/meetings-light.webp"
               alt="MiTx Meetings workspace in Light Mode"
               width="1280"
               height="870"
@@ -837,7 +842,7 @@ cargo test &amp;&amp; cargo build --release
         var TOUR_DATA = {
           en: {
             "meetings-light": {
-              src: "screenshots/meetings-light.png",
+              src: "screenshots/meetings-light.webp",
               alt: "MiTx Meetings workspace in Light Mode",
               items: [
                 ["AI summary card", "Structured summary, key decisions, and risks written back by your AI assistant over MCP."],
@@ -846,7 +851,7 @@ cargo test &amp;&amp; cargo build --release
               ]
             },
             "meetings-dark": {
-              src: "screenshots/meetings-dark.png",
+              src: "screenshots/meetings-dark.webp",
               alt: "MiTx Meetings workspace in Dark Mode",
               items: [
                 ["Unified dark palette", "Every surface, pill, input, and border adapts cleanly to Dark Mode — no jarring white text boxes."],
@@ -855,7 +860,7 @@ cargo test &amp;&amp; cargo build --release
               ]
             },
             "actions-light": {
-              src: "screenshots/actions-light.png",
+              src: "screenshots/actions-light.webp",
               alt: "MiTx Action Items and Smart Radar screen",
               items: [
                 ["Smart Radar alerts", "Automatically highlights overdue commitments and tasks carried across multiple weeks."],
@@ -864,7 +869,7 @@ cargo test &amp;&amp; cargo build --release
               ]
             },
             "queue-light": {
-              src: "screenshots/queue-light.png",
+              src: "screenshots/queue-light.webp",
               alt: "MiTx offline transcription queue with Stop controls",
               items: [
                 ["Drag & drop anywhere", "Drop audio files onto the window; MiTx copies safely into Input/ without modifying originals."],
@@ -873,7 +878,7 @@ cargo test &amp;&amp; cargo build --release
               ]
             },
             "setup-light": {
-              src: "screenshots/setup-light.png",
+              src: "screenshots/setup-light.webp",
               alt: "MiTx hardware diagnostics and 1-click MCP setup",
               items: [
                 ["Automatic hardware scan", "Reads OS, CPU threads, RAM, NVIDIA CUDA VRAM, and FFmpeg availability on launch."],
@@ -884,7 +889,7 @@ cargo test &amp;&amp; cargo build --release
           },
           vi: {
             "meetings-light": {
-              src: "screenshots/meetings-light.png",
+              src: "screenshots/meetings-light.webp",
               alt: "Màn hình Cuộc họp MiTx ở chế độ Sáng",
               items: [
                 ["Thẻ tóm tắt AI", "Tóm tắt, quyết định chính và vướng mắc do trợ lý AI ghi ngược qua MCP."],
@@ -893,7 +898,7 @@ cargo test &amp;&amp; cargo build --release
               ]
             },
             "meetings-dark": {
-              src: "screenshots/meetings-dark.png",
+              src: "screenshots/meetings-dark.webp",
               alt: "Màn hình Cuộc họp MiTx ở chế độ Tối",
               items: [
                 ["Giao diện tối đồng bộ", "Toàn bộ thẻ, nút, ô nhập liệu và đường viền đồng nhất trong Dark Mode."],
@@ -902,7 +907,7 @@ cargo test &amp;&amp; cargo build --release
               ]
             },
             "actions-light": {
-              src: "screenshots/actions-light.png",
+              src: "screenshots/actions-light.webp",
               alt: "Màn hình Việc cần làm và Smart Radar",
               items: [
                 ["Cảnh báo Smart Radar", "Tự gắn nhãn việc quá hạn hoặc treo nhiều tuần để kịp xử lý."],
@@ -911,7 +916,7 @@ cargo test &amp;&amp; cargo build --release
               ]
             },
             "queue-light": {
-              src: "screenshots/queue-light.png",
+              src: "screenshots/queue-light.webp",
               alt: "Hàng chờ gỡ băng ngoại tuyến với nút Dừng",
               items: [
                 ["Kéo thả mọi nơi", "Thả file ghi âm vào cửa sổ; MiTx tự chép vào Input/ và giữ nguyên bản gốc."],
@@ -920,7 +925,7 @@ cargo test &amp;&amp; cargo build --release
               ]
             },
             "setup-light": {
-              src: "screenshots/setup-light.png",
+              src: "screenshots/setup-light.webp",
               alt: "Kiểm tra cấu hình và gắn MCP 1-click",
               items: [
                 ["Tự quét phần cứng", "Đọc hệ điều hành, CPU, RAM, VRAM CUDA và trạng thái FFmpeg khi mở app."],
@@ -971,8 +976,8 @@ cargo test &amp;&amp; cargo build --release
           updateThemeLabel();
           heroShot.src =
             mode === "dark"
-              ? "screenshots/meetings-dark.png"
-              : "screenshots/meetings-light.png";
+              ? "screenshots/meetings-dark.webp"
+              : "screenshots/meetings-light.webp";
           try {
             localStorage.setItem("mitx-theme", mode);
           } catch (e) {}
@@ -1057,6 +1062,28 @@ cargo test &amp;&amp; cargo build --release
               }, 1600);
             });
           });
+        });
+        // Idle prefetch remaining tour & dark-mode WebP assets for instant switching
+        window.addEventListener("load", function () {
+          var urls = [
+            "screenshots/meetings-light.webp",
+            "screenshots/meetings-dark.webp",
+            "screenshots/actions-light.webp",
+            "screenshots/queue-light.webp",
+            "screenshots/setup-light.webp"
+          ];
+          var run = function () {
+            urls.forEach(function (u) {
+              var im = new Image();
+              im.decoding = "async";
+              im.src = u;
+            });
+          };
+          if (window.requestIdleCallback) {
+            requestIdleCallback(run, { timeout: 1500 });
+          } else {
+            setTimeout(run, 700);
+          }
         });
       })();
     </script>
