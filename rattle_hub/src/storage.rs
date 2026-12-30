@@ -361,7 +361,8 @@ impl HubStore {
                 "asr_configured": false,
                 "asr_model": "tinyasr-vi-int4",
                 "speakers": [],
-                "dark_mode": false
+                "dark_mode": false,
+                "language": "en"
             }),
         )
     }

@@ -2,6 +2,7 @@
 //! Light Mode mặc định (Apple Notes / Things 3) + Dark Mode macOS, Drag & Drop 0 click,
 //! Ctrl+K Command Palette, Pre-Meeting Brief theo ngữ cảnh, Smart Radar & Auto-Install MCP.
 
+use crate::i18n::Lang;
 use crate::mcp_installer::{self, AiClientTarget};
 use crate::storage::{action_radar, HubStore, RadarAlert};
 use crate::theme::{self, *};
@@ -57,27 +58,48 @@ impl ActionStatusFilter {
     }
 }
 
-fn friendly_model_name(id: &str) -> &'static str {
+fn friendly_model_name(id: &str, lang: Lang) -> &'static str {
     match id {
-        "pho-whisper-large-ct2" => "PhoWhisper Large (GPU · Chuẩn nhất)",
-        "tinyasr-vi-int4" => "TinyASR Siêu nhẹ (35 MB · Không cần GPU/Python)",
-        "quan-transcribe-1.0" => "QUAN-Transcribe 1.0 (Siêu nhanh)",
-        "pho-whisper-small-ct2" => "PhoWhisper Small (CPU · Cân bằng)",
-        "pho-whisper-base-ct2" => "PhoWhisper Base (CPU · Nhẹ)",
-        _ => "Tùy chỉnh",
+        "pho-whisper-large-ct2" => lang.t(
+            "PhoWhisper Large (GPU · Best accuracy)",
+            "PhoWhisper Large (GPU · Chuẩn nhất)",
+        ),
+        "tinyasr-vi-int4" => lang.t(
+            "TinyASR Lite (35 MB · No GPU/Python)",
+            "TinyASR Siêu nhẹ (35 MB · Không cần GPU/Python)",
+        ),
+        "quan-transcribe-1.0" => lang.t(
+            "QUAN-Transcribe 1.0 (Fast)",
+            "QUAN-Transcribe 1.0 (Siêu nhanh)",
+        ),
+        "pho-whisper-small-ct2" => lang.t(
+            "PhoWhisper Small (CPU · Balanced)",
+            "PhoWhisper Small (CPU · Cân bằng)",
+        ),
+        "pho-whisper-base-ct2" => lang.t(
+            "PhoWhisper Base (CPU · Light)",
+            "PhoWhisper Base (CPU · Nhẹ)",
+        ),
+        _ => lang.t("Custom", "Tùy chỉnh"),
     }
 }
 
-fn ai_summarize_prompt(meeting_id: &str, title: &str) -> String {
-    format!(
-        "Hãy đọc biên bản cuộc họp \"{title}\" (ID: {meeting_id}) từ Transcrible Hub bằng get_meeting_transcript, tóm tắt các ý chính, quyết định và việc cần làm rồi lưu lại lên Sổ tay Cuộc họp bằng save_meeting_analysis và upsert_action_item."
-    )
+fn ai_summarize_prompt(meeting_id: &str, title: &str, lang: Lang) -> String {
+    match lang {
+        Lang::En => format!(
+            "Read the meeting transcript \"{title}\" (ID: {meeting_id}) from Transcrible Hub using get_meeting_transcript, summarize key points, decisions, and action items, then save everything back with save_meeting_analysis and upsert_action_item."
+        ),
+        Lang::Vi => format!(
+            "Hãy đọc biên bản cuộc họp \"{title}\" (ID: {meeting_id}) từ Transcrible Hub bằng get_meeting_transcript, tóm tắt các ý chính, quyết định và việc cần làm rồi lưu lại lên Sổ tay Cuộc họp bằng save_meeting_analysis và upsert_action_item."
+        ),
+    }
 }
 
 pub struct HubApp {
     store: Arc<HubStore>,
     port: u16,
     tab: Tab,
+    lang: Lang,
     dark_mode: bool,
     pal: Palette,
     hw: Value,
@@ -113,16 +135,18 @@ impl HubApp {
         port: u16,
         explicit_tab: Option<Tab>,
         force_dark: Option<bool>,
+        force_lang: Option<Lang>,
     ) -> Self {
         theme::setup_fonts(&cc.egui_ctx);
         let cfg = store.get_config();
+        let lang = force_lang.unwrap_or_else(|| Lang::from_code(cfg["language"].as_str()));
         let dark_mode = force_dark.unwrap_or_else(|| cfg["dark_mode"].as_bool().unwrap_or(false));
         let pal = theme::apply_theme(&cc.egui_ctx, dark_mode);
 
         let hw = store.get_hardware();
         let selected_model = cfg["asr_model"]
             .as_str()
-            .unwrap_or("pho-whisper-large-ct2")
+            .unwrap_or("tinyasr-vi-int4")
             .to_string();
         let speakers_input = cfg["speakers"]
             .as_array()
@@ -146,6 +170,7 @@ impl HubApp {
             store,
             port,
             tab: explicit_tab.unwrap_or(default_tab),
+            lang,
             dark_mode,
             pal,
             hw,
@@ -200,6 +225,13 @@ impl HubApp {
         self.dark_mode = !self.dark_mode;
         self.pal = theme::apply_theme(ctx, self.dark_mode);
         self.cfg = self.store.update_config(&json!({"dark_mode": self.dark_mode}));
+    }
+
+    fn toggle_lang(&mut self, ctx: &egui::Context) {
+        self.lang = self.lang.toggle();
+        self.cfg = self.store.update_config(&json!({"language": self.lang.code()}));
+        ctx.send_viewport_cmd(egui::ViewportCommand::Title(self.lang.window_title().to_string()));
+        self.notify(self.lang.t("Switched to English", "Đã chuyển sang Tiếng Việt"));
     }
 
     fn notify(&mut self, msg: impl Into<String>) {
@@ -344,50 +376,96 @@ impl HubApp {
 
         let mut clear_filter = false;
         let mut copy_brief = None;
+        let lang = self.lang;
 
         subtle_card(ui, pal.accent_soft, pal.accent_border, |ui| {
             ui.horizontal(|ui| {
                 ui.label(
-                    RichText::new(format!("Chuẩn bị họp với {person}"))
-                        .size(14.5)
-                        .strong()
-                        .color(pal.ink),
+                    RichText::new(match lang {
+                        Lang::En => format!("Pre-Meeting Brief · {person}"),
+                        Lang::Vi => format!("Chuẩn bị họp với {person}"),
+                    })
+                    .size(14.5)
+                    .strong()
+                    .color(pal.ink),
                 );
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    if secondary_button(ui, &pal, "Bỏ lọc").clicked() {
+                    if secondary_button(ui, &pal, lang.t("Clear filter", "Bỏ lọc")).clicked() {
                         clear_filter = true;
                     }
-                    if primary_button(ui, &pal, "Sao chép gợi ý họp").clicked() {
-                        let mut lines = vec![format!("Chuẩn bị họp tới với {person}:")];
-                        lines.push(format!("- Việc đang mở: {} ({} quá hạn, {} đang vướng)", my_open.len(), overdue_cnt, blocked_cnt));
+                    if primary_button(ui, &pal, lang.t("Copy brief", "Sao chép gợi ý họp")).clicked() {
+                        let mut lines = match lang {
+                            Lang::En => vec![format!("Pre-meeting brief for next call with {person}:")],
+                            Lang::Vi => vec![format!("Chuẩn bị họp tới với {person}:")],
+                        };
+                        lines.push(match lang {
+                            Lang::En => format!("- Open tasks: {} ({} overdue, {} blocked)", my_open.len(), overdue_cnt, blocked_cnt),
+                            Lang::Vi => format!("- Việc đang mở: {} ({} quá hạn, {} đang vướng)", my_open.len(), overdue_cnt, blocked_cnt),
+                        });
                         for a in &my_open {
                             lines.push(format!("  • {}", a["title"].as_str().unwrap_or("")));
                         }
                         if let Some(d) = &latest_decision {
-                            lines.push(format!("- Quyết định gần nhất: {d}"));
+                            lines.push(match lang {
+                                Lang::En => format!("- Latest decision: {d}"),
+                                Lang::Vi => format!("- Quyết định gần nhất: {d}"),
+                            });
                         }
-                        lines.push("Hãy giúp tôi lên agenda ngắn gọn cho buổi check-in tiếp theo.".into());
+                        lines.push(
+                            lang.t(
+                                "Please draft a concise agenda for our next check-in.",
+                                "Hãy giúp tôi lên agenda ngắn gọn cho buổi check-in tiếp theo.",
+                            )
+                            .into(),
+                        );
                         copy_brief = Some(lines.join("\n"));
                     }
                 });
             });
             ui.add_space(6.0);
             ui.horizontal_wrapped(|ui| {
-                pill(ui, &format!("{} việc đang mở", my_open.len()), pal.accent, pal.bg_surface);
+                pill(
+                    ui,
+                    &match lang {
+                        Lang::En => format!("{} open", my_open.len()),
+                        Lang::Vi => format!("{} việc đang mở", my_open.len()),
+                    },
+                    pal.accent,
+                    pal.bg_surface,
+                );
                 if overdue_cnt > 0 {
-                    pill(ui, &format!("{overdue_cnt} quá hạn"), pal.danger, pal.danger_soft);
+                    pill(
+                        ui,
+                        &match lang {
+                            Lang::En => format!("{overdue_cnt} overdue"),
+                            Lang::Vi => format!("{overdue_cnt} quá hạn"),
+                        },
+                        pal.danger,
+                        pal.danger_soft,
+                    );
                 }
                 if blocked_cnt > 0 {
-                    pill(ui, &format!("{blocked_cnt} đang vướng"), pal.warn, pal.warn_soft);
+                    pill(
+                        ui,
+                        &match lang {
+                            Lang::En => format!("{blocked_cnt} blocked"),
+                            Lang::Vi => format!("{blocked_cnt} đang vướng"),
+                        },
+                        pal.warn,
+                        pal.warn_soft,
+                    );
                 }
             });
             if let Some(dec) = latest_decision {
                 ui.add_space(4.0);
                 ui.add(
                     egui::Label::new(
-                        RichText::new(format!("Quyết định gần nhất: {dec}"))
-                            .size(12.5)
-                            .color(pal.ink_secondary),
+                        RichText::new(match lang {
+                            Lang::En => format!("Latest decision: {dec}"),
+                            Lang::Vi => format!("Quyết định gần nhất: {dec}"),
+                        })
+                        .size(12.5)
+                        .color(pal.ink_secondary),
                     )
                     .wrap(),
                 );
@@ -397,7 +475,10 @@ impl HubApp {
 
         if let Some(txt) = copy_brief {
             ui.ctx().copy_text(txt);
-            self.notify(format!("Đã sao chép Pre-Meeting Brief cho {person}"));
+            self.notify(match lang {
+                Lang::En => format!("Copied pre-meeting brief for {person}"),
+                Lang::Vi => format!("Đã sao chép Pre-Meeting Brief cho {person}"),
+            });
         }
         if clear_filter {
             self.selected_person = None;
@@ -418,7 +499,9 @@ impl HubApp {
             .map(|a| a.iter().filter(|x| x["status"].as_str() != Some("done")).count())
             .unwrap_or(0);
         let mcp_connected = self.cfg["mcp_connected"].as_bool().unwrap_or(false);
+        let lang = self.lang;
         let mut do_toggle_dark = false;
+        let mut do_toggle_lang = false;
 
         egui::SidePanel::left("nav_sidebar")
             .resizable(false)
@@ -436,7 +519,11 @@ impl HubApp {
                     ui.vertical(|ui| {
                         ui.spacing_mut().item_spacing.y = 0.0;
                         ui.label(RichText::new("MiTx").size(16.0).strong().color(pal.ink));
-                        ui.label(RichText::new("Sổ tay Cuộc họp").size(11.5).color(pal.ink_muted));
+                        ui.label(
+                            RichText::new(lang.t("Meeting Hub", "Sổ tay Cuộc họp"))
+                                .size(11.5)
+                                .color(pal.ink_muted),
+                        );
                     });
                 });
 
@@ -460,7 +547,7 @@ impl HubApp {
                 p.text(
                     egui::pos2(s_rect.left() + 12.0, s_rect.center().y),
                     egui::Align2::LEFT_CENTER,
-                    "Tìm nhanh…",
+                    lang.t("Quick find…", "Tìm nhanh…"),
                     egui::FontId::new(13.0, egui::FontFamily::Proportional),
                     pal.ink_muted,
                 );
@@ -480,22 +567,22 @@ impl HubApp {
                 ui.add_space(14.0);
 
                 // Navigation
-                if nav_item(ui, &pal, "Cuộc họp", Some(meet_cnt), self.tab == Tab::Meetings).clicked() {
+                if nav_item(ui, &pal, lang.t("Meetings", "Cuộc họp"), Some(meet_cnt), self.tab == Tab::Meetings).clicked() {
                     self.tab = Tab::Meetings;
                     self.refresh_all();
                 }
-                if nav_item(ui, &pal, "Việc cần làm", Some(open_act_cnt), self.tab == Tab::Actions).clicked() {
+                if nav_item(ui, &pal, lang.t("Action Items", "Việc cần làm"), Some(open_act_cnt), self.tab == Tab::Actions).clicked() {
                     self.tab = Tab::Actions;
                     self.refresh_all();
                 }
-                if nav_item(ui, &pal, "Gỡ băng mới", Some(new_audio_cnt), self.tab == Tab::Queue).clicked() {
+                if nav_item(ui, &pal, lang.t("Transcribe", "Gỡ băng mới"), Some(new_audio_cnt), self.tab == Tab::Queue).clicked() {
                     self.tab = Tab::Queue;
                     self.refresh_all();
                 }
                 ui.add_space(8.0);
                 ui.separator();
                 ui.add_space(8.0);
-                if nav_item(ui, &pal, "Cài đặt & AI", None, self.tab == Tab::Onboarding).clicked() {
+                if nav_item(ui, &pal, lang.t("Setup & AI", "Cài đặt & AI"), None, self.tab == Tab::Onboarding).clicked() {
                     self.tab = Tab::Onboarding;
                     self.clients = mcp_installer::detect_clients();
                 }
@@ -503,28 +590,35 @@ impl HubApp {
                 // Bottom area
                 ui.with_layout(egui::Layout::bottom_up(egui::Align::LEFT), |ui| {
                     ui.horizontal(|ui| {
-                        let mode_lbl = if self.dark_mode { "Chế độ sáng" } else { "Chế độ tối" };
+                        let mode_lbl = if self.dark_mode {
+                            lang.t("Light", "Sáng")
+                        } else {
+                            lang.t("Dark", "Tối")
+                        };
                         if secondary_button(ui, &pal, mode_lbl).clicked() {
                             do_toggle_dark = true;
                         }
-                        if secondary_button(ui, &pal, "Làm mới").clicked() {
+                        if secondary_button(ui, &pal, lang.t("VI", "EN")).clicked() {
+                            do_toggle_lang = true;
+                        }
+                        if secondary_button(ui, &pal, lang.t("Sync", "Làm mới")).clicked() {
                             self.refresh_all();
-                            self.notify("Đã làm mới dữ liệu");
+                            self.notify(lang.t("Refreshed", "Đã làm mới dữ liệu"));
                         }
                     });
                     ui.add_space(8.0);
 
                     // MCP status pill
                     let (fg, bg, lbl) = if mcp_connected {
-                        (pal.ok, pal.ok_soft, "Trợ lý AI đã nối")
+                        (pal.ok, pal.ok_soft, lang.t("AI Connected", "Trợ lý AI đã nối"))
                     } else {
-                        (pal.warn, pal.warn_soft, "Chưa nối trợ lý AI")
+                        (pal.warn, pal.warn_soft, lang.t("AI Not Connected", "Chưa nối trợ lý AI"))
                     };
                     pill(ui, lbl, fg, bg);
 
                     if self.store.base_dir.to_string_lossy().contains("fixtures") {
                         ui.add_space(4.0);
-                        pill(ui, "Dữ liệu mẫu", pal.warn, pal.warn_soft);
+                        pill(ui, lang.t("Demo Data", "Dữ liệu mẫu"), pal.warn, pal.warn_soft);
                     }
                 });
             });
@@ -532,19 +626,23 @@ impl HubApp {
         if do_toggle_dark {
             self.toggle_dark_mode(ctx);
         }
+        if do_toggle_lang {
+            self.toggle_lang(ctx);
+        }
     }
 
     fn ui_onboarding(&mut self, ui: &mut egui::Ui) {
         let pal = self.pal;
+        let lang = self.lang;
         let mut do_rescan = false;
-        Self::page_header(ui, &pal, "Cài đặt & Kết nối AI", |ui| {
-            if secondary_button(ui, &pal, "Kiểm tra lại máy").clicked() {
+        Self::page_header(ui, &pal, lang.t("Setup & AI Connection", "Cài đặt & Kết nối AI"), |ui| {
+            if secondary_button(ui, &pal, lang.t("Rescan PC", "Kiểm tra lại máy")).clicked() {
                 do_rescan = true;
             }
         });
         if do_rescan {
             self.hw = self.store.scan_hardware_now();
-            self.notify("Đã quét lại phần cứng");
+            self.notify(lang.t("Hardware rescanned", "Đã quét lại phần cứng"));
         }
 
         let mcp_connected = self.cfg["mcp_connected"].as_bool().unwrap_or(false);
@@ -557,35 +655,47 @@ impl HubApp {
         let step1 = |app: &mut Self, ui: &mut egui::Ui| {
             surface_card(ui, &pal, |ui| {
                 ui.horizontal(|ui| {
-                    pill(ui, "Bước 1", pal.ink_secondary, pal.bg_subtle);
+                    pill(ui, lang.t("Step 1", "Bước 1"), pal.ink_secondary, pal.bg_subtle);
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        pill(ui, "Sẵn sàng", pal.ok, pal.ok_soft);
+                        pill(ui, lang.t("Ready", "Sẵn sàng"), pal.ok, pal.ok_soft);
                     });
                 });
                 ui.add_space(6.0);
-                ui.label(RichText::new("Cấu hình máy").size(16.0).strong().color(pal.ink));
+                ui.label(RichText::new(lang.t("Hardware", "Cấu hình máy")).size(16.0).strong().color(pal.ink));
                 ui.add_space(6.0);
                 ui.separator();
                 ui.add_space(6.0);
-                kv_row(ui, &pal, "Hệ điều hành", app.hw["os"].as_str().unwrap_or("—"));
-                kv_row(ui, &pal, "Vi xử lý", &format!("{} luồng", app.hw["cpu_cores"]));
+                kv_row(ui, &pal, lang.t("OS", "Hệ điều hành"), app.hw["os"].as_str().unwrap_or("—"));
+                kv_row(
+                    ui,
+                    &pal,
+                    "CPU",
+                    &match lang {
+                        Lang::En => format!("{} threads", app.hw["cpu_cores"]),
+                        Lang::Vi => format!("{} luồng", app.hw["cpu_cores"]),
+                    },
+                );
                 kv_row(ui, &pal, "RAM", &format!("{} GB", app.hw["ram_gb"]));
                 let gpu = app.hw["gpu_name"]
                     .as_str()
                     .map(|g| format!("{g} ({} GB)", app.hw["vram_gb"]))
                     .unwrap_or_else(|| "CPU-only".into());
-                kv_row(ui, &pal, "Card đồ họa", &gpu);
+                kv_row(ui, &pal, lang.t("Graphics", "Card đồ họa"), &gpu);
                 kv_row(
                     ui,
                     &pal,
-                    "Âm thanh",
-                    if app.hw["ffmpeg_available"].as_bool().unwrap_or(false) { "FFmpeg sẵn sàng" } else { "Thiếu FFmpeg" },
+                    lang.t("Audio", "Âm thanh"),
+                    if app.hw["ffmpeg_available"].as_bool().unwrap_or(false) {
+                        lang.t("FFmpeg ready", "FFmpeg sẵn sàng")
+                    } else {
+                        lang.t("FFmpeg missing", "Thiếu FFmpeg")
+                    },
                 );
                 ui.add_space(8.0);
                 subtle_card(ui, pal.accent_soft, pal.accent_border, |ui| {
-                    ui.label(RichText::new("Khuyên dùng").size(11.5).strong().color(pal.accent));
-                    let rec = app.hw["recommended_model"].as_str().unwrap_or("pho-whisper-large-ct2");
-                    ui.add(egui::Label::new(RichText::new(friendly_model_name(rec)).size(13.0).strong().color(pal.ink)).wrap());
+                    ui.label(RichText::new(lang.t("Recommended", "Khuyên dùng")).size(11.5).strong().color(pal.accent));
+                    let rec = app.hw["recommended_model"].as_str().unwrap_or("tinyasr-vi-int4");
+                    ui.add(egui::Label::new(RichText::new(friendly_model_name(rec, lang)).size(13.0).strong().color(pal.ink)).wrap());
                 });
             });
         };
@@ -593,20 +703,20 @@ impl HubApp {
         let mut step2 = |app: &mut Self, ui: &mut egui::Ui| {
             surface_card(ui, &pal, |ui| {
                 ui.horizontal(|ui| {
-                    pill(ui, "Bước 2", pal.ink_secondary, pal.bg_subtle);
+                    pill(ui, lang.t("Step 2", "Bước 2"), pal.ink_secondary, pal.bg_subtle);
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if mcp_connected {
-                            pill(ui, "Đã nối", pal.ok, pal.ok_soft);
+                            pill(ui, lang.t("Connected", "Đã nối"), pal.ok, pal.ok_soft);
                         } else {
-                            pill(ui, "Chờ nối", pal.warn, pal.warn_soft);
+                            pill(ui, lang.t("Waiting", "Chờ nối"), pal.warn, pal.warn_soft);
                         }
                     });
                 });
                 ui.add_space(6.0);
-                ui.label(RichText::new("Kết nối trợ lý AI (MCP)").size(16.0).strong().color(pal.ink));
+                ui.label(RichText::new(lang.t("Connect AI Assistant (MCP)", "Kết nối trợ lý AI (MCP)")).size(16.0).strong().color(pal.ink));
                 ui.add_space(4.0);
                 ui.label(
-                    RichText::new("1. Tự kết nối với AI đang cài trên máy")
+                    RichText::new(lang.t("1. Auto-connect an installed AI app", "1. Tự kết nối với AI đang cài trên máy"))
                         .size(12.5)
                         .strong()
                         .color(pal.ink_secondary),
@@ -620,13 +730,13 @@ impl HubApp {
                         ui.add_space(8.0);
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                             if c.already_configured {
-                                pill(ui, "Đã gắn", pal.ok, pal.ok_soft);
-                            } else if secondary_button(ui, &pal, "Gắn tự động").clicked() {
+                                pill(ui, lang.t("Installed", "Đã gắn"), pal.ok, pal.ok_soft);
+                            } else if secondary_button(ui, &pal, lang.t("Auto-install", "Gắn tự động")).clicked() {
                                 install_target = Some(c.config_path.clone());
                             }
                             if !c.detected && !c.already_configured {
                                 ui.add_space(8.0);
-                                ui.label(RichText::new("Chưa cài").size(11.5).color(pal.ink_muted));
+                                ui.label(RichText::new(lang.t("Not found", "Chưa cài")).size(11.5).color(pal.ink_muted));
                             }
                         });
                     });
@@ -637,7 +747,7 @@ impl HubApp {
                 ui.separator();
                 ui.add_space(8.0);
                 ui.label(
-                    RichText::new("2. Hoặc copy gửi cho AI tự kết nối")
+                    RichText::new(lang.t("2. Or copy prompt for any AI client", "2. Hoặc copy gửi cho AI tự kết nối"))
                         .size(12.5)
                         .strong()
                         .color(pal.ink_secondary),
@@ -645,12 +755,15 @@ impl HubApp {
                 ui.add_space(6.0);
 
                 ui.horizontal_wrapped(|ui| {
-                    if primary_button(ui, &pal, "Kiểm tra kết nối").clicked() {
+                    if primary_button(ui, &pal, lang.t("Test connection", "Kiểm tra kết nối")).clicked() {
                         do_self_test = true;
                     }
-                    if secondary_button(ui, &pal, "Copy để AI tự kết nối").clicked() {
+                    if secondary_button(ui, &pal, lang.t("Copy for AI", "Copy để AI tự kết nối")).clicked() {
                         ui.ctx().copy_text(app.mcp_agent_prompt());
-                        app.notify("Đã copy — chỉ cần dán vào khung chat của AI");
+                        app.notify(lang.t(
+                            "Copied — paste into your AI assistant chat",
+                            "Đã copy — chỉ cần dán vào khung chat của AI",
+                        ));
                     }
                 });
             });
@@ -659,40 +772,40 @@ impl HubApp {
         let step3 = |app: &mut Self, ui: &mut egui::Ui| {
             surface_card(ui, &pal, |ui| {
                 ui.horizontal(|ui| {
-                    pill(ui, "Bước 3", pal.ink_secondary, pal.bg_subtle);
+                    pill(ui, lang.t("Step 3", "Bước 3"), pal.ink_secondary, pal.bg_subtle);
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if asr_done {
-                            pill(ui, "Đã lưu", pal.ok, pal.ok_soft);
+                            pill(ui, lang.t("Saved", "Đã lưu"), pal.ok, pal.ok_soft);
                         } else {
-                            pill(ui, "Sẵn sàng", pal.accent, pal.accent_soft);
+                            pill(ui, lang.t("Ready", "Sẵn sàng"), pal.accent, pal.accent_soft);
                         }
                     });
                 });
                 ui.add_space(6.0);
-                ui.label(RichText::new("Model & Người họp").size(16.0).strong().color(pal.ink));
+                ui.label(RichText::new(lang.t("Engine & Speakers", "Model & Người họp")).size(16.0).strong().color(pal.ink));
                 ui.add_space(6.0);
 
                 let wide_step3 = ui.available_width() >= 560.0;
                 let draw_model = |app: &mut Self, ui: &mut egui::Ui| {
-                    ui.label(RichText::new("Chế độ nhận dạng").size(12.5).color(pal.ink_secondary));
+                    ui.label(RichText::new(lang.t("Recognition engine", "Chế độ nhận dạng")).size(12.5).color(pal.ink_secondary));
                     egui::ComboBox::from_id_salt("asr_model_box")
-                        .selected_text(friendly_model_name(&app.selected_model))
+                        .selected_text(friendly_model_name(&app.selected_model, lang))
                         .width(ui.available_width().min(360.0))
                         .show_ui(ui, |ui| {
                             if let Some(arr) = app.hw["available_models"].as_array() {
                                 for m in arr {
                                     let id = m["id"].as_str().unwrap_or("");
-                                    ui.selectable_value(&mut app.selected_model, id.to_string(), friendly_model_name(id));
+                                    ui.selectable_value(&mut app.selected_model, id.to_string(), friendly_model_name(id, lang));
                                 }
                             }
                         });
                 };
                 let draw_speakers = |app: &mut Self, ui: &mut egui::Ui| {
-                    ui.label(RichText::new("Người hay họp (cách bằng dấu phẩy)").size(12.5).color(pal.ink_secondary));
+                    ui.label(RichText::new(lang.t("Frequent speakers (comma-separated)", "Người hay họp (cách bằng dấu phẩy)")).size(12.5).color(pal.ink_secondary));
                     ui.add(
                         egui::TextEdit::singleline(&mut app.speakers_input)
                             .desired_width(ui.available_width().min(360.0))
-                            .hint_text("Minh Anh, Hoàng Nam"),
+                            .hint_text(lang.t("Alex, Sam", "Minh Anh, Hoàng Nam")),
                     );
                 };
 
@@ -709,7 +822,7 @@ impl HubApp {
 
                 ui.add_space(12.0);
                 ui.horizontal(|ui| {
-                    if primary_button(ui, &pal, "Lưu thiết lập").clicked() {
+                    if primary_button(ui, &pal, lang.t("Save settings", "Lưu thiết lập")).clicked() {
                         let speakers: Vec<String> = app
                             .speakers_input
                             .split(',')
@@ -721,7 +834,7 @@ impl HubApp {
                             "speakers": speakers,
                             "asr_configured": true
                         }));
-                        app.notify("Đã lưu cấu hình gỡ băng");
+                        app.notify(lang.t("Settings saved", "Đã lưu cấu hình gỡ băng"));
                     }
                 });
             });
@@ -761,13 +874,14 @@ impl HubApp {
 
     fn ui_queue(&mut self, ui: &mut egui::Ui) {
         let pal = self.pal;
+        let lang = self.lang;
         let mut do_refresh = false;
         let mut do_open_input = false;
-        Self::page_header(ui, &pal, "Gỡ băng mới", |ui| {
-            if secondary_button(ui, &pal, "Làm mới").clicked() {
+        Self::page_header(ui, &pal, lang.t("Transcribe", "Gỡ băng mới"), |ui| {
+            if secondary_button(ui, &pal, lang.t("Refresh", "Làm mới")).clicked() {
                 do_refresh = true;
             }
-            if primary_button(ui, &pal, "Mở thư mục Input").clicked() {
+            if primary_button(ui, &pal, lang.t("Open Input Folder", "Mở thư mục Input")).clicked() {
                 do_open_input = true;
             }
         });
@@ -777,7 +891,7 @@ impl HubApp {
         if do_open_input {
             let _ = std::fs::create_dir_all(&self.store.input_dir);
             Self::open_in_explorer(&self.store.input_dir);
-            self.notify("Đã mở thư mục Input");
+            self.notify(lang.t("Opened Input folder", "Đã mở thư mục Input"));
         }
 
         let audio_arr = self.audio.as_array().cloned().unwrap_or_default();
@@ -789,9 +903,9 @@ impl HubApp {
             .count();
 
         ui.columns(3, |cols| {
-            metric_tile(&mut cols[0], &pal, "Bản ghi âm", &audio_arr.len().to_string(), "m4a · mp3 · wav", pal.ink);
-            metric_tile(&mut cols[1], &pal, "Đã gỡ băng", &transcribed_cnt.to_string(), "Sẵn sàng đọc", pal.ok);
-            metric_tile(&mut cols[2], &pal, "Đang xử lý", &running_cnt.to_string(), "Kéo-thả để thêm nhanh", pal.accent);
+            metric_tile(&mut cols[0], &pal, lang.t("Recordings", "Bản ghi âm"), &audio_arr.len().to_string(), "m4a · mp3 · wav", pal.ink);
+            metric_tile(&mut cols[1], &pal, lang.t("Transcribed", "Đã gỡ băng"), &transcribed_cnt.to_string(), lang.t("Ready to read", "Sẵn sàng đọc"), pal.ok);
+            metric_tile(&mut cols[2], &pal, lang.t("In Progress", "Đang xử lý"), &running_cnt.to_string(), lang.t("Drag & drop to add", "Kéo-thả để thêm nhanh"), pal.accent);
         });
         ui.add_space(16.0);
 
@@ -810,12 +924,12 @@ impl HubApp {
         let draw_input_card =
             |ui: &mut egui::Ui, to_start: &mut Option<String>, to_open_meeting: &mut Option<String>| {
                 surface_card(ui, &pal, |ui| {
-                    ui.label(RichText::new("Thư mục Input").size(15.5).strong().color(pal.ink));
+                    ui.label(RichText::new(lang.t("Input Folder", "Thư mục Input")).size(15.5).strong().color(pal.ink));
                     ui.add_space(8.0);
                     if audio_arr.is_empty() {
                         subtle_card(ui, pal.bg_subtle, pal.border_subtle, |ui| {
-                            ui.label(RichText::new("Kéo thả file ghi âm vào bất kỳ đâu trên cửa sổ").strong().color(pal.ink));
-                            ui.label(RichText::new("Ứng dụng sẽ tự chép vào Input và bắt đầu gỡ băng ngay.").size(12.5).color(pal.ink_secondary));
+                            ui.label(RichText::new(lang.t("Drop audio files anywhere on this window", "Kéo thả file ghi âm vào bất kỳ đâu trên cửa sổ")).strong().color(pal.ink));
+                            ui.label(RichText::new(lang.t("MiTx copies files safely into Input/ and starts transcribing right away.", "Ứng dụng sẽ tự chép vào Input và bắt đầu gỡ băng ngay.")).size(12.5).color(pal.ink_secondary));
                         });
                     }
                     for f in &audio_arr {
@@ -841,21 +955,21 @@ impl HubApp {
                                 ui.label(RichText::new(format!("{size:.1} MB")).size(12.0).color(pal.ink_muted));
                             });
                             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                                if secondary_button(ui, &pal, if done { "Gỡ lại" } else { "Gỡ băng" }).clicked() {
+                                if secondary_button(ui, &pal, if done { lang.t("Re-run", "Gỡ lại") } else { lang.t("Transcribe", "Gỡ băng") }).clicked() {
                                     *to_start = Some(name.to_string());
                                 }
                                 if done {
                                     if let Some(m) = mid {
-                                        if clickable_pill(ui, "Xem", pal.accent, pal.accent_soft)
-                                            .on_hover_text("Mở biên bản cuộc họp này")
+                                        if clickable_pill(ui, lang.t("View", "Xem"), pal.accent, pal.accent_soft)
+                                            .on_hover_text(lang.t("Open transcript", "Mở biên bản cuộc họp này"))
                                             .clicked()
                                         {
                                             *to_open_meeting = Some(m);
                                         }
                                     }
-                                    pill(ui, "Xong", pal.ok, pal.ok_soft);
+                                    pill(ui, lang.t("Done", "Xong"), pal.ok, pal.ok_soft);
                                 } else {
-                                    pill(ui, "Mới", pal.accent, pal.accent_soft);
+                                    pill(ui, lang.t("New", "Mới"), pal.accent, pal.accent_soft);
                                 }
                             });
                         });
@@ -873,18 +987,18 @@ impl HubApp {
              do_clear_jobs: &mut bool| {
                 surface_card(ui, &pal, |ui| {
                     ui.horizontal(|ui| {
-                        ui.label(RichText::new("Tiến độ").size(15.5).strong().color(pal.ink));
+                        ui.label(RichText::new(lang.t("Progress", "Tiến độ")).size(15.5).strong().color(pal.ink));
                         if has_finished || has_active {
                             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                                if has_finished && secondary_button(ui, &pal, "Dọn lịch sử").clicked() {
+                                if has_finished && secondary_button(ui, &pal, lang.t("Clear history", "Dọn lịch sử")).clicked() {
                                     *do_clear_jobs = true;
                                 }
                                 if has_active {
                                     if has_finished {
                                         ui.add_space(6.0);
                                     }
-                                    if clickable_pill(ui, "Dừng tất cả", pal.danger, pal.danger_soft)
-                                        .on_hover_text("Tạm dừng các lượt đang chạy hoặc bị kẹt để giải phóng hàng chờ")
+                                    if clickable_pill(ui, lang.t("Stop all", "Dừng tất cả"), pal.danger, pal.danger_soft)
+                                        .on_hover_text(lang.t("Stop active or stuck jobs to free the queue", "Tạm dừng các lượt đang chạy hoặc bị kẹt để giải phóng hàng chờ"))
                                         .clicked()
                                     {
                                         *do_cancel_all = true;
@@ -895,7 +1009,7 @@ impl HubApp {
                     });
                     ui.add_space(8.0);
                     if jobs_arr.is_empty() {
-                        ui.label(RichText::new("Chưa có lượt gỡ băng nào.").color(pal.ink_muted));
+                        ui.label(RichText::new(lang.t("No transcription jobs yet.", "Chưa có lượt gỡ băng nào.")).color(pal.ink_muted));
                     }
                     for j in &jobs_arr {
                         let jid = j["id"].as_str().unwrap_or("");
@@ -927,11 +1041,11 @@ impl HubApp {
                                 .on_hover_text(name);
                             });
                             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                                status_pill(ui, &pal, status);
+                                status_pill_lang(ui, &pal, status, lang);
                                 if is_active {
                                     ui.add_space(6.0);
-                                    if clickable_pill(ui, "Dừng", pal.danger, pal.danger_soft)
-                                        .on_hover_text("Tạm dừng lượt gỡ băng này")
+                                    if clickable_pill(ui, lang.t("Stop", "Dừng"), pal.danger, pal.danger_soft)
+                                        .on_hover_text(lang.t("Stop this job", "Tạm dừng lượt gỡ băng này"))
                                         .clicked()
                                     {
                                         *to_cancel = Some(jid.to_string());
@@ -953,7 +1067,7 @@ impl HubApp {
                         } else {
                             bar_row(ui, &pal, &msg, &format!("{prog}%"), (prog as f32) / 100.0, bar_color);
                         }
-                        ui.label(RichText::new(friendly_model_name(model)).size(11.5).color(pal.ink_muted));
+                        ui.label(RichText::new(friendly_model_name(model, lang)).size(11.5).color(pal.ink_muted));
                         if status == "done" {
                             let linked = j["meeting_id"]
                                 .as_str()
@@ -963,22 +1077,29 @@ impl HubApp {
                             if let Some((mid, rel_out)) = linked {
                                 ui.add_space(6.0);
                                 ui.horizontal_wrapped(|ui| {
-                                    if clickable_pill(ui, "Xem biên bản →", pal.ink_on_accent, pal.accent).clicked() {
+                                    if clickable_pill(ui, lang.t("Read Transcript →", "Xem biên bản →"), pal.ink_on_accent, pal.accent).clicked() {
                                         *to_open_meeting = Some(mid.clone());
                                     }
-                                    if clickable_pill(ui, "Copy nội dung", pal.ink, pal.bg_subtle).clicked() {
+                                    if clickable_pill(ui, lang.t("Copy Text", "Copy nội dung"), pal.ink, pal.bg_subtle).clicked() {
                                         let full = self.store.base_dir.join(&rel_out);
                                         if let Ok(text) = std::fs::read_to_string(&full) {
-                                            *to_copy_text = Some((text, "Đã copy toàn bộ biên bản".to_string()));
+                                            *to_copy_text = Some((
+                                                text,
+                                                lang.t("Copied full transcript", "Đã copy toàn bộ biên bản").to_string(),
+                                            ));
                                         }
                                     }
-                                    if clickable_pill(ui, "Nhờ AI tóm tắt", pal.accent, pal.accent_soft).clicked() {
+                                    if clickable_pill(ui, lang.t("Summarize with AI", "Nhờ AI tóm tắt"), pal.accent, pal.accent_soft).clicked() {
                                         *to_copy_text = Some((
-                                            ai_summarize_prompt(&mid, name),
-                                            "Đã copy — dán vào khung chat AI để tóm tắt ngay".to_string(),
+                                            ai_summarize_prompt(&mid, name, lang),
+                                            lang.t(
+                                                "Copied — paste into your AI assistant chat",
+                                                "Đã copy — dán vào khung chat AI để tóm tắt ngay",
+                                            )
+                                            .to_string(),
                                         ));
                                     }
-                                    if clickable_pill(ui, "Mở file", pal.ink_secondary, pal.bg_subtle).clicked() {
+                                    if clickable_pill(ui, lang.t("Open File", "Mở file"), pal.ink_secondary, pal.bg_subtle).clicked() {
                                         *to_open_file = Some(self.store.base_dir.join(&rel_out));
                                     }
                                 });
@@ -1029,22 +1150,28 @@ impl HubApp {
         if let Some(jid) = to_cancel {
             self.store.cancel_job(&jid);
             self.jobs = self.store.list_jobs();
-            self.notify("Đã tạm dừng lượt gỡ băng");
+            self.notify(lang.t("Job stopped", "Đã tạm dừng lượt gỡ băng"));
         }
         if do_cancel_all {
             let n = self.store.cancel_all_active_jobs();
             self.jobs = self.store.list_jobs();
-            self.notify(format!("Đã dừng {n} lượt để giải phóng hàng chờ"));
+            self.notify(match lang {
+                Lang::En => format!("Stopped {n} job(s) to free the queue"),
+                Lang::Vi => format!("Đã dừng {n} lượt để giải phóng hàng chờ"),
+            });
         }
         if do_clear_jobs {
             self.store.clear_finished_jobs();
             self.jobs = self.store.list_jobs();
-            self.notify("Đã dọn lịch sử các lượt đã xong/lỗi");
+            self.notify(lang.t("Cleared finished job history", "Đã dọn lịch sử các lượt đã xong/lỗi"));
         }
         if let Some(fname) = to_start {
             match self.store.enqueue_job(&fname) {
                 Ok(_) => {
-                    self.notify(format!("Đang gỡ băng {fname}"));
+                    self.notify(match lang {
+                        Lang::En => format!("Transcribing {fname}"),
+                        Lang::Vi => format!("Đang gỡ băng {fname}"),
+                    });
                     self.jobs = self.store.list_jobs();
                 }
                 Err(e) => self.notify(e),
@@ -1054,11 +1181,12 @@ impl HubApp {
 
     fn ui_meetings(&mut self, ui: &mut egui::Ui) {
         let pal = self.pal;
-        Self::page_header(ui, &pal, "Cuộc họp", |ui| {
+        let lang = self.lang;
+        Self::page_header(ui, &pal, lang.t("Meetings", "Cuộc họp"), |ui| {
             ui.add(
                 egui::TextEdit::singleline(&mut self.search_query)
                     .desired_width(240.0)
-                    .hint_text("Tìm xuyên biên bản…"),
+                    .hint_text(lang.t("Search transcripts…", "Tìm xuyên biên bản…")),
             );
         });
 
@@ -1069,9 +1197,9 @@ impl HubApp {
                 ui,
                 &pal,
                 &[
-                    (MeetingFilter::All, "Tất cả"),
-                    (MeetingFilter::Analyzed, "Đã tóm tắt"),
-                    (MeetingFilter::Pending, "Chưa tóm tắt"),
+                    (MeetingFilter::All, lang.t("All", "Tất cả")),
+                    (MeetingFilter::Analyzed, lang.t("Summarized", "Đã tóm tắt")),
+                    (MeetingFilter::Pending, lang.t("Pending", "Chưa tóm tắt")),
                 ],
                 &mut self.meeting_filter,
             );
@@ -1142,7 +1270,7 @@ impl HubApp {
                                         if analyzed {
                                             pill(ui, "AI", pal.ok, pal.ok_soft);
                                         } else {
-                                            pill(ui, "Gốc", pal.warn, pal.warn_soft);
+                                            pill(ui, lang.t("Raw", "Gốc"), pal.warn, pal.warn_soft);
                                         }
                                     });
                                 });
@@ -1190,11 +1318,11 @@ impl HubApp {
                                     }
                                 }
                                 if m["analysis_status"].as_str() == Some("analyzed") {
-                                    if secondary_button(ui, &pal, "Sao chép tóm tắt").clicked() {
+                                    if secondary_button(ui, &pal, lang.t("Copy summary", "Sao chép tóm tắt")).clicked() {
                                         let mut out = format!("{}\n\n{}\n", m["title"].as_str().unwrap_or(""), m["summary"].as_str().unwrap_or(""));
                                         if let Some(decs) = m["decisions"].as_array() {
                                             if !decs.is_empty() {
-                                                out.push_str("\nQuyết định:\n");
+                                                out.push_str(lang.t("\nDecisions:\n", "\nQuyết định:\n"));
                                                 for d in decs {
                                                     out.push_str(&format!("- {}\n", d.as_str().unwrap_or("")));
                                                 }
@@ -1204,11 +1332,11 @@ impl HubApp {
                                     }
                                 }
                                 let raw_txt = m["transcript_text"].as_str().unwrap_or("");
-                                if !raw_txt.is_empty() && secondary_button(ui, &pal, "Copy biên bản").clicked() {
+                                if !raw_txt.is_empty() && secondary_button(ui, &pal, lang.t("Copy transcript", "Copy biên bản")).clicked() {
                                     copy_summary = Some(raw_txt.to_string());
                                 }
                                 if let Some(tf) = m["transcript_file"].as_str() {
-                                    if !tf.is_empty() && secondary_button(ui, &pal, "Mở biên bản").clicked() {
+                                    if !tf.is_empty() && secondary_button(ui, &pal, lang.t("Open file", "Mở biên bản")).clicked() {
                                         open_transcript = Some(self.store.base_dir.join(tf));
                                     }
                                 }
@@ -1217,14 +1345,14 @@ impl HubApp {
 
                             // AI summary card
                             subtle_card(ui, pal.accent_soft, pal.accent_border, |ui| {
-                                ui.label(RichText::new("Tóm tắt từ trợ lý AI").size(12.5).strong().color(pal.accent));
+                                ui.label(RichText::new(lang.t("AI Summary", "Tóm tắt từ trợ lý AI")).size(12.5).strong().color(pal.accent));
                                 ui.add_space(4.0);
                                 if m["analysis_status"].as_str() == Some("analyzed") {
                                     ui.add(egui::Label::new(RichText::new(m["summary"].as_str().unwrap_or("")).size(14.0).color(pal.ink)).wrap());
                                     if let Some(decs) = m["decisions"].as_array() {
                                         if !decs.is_empty() {
                                             ui.add_space(8.0);
-                                            ui.label(RichText::new("Quyết định").size(12.5).strong().color(pal.ink));
+                                            ui.label(RichText::new(lang.t("Decisions", "Quyết định")).size(12.5).strong().color(pal.ink));
                                             for d in decs {
                                                 ui.add(egui::Label::new(RichText::new(format!("• {}", d.as_str().unwrap_or(""))).size(13.5).color(pal.ink)).wrap());
                                             }
@@ -1233,7 +1361,7 @@ impl HubApp {
                                     if let Some(risks) = m["risks"].as_array() {
                                         if !risks.is_empty() {
                                             ui.add_space(8.0);
-                                            ui.label(RichText::new("Vướng mắc").size(12.5).strong().color(pal.warn));
+                                            ui.label(RichText::new(lang.t("Risks & Blockers", "Vướng mắc")).size(12.5).strong().color(pal.warn));
                                             for r in risks {
                                                 ui.add(egui::Label::new(RichText::new(format!("• {}", r.as_str().unwrap_or(""))).color(pal.warn)).wrap());
                                             }
@@ -1242,27 +1370,30 @@ impl HubApp {
                                 } else {
                                     ui.add(
                                         egui::Label::new(
-                                            RichText::new("Chưa có tóm tắt AI. Bấm nút bên dưới rồi dán vào khung chat AI để tóm tắt ngay.")
-                                                .color(pal.ink_secondary),
+                                            RichText::new(lang.t(
+                                                "No AI summary yet. Click below and paste into your AI assistant chat.",
+                                                "Chưa có tóm tắt AI. Bấm nút bên dưới rồi dán vào khung chat AI để tóm tắt ngay.",
+                                            ))
+                                            .color(pal.ink_secondary),
                                         )
                                         .wrap(),
                                     );
                                     ui.add_space(8.0);
                                     let mid_str = m["id"].as_str().unwrap_or("");
                                     let mtitle_str = m["title"].as_str().unwrap_or(mid_str);
-                                    if clickable_pill(ui, "Copy lệnh nhờ AI tóm tắt", pal.ink_on_accent, pal.accent).clicked() {
-                                        copy_summary = Some(ai_summarize_prompt(mid_str, mtitle_str));
+                                    if clickable_pill(ui, lang.t("Copy AI summary prompt", "Copy lệnh nhờ AI tóm tắt"), pal.ink_on_accent, pal.accent).clicked() {
+                                        copy_summary = Some(ai_summarize_prompt(mid_str, mtitle_str, lang));
                                     }
                                 }
                             });
 
                             ui.add_space(16.0);
-                            ui.label(RichText::new("Nguyên văn biên bản").size(13.5).strong().color(pal.ink));
+                            ui.label(RichText::new(lang.t("Raw Transcript", "Nguyên văn biên bản")).size(13.5).strong().color(pal.ink));
                             ui.add_space(6.0);
 
                             let txt = m["transcript_text"].as_str().unwrap_or("");
                             if txt.is_empty() {
-                                ui.label(RichText::new("Chưa có nội dung biên bản.").color(pal.ink_muted));
+                                ui.label(RichText::new(lang.t("No transcript content yet.", "Chưa có nội dung biên bản.")).color(pal.ink_muted));
                             } else {
                                 let paras: Vec<&str> = txt.split("\n\n").filter(|s| !s.trim().is_empty()).collect();
                                 let first_spk = paras
@@ -1293,7 +1424,7 @@ impl HubApp {
                         });
                     } else {
                         surface_card(ui, &pal, |ui| {
-                            ui.label(RichText::new("Chọn một cuộc họp bên trái để đọc.").color(pal.ink_muted));
+                            ui.label(RichText::new(lang.t("Select a meeting on the left to read.", "Chọn một cuộc họp bên trái để đọc.")).color(pal.ink_muted));
                         });
                     }
                 });
@@ -1302,7 +1433,7 @@ impl HubApp {
 
         if let Some(text) = copy_summary {
             ui.ctx().copy_text(text);
-            self.notify("Đã sao chép vào bộ nhớ tạm");
+            self.notify(lang.t("Copied to clipboard", "Đã sao chép vào bộ nhớ tạm"));
         }
         if let Some(path) = open_transcript {
             Self::open_in_explorer(&path);
@@ -1318,9 +1449,20 @@ impl HubApp {
 
     fn ui_actions(&mut self, ui: &mut egui::Ui) {
         let pal = self.pal;
+        let lang = self.lang;
         let mut toggle_add = false;
-        Self::page_header(ui, &pal, "Việc cần làm", |ui| {
-            if primary_button(ui, &pal, if self.show_add_action { "Đóng" } else { "+ Thêm việc" }).clicked() {
+        Self::page_header(ui, &pal, lang.t("Action Items", "Việc cần làm"), |ui| {
+            if primary_button(
+                ui,
+                &pal,
+                if self.show_add_action {
+                    lang.t("Close", "Đóng")
+                } else {
+                    lang.t("+ Add Action", "+ Thêm việc")
+                },
+            )
+            .clicked()
+            {
                 toggle_add = true;
             }
         });
@@ -1331,13 +1473,13 @@ impl HubApp {
         if self.show_add_action {
             surface_card(ui, &pal, |ui| {
                 ui.horizontal_wrapped(|ui| {
-                    ui.add(egui::TextEdit::singleline(&mut self.new_action_title).desired_width(290.0).hint_text("Nội dung công việc…"));
-                    ui.add(egui::TextEdit::singleline(&mut self.new_action_owner).desired_width(140.0).hint_text("Người phụ trách"));
+                    ui.add(egui::TextEdit::singleline(&mut self.new_action_title).desired_width(290.0).hint_text(lang.t("Action item title…", "Nội dung công việc…")));
+                    ui.add(egui::TextEdit::singleline(&mut self.new_action_owner).desired_width(140.0).hint_text(lang.t("Owner", "Người phụ trách")));
                     ui.add(egui::TextEdit::singleline(&mut self.new_action_due).desired_width(110.0).hint_text("YYYY-MM-DD"));
-                    if primary_button(ui, &pal, "Lưu").clicked() && !self.new_action_title.trim().is_empty() {
+                    if primary_button(ui, &pal, lang.t("Save", "Lưu")).clicked() && !self.new_action_title.trim().is_empty() {
                         let _ = self.store.upsert_action(&json!({
                             "title": self.new_action_title.trim(),
-                            "owner": if self.new_action_owner.trim().is_empty() { "Chưa phân công" } else { self.new_action_owner.trim() },
+                            "owner": if self.new_action_owner.trim().is_empty() { lang.t("Unassigned", "Chưa phân công") } else { self.new_action_owner.trim() },
                             "due_date": self.new_action_due.trim(),
                             "status": "todo"
                         }));
@@ -1346,7 +1488,7 @@ impl HubApp {
                         self.new_action_due.clear();
                         self.show_add_action = false;
                         self.actions = self.store.list_actions();
-                        self.notify("Đã thêm việc mới");
+                        self.notify(lang.t("Action item added", "Đã thêm việc mới"));
                     }
                 });
             });
@@ -1375,10 +1517,10 @@ impl HubApp {
         owners.sort();
 
         ui.columns(4, |cols| {
-            metric_tile(&mut cols[0], &pal, "Tổng việc", &total.to_string(), "", pal.ink);
-            metric_tile(&mut cols[1], &pal, "Hoàn tất", &counts[0].to_string(), "", pal.ok);
-            metric_tile(&mut cols[2], &pal, "Đang làm", &counts[1].to_string(), "", pal.accent);
-            metric_tile(&mut cols[3], &pal, "Đang vướng", &counts[2].to_string(), "", pal.danger);
+            metric_tile(&mut cols[0], &pal, lang.t("Total", "Tổng việc"), &total.to_string(), "", pal.ink);
+            metric_tile(&mut cols[1], &pal, lang.t("Done", "Hoàn tất"), &counts[0].to_string(), "", pal.ok);
+            metric_tile(&mut cols[2], &pal, lang.t("In Progress", "Đang làm"), &counts[1].to_string(), "", pal.accent);
+            metric_tile(&mut cols[3], &pal, lang.t("Blocked", "Đang vướng"), &counts[2].to_string(), "", pal.danger);
         });
         ui.add_space(14.0);
 
@@ -1387,11 +1529,11 @@ impl HubApp {
                 ui,
                 &pal,
                 &[
-                    (ActionStatusFilter::All, "Tất cả"),
-                    (ActionStatusFilter::Todo, "Chưa làm"),
-                    (ActionStatusFilter::InProgress, "Đang làm"),
-                    (ActionStatusFilter::Blocked, "Đang vướng"),
-                    (ActionStatusFilter::Done, "Hoàn tất"),
+                    (ActionStatusFilter::All, lang.t("All", "Tất cả")),
+                    (ActionStatusFilter::Todo, lang.t("To Do", "Chưa làm")),
+                    (ActionStatusFilter::InProgress, lang.t("In Progress", "Đang làm")),
+                    (ActionStatusFilter::Blocked, lang.t("Blocked", "Đang vướng")),
+                    (ActionStatusFilter::Done, lang.t("Done", "Hoàn tất")),
                 ],
                 &mut self.action_filter,
             );
@@ -1458,19 +1600,34 @@ impl HubApp {
                                 if clickable_pill(ui, owner, pal.speaker_a_fg, pal.speaker_a_bg).clicked() {
                                     *clicked_owner = Some(owner.to_string());
                                 }
-                                ui.label(RichText::new(format!("Hạn {due}")).size(11.5).color(pal.ink_muted));
+                                ui.label(
+                                    RichText::new(match lang {
+                                        Lang::En => format!("Due {due}"),
+                                        Lang::Vi => format!("Hạn {due}"),
+                                    })
+                                    .size(11.5)
+                                    .color(pal.ink_muted),
+                                );
                                 match radar {
                                     Some(RadarAlert::Overdue(days)) => {
-                                        pill(ui, &format!("Quá hạn {days} ngày"), pal.danger, pal.danger_soft);
+                                        pill(
+                                            ui,
+                                            &match lang {
+                                                Lang::En => format!("Overdue {days}d"),
+                                                Lang::Vi => format!("Quá hạn {days} ngày"),
+                                            },
+                                            pal.danger,
+                                            pal.danger_soft,
+                                        );
                                     }
                                     Some(RadarAlert::Stale) => {
-                                        pill(ui, "Treo nhiều tuần", pal.warn, pal.warn_soft);
+                                        pill(ui, lang.t("Stale", "Treo nhiều tuần"), pal.warn, pal.warn_soft);
                                     }
                                     None => {}
                                 }
                                 if !meeting_id.is_empty() {
                                     if ui
-                                        .link(RichText::new("Biên\u{00A0}bản\u{00A0}→").size(11.5).color(pal.accent))
+                                        .link(RichText::new(lang.t("Transcript\u{00A0}→", "Biên\u{00A0}bản\u{00A0}→")).size(11.5).color(pal.accent))
                                         .clicked()
                                     {
                                         *jump_meeting = Some(meeting_id.to_string());
@@ -1481,11 +1638,11 @@ impl HubApp {
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                             let mut curr = st.to_string();
                             egui::ComboBox::from_id_salt(format!("st_{id}"))
-                                .selected_text(status_label_vi(&curr))
-                                .width(110.0)
+                                .selected_text(status_label(&curr, lang))
+                                .width(114.0)
                                 .show_ui(ui, |ui| {
                                     for opt in ["todo", "in_progress", "blocked", "done"] {
-                                        if ui.selectable_value(&mut curr, opt.to_string(), status_label_vi(opt)).changed() {
+                                        if ui.selectable_value(&mut curr, opt.to_string(), status_label(opt, lang)).changed() {
                                             *pending_change = Some((id.to_string(), opt.to_string()));
                                         }
                                     }
@@ -1495,20 +1652,20 @@ impl HubApp {
                     ui.add_space(6.0);
                 }
                 if shown == 0 {
-                    ui.label(RichText::new("Không có việc nào khớp bộ lọc.").color(pal.ink_muted));
+                    ui.label(RichText::new(lang.t("No action items match this filter.", "Không có việc nào khớp bộ lọc.")).color(pal.ink_muted));
                 }
             });
         };
 
         let draw_stats = |ui: &mut egui::Ui| {
             surface_card(ui, &pal, |ui| {
-                ui.label(RichText::new("Tiến độ").size(15.0).strong().color(pal.ink));
+                ui.label(RichText::new(lang.t("Progress", "Tiến độ")).size(15.0).strong().color(pal.ink));
                 ui.add_space(10.0);
                 for (lbl, n, col) in [
-                    ("Hoàn tất", counts[0], pal.ok),
-                    ("Đang làm", counts[1], pal.accent),
-                    ("Đang vướng", counts[2], pal.danger),
-                    ("Chưa làm", counts[3], pal.ink_muted),
+                    (lang.t("Done", "Hoàn tất"), counts[0], pal.ok),
+                    (lang.t("In Progress", "Đang làm"), counts[1], pal.accent),
+                    (lang.t("Blocked", "Đang vướng"), counts[2], pal.danger),
+                    (lang.t("To Do", "Chưa làm"), counts[3], pal.ink_muted),
                 ] {
                     let r = (n as f32) / denom;
                     bar_row(ui, &pal, lbl, &format!("{n}/{total}"), r, col);
@@ -1516,7 +1673,7 @@ impl HubApp {
             });
             ui.add_space(12.0);
             surface_card(ui, &pal, |ui| {
-                ui.label(RichText::new("Theo người").size(15.0).strong().color(pal.ink));
+                ui.label(RichText::new(lang.t("By Owner", "Theo người")).size(15.0).strong().color(pal.ink));
                 ui.add_space(10.0);
                 for o in &owners {
                     let cnt = arr.iter().filter(|a| a["owner"].as_str() == Some(o.as_str())).count();
@@ -1553,15 +1710,23 @@ impl HubApp {
         if let Some((aid, next_st)) = pending_change {
             match self.store.update_action_status(&aid, &next_st) {
                 Ok(_) => {
-                    self.notify(format!("Đã chuyển sang \"{}\"", status_label_vi(&next_st)));
+                    let lbl = status_label(&next_st, lang);
+                    self.notify(match lang {
+                        Lang::En => format!("Moved to \"{lbl}\""),
+                        Lang::Vi => format!("Đã chuyển sang \"{lbl}\""),
+                    });
                     self.actions = self.store.list_actions();
                 }
-                Err(_) => self.notify("Việc đã xong chỉ có thể mở lại sang \"Đang làm\""),
+                Err(_) => self.notify(lang.t(
+                    "Done items can only reopen to \"In Progress\"",
+                    "Việc đã xong chỉ có thể mở lại sang \"Đang làm\"",
+                )),
             }
         }
     }
 
     fn handle_drag_and_drop(&mut self, ctx: &egui::Context) {
+        let lang = self.lang;
         let (hovering, dropped): (bool, Vec<std::path::PathBuf>) = ctx.input(|i| {
             let h = !i.raw.hovered_files.is_empty();
             let d = i
@@ -1588,7 +1753,10 @@ impl HubApp {
             if imported > 0 {
                 self.tab = Tab::Queue;
                 self.refresh_all();
-                self.notify(format!("Đã nhận {imported} file ghi âm và bắt đầu gỡ băng"));
+                self.notify(match lang {
+                    Lang::En => format!("Imported {imported} file(s) and started transcribing"),
+                    Lang::Vi => format!("Đã nhận {imported} file ghi âm và bắt đầu gỡ băng"),
+                });
             } else if let Some(e) = last_err {
                 self.notify(e);
             }
@@ -1615,7 +1783,10 @@ impl HubApp {
             painter.text(
                 rect.center(),
                 egui::Align2::CENTER_CENTER,
-                "Thả file ghi âm (.m4a, .mp3, .wav) để gỡ băng ngay",
+                lang.t(
+                    "Drop audio files (.m4a, .mp3, .wav) to transcribe now",
+                    "Thả file ghi âm (.m4a, .mp3, .wav) để gỡ băng ngay",
+                ),
                 egui::FontId::new(20.0, egui::FontFamily::Proportional),
                 pal.accent,
             );
@@ -1645,6 +1816,7 @@ impl HubApp {
         }
 
         let pal = self.pal;
+        let lang = self.lang;
         let q = self.palette_query.trim().to_lowercase();
         let meetings = self.meetings.as_array().cloned().unwrap_or_default();
         let people = self.all_people();
@@ -1654,6 +1826,7 @@ impl HubApp {
         let mut jump_meeting: Option<String> = None;
         let mut pick_person: Option<String> = None;
         let mut do_toggle_dark = false;
+        let mut do_toggle_lang = false;
         let mut open_add_action = false;
 
         egui::Window::new("spotlight_palette")
@@ -1673,7 +1846,10 @@ impl HubApp {
                 let edit = ui.add(
                     egui::TextEdit::singleline(&mut self.palette_query)
                         .desired_width(f32::INFINITY)
-                        .hint_text("Tìm cuộc họp, người, hoặc lệnh nhanh…"),
+                        .hint_text(lang.t(
+                            "Search meetings, people, or commands…",
+                            "Tìm cuộc họp, người, hoặc lệnh nhanh…",
+                        )),
                 );
                 if self.palette_focus_pending {
                     edit.request_focus();
@@ -1683,14 +1859,15 @@ impl HubApp {
                 ui.separator();
 
                 egui::ScrollArea::vertical().show(ui, |ui| {
-                    // Lệnh nhanh
+                    // Quick commands
                     for (lbl, action_kind) in [
-                        ("Chuyển sang Cuộc họp", 1),
-                        ("Chuyển sang Việc cần làm", 2),
-                        ("Chuyển sang Gỡ băng mới", 3),
-                        ("Chuyển sang Cài đặt & AI", 4),
-                        ("+ Thêm việc cần làm mới", 5),
-                        ("Đổi chế độ Sáng / Tối", 6),
+                        (lang.t("Go to Meetings", "Chuyển sang Cuộc họp"), 1),
+                        (lang.t("Go to Action Items", "Chuyển sang Việc cần làm"), 2),
+                        (lang.t("Go to Transcribe", "Chuyển sang Gỡ băng mới"), 3),
+                        (lang.t("Go to Setup & AI", "Chuyển sang Cài đặt & AI"), 4),
+                        (lang.t("+ Add new action item", "+ Thêm việc cần làm mới"), 5),
+                        (lang.t("Toggle Light / Dark mode", "Đổi chế độ Sáng / Tối"), 6),
+                        (lang.t("Switch language (English / Tiếng Việt)", "Đổi ngôn ngữ (English / Tiếng Việt)"), 7),
                     ] {
                         if !q.is_empty() && !lbl.to_lowercase().contains(&q) {
                             continue;
@@ -1705,15 +1882,19 @@ impl HubApp {
                                     jump_tab = Some(Tab::Actions);
                                     open_add_action = true;
                                 }
-                                _ => do_toggle_dark = true,
+                                6 => do_toggle_dark = true,
+                                _ => do_toggle_lang = true,
                             }
                             close_now = true;
                         }
                     }
 
-                    // Người tham gia
+                    // People
                     for p in &people {
-                        let lbl = format!("Chuẩn bị họp với {p}");
+                        let lbl = match lang {
+                            Lang::En => format!("Pre-meeting brief · {p}"),
+                            Lang::Vi => format!("Chuẩn bị họp với {p}"),
+                        };
                         if !q.is_empty() && !lbl.to_lowercase().contains(&q) {
                             continue;
                         }
@@ -1723,14 +1904,18 @@ impl HubApp {
                         }
                     }
 
-                    // Cuộc họp
+                    // Meetings
                     for m in &meetings {
                         let title = m["title"].as_str().unwrap_or("");
                         let id = m["id"].as_str().unwrap_or("");
                         if !q.is_empty() && !title.to_lowercase().contains(&q) {
                             continue;
                         }
-                        if ui.selectable_label(false, format!("Cuộc họp: {title}")).clicked() {
+                        let lbl = match lang {
+                            Lang::En => format!("Meeting: {title}"),
+                            Lang::Vi => format!("Cuộc họp: {title}"),
+                        };
+                        if ui.selectable_label(false, lbl).clicked() {
                             jump_meeting = Some(id.to_string());
                             close_now = true;
                         }
@@ -1755,6 +1940,9 @@ impl HubApp {
         }
         if do_toggle_dark {
             self.toggle_dark_mode(ctx);
+        }
+        if do_toggle_lang {
+            self.toggle_lang(ctx);
         }
         if close_now {
             self.palette_open = false;
@@ -1782,7 +1970,11 @@ impl eframe::App for HubApp {
         if let Some(fname) = newly_done_name {
             self.audio = self.store.list_audio();
             self.meetings = self.store.list_meetings();
-            self.notify(format!("Gỡ băng xong {fname} — bấm 'Xem biên bản' để đọc ngay!"));
+            let lang = self.lang;
+            self.notify(match lang {
+                Lang::En => format!("Finished transcribing {fname} — click 'Read Transcript' now!"),
+                Lang::Vi => format!("Gỡ băng xong {fname} — bấm 'Xem biên bản' để đọc ngay!"),
+            });
         }
 
         self.ui_sidebar(ctx);

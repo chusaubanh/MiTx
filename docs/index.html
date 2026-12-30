@@ -64,15 +64,23 @@
           <span>MiTx</span>
         </a>
         <nav class="nav-links" aria-label="Primary">
-          <a href="#workflow">Workflow</a>
-          <a href="#preview">Preview</a>
-          <a href="#features">Features</a>
-          <a href="#engines">Engines</a>
-          <a href="#mcp">MCP Server</a>
-          <a href="#install">Install</a>
-          <a href="#faq">FAQ</a>
+          <a href="#workflow" data-i18n="nav_workflow">Workflow</a>
+          <a href="#preview" data-i18n="nav_preview">Preview</a>
+          <a href="#features" data-i18n="nav_features">Features</a>
+          <a href="#engines" data-i18n="nav_engines">Engines</a>
+          <a href="#mcp" data-i18n="nav_mcp">MCP Server</a>
+          <a href="#install" data-i18n="nav_install">Install</a>
+          <a href="#faq" data-i18n="nav_faq">FAQ</a>
         </nav>
         <div class="nav-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="langToggle"
+            aria-label="Switch language"
+          >
+            VI
+          </button>
           <button
             type="button"
             class="theme-toggle"
@@ -84,6 +92,7 @@
           <a
             href="https://github.com/chusaubanh/MiTx/releases/latest"
             class="btn btn-primary btn-sm"
+            data-i18n="cta_download"
           >
             Download for Windows
           </a>
@@ -96,9 +105,9 @@
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <span class="hero-eyebrow">Open Source · Native Rust · Windows 10/11</span>
-            <h1>Private meetings.<br />Zero cloud uploads.</h1>
-            <p class="hero-sub">
+            <span class="hero-eyebrow" data-i18n="hero_eyebrow">Open Source · Native Rust · Windows 10/11</span>
+            <h1 data-i18n-html="hero_h1">Private meetings.<br />Zero cloud uploads.</h1>
+            <p class="hero-sub" data-i18n="hero_sub">
               Offline speech-to-text, searchable notes, action tracking, and a
               built-in MCP server — in one portable Windows app.
             </p>
@@ -106,10 +115,11 @@
               <a
                 href="https://github.com/chusaubanh/MiTx/releases/latest"
                 class="btn btn-primary btn-lg"
+                data-i18n="cta_download"
               >
                 Download for Windows
               </a>
-              <a href="https://github.com/chusaubanh/MiTx" class="btn btn-secondary btn-lg">
+              <a href="https://github.com/chusaubanh/MiTx" class="btn btn-secondary btn-lg" data-i18n="cta_github">
                 View on GitHub
               </a>
             </div>
@@ -131,19 +141,19 @@
         <div class="container proof-grid">
           <div class="proof-item">
             <span class="proof-value">3.11 MB</span>
-            <span class="proof-label">Portable Windows release archive</span>
+            <span class="proof-label" data-i18n="proof_1">Portable Windows release archive</span>
           </div>
           <div class="proof-item">
             <span class="proof-value">22.5×</span>
-            <span class="proof-label">Faster than real time on CPU (TinyASR)</span>
+            <span class="proof-label" data-i18n="proof_2">Faster than real time on CPU (TinyASR)</span>
           </div>
           <div class="proof-item">
-            <span class="proof-value">12 tools</span>
-            <span class="proof-label">Built-in MCP server (STDIO &amp; HTTP)</span>
+            <span class="proof-value" data-i18n="proof_3_val">12 tools</span>
+            <span class="proof-label" data-i18n="proof_3">Built-in MCP server (STDIO &amp; HTTP)</span>
           </div>
           <div class="proof-item">
-            <span class="proof-value">100% local</span>
-            <span class="proof-label">Audio &amp; notes stay on your PC</span>
+            <span class="proof-value" data-i18n="proof_4_val">100% local</span>
+            <span class="proof-label" data-i18n="proof_4">Audio &amp; notes stay on your PC</span>
           </div>
         </div>
       </section>
@@ -152,27 +162,27 @@
       <section class="section" id="workflow">
         <div class="container">
           <div class="section-head">
-            <span class="section-kicker">How It Works</span>
-            <h2>From raw recording to tracked decisions in 60 seconds.</h2>
-            <p>
+            <span class="section-kicker" data-i18n="wf_kicker">How It Works</span>
+            <h2 data-i18n="wf_h2">From raw recording to tracked decisions in 60 seconds.</h2>
+            <p data-i18n="wf_p">
               Designed for non-technical Windows users. Every step happens
               inside one calm desktop window with plain files you own.
             </p>
           </div>
           <div class="steps-grid">
             <article class="step-card">
-              <span class="step-num">STEP 01</span>
-              <h3>Unzip &amp; open</h3>
-              <p>
+              <span class="step-num" data-i18n="wf_s1_n">STEP 01</span>
+              <h3 data-i18n="wf_s1_h">Unzip &amp; open</h3>
+              <p data-i18n-html="wf_s1_p">
                 Extract <code>MiTx.exe</code> anywhere. It automatically creates
                 <code>Input/</code>, <code>Output/</code>, and <code>data/</code>
                 beside the app and defaults to TinyASR Lite (no Python or GPU).
               </p>
             </article>
             <article class="step-card">
-              <span class="step-num">STEP 02</span>
-              <h3>Drag &amp; transcribe</h3>
-              <p>
+              <span class="step-num" data-i18n="wf_s2_n">STEP 02</span>
+              <h3 data-i18n="wf_s2_h">Drag &amp; transcribe</h3>
+              <p data-i18n-html="wf_s2_p">
                 Drop any <code>.m4a</code>, <code>.mp3</code>, <code>.wav</code>,
                 <code>.flac</code>, <code>.ogg</code>, <code>.mp4</code>, or
                 <code>.webm</code> file onto the window. MiTx copies it safely and
@@ -180,18 +190,18 @@
               </p>
             </article>
             <article class="step-card">
-              <span class="step-num">STEP 03</span>
-              <h3>Act in one click</h3>
-              <p>
+              <span class="step-num" data-i18n="wf_s3_n">STEP 03</span>
+              <h3 data-i18n="wf_s3_h">Act in one click</h3>
+              <p data-i18n-html="wf_s3_p">
                 The moment a job finishes, MiTx refreshes and shows four instant
                 buttons: <strong>Read Transcript</strong>, <strong>Copy Text</strong>,
                 <strong>Summarize with AI</strong>, and <strong>Open File</strong>.
               </p>
             </article>
             <article class="step-card">
-              <span class="step-num">STEP 04</span>
-              <h3>Sync AI &amp; track work</h3>
-              <p>
+              <span class="step-num" data-i18n="wf_s4_n">STEP 04</span>
+              <h3 data-i18n="wf_s4_h">Sync AI &amp; track work</h3>
+              <p data-i18n="wf_s4_p">
                 Paste the generated prompt into Antigravity, Cursor, or Claude
                 Desktop. Your AI saves summaries and action items straight back
                 into MiTx with Smart Radar alerts.
@@ -205,9 +215,9 @@
       <section class="section section-alt" id="preview">
         <div class="container">
           <div class="section-head">
-            <span class="section-kicker">Interactive App Tour</span>
-            <h2>Every screen, crystal clear.</h2>
-            <p>
+            <span class="section-kicker" data-i18n="tour_kicker">Interactive App Tour</span>
+            <h2 data-i18n="tour_h2">Every screen, crystal clear.</h2>
+            <p data-i18n-html="tour_p">
               Explore all four core screens in real, border-free captures using
               synthetic fixture data (<code>--fixtures</code>) — zero private
               recordings or transcripts.
@@ -215,19 +225,19 @@
           </div>
 
           <div class="tabs" role="tablist" aria-label="MiTx screens">
-            <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tour="meetings-light">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tour="meetings-light" data-i18n="tab_ml">
               Meetings · Light
             </button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tour="meetings-dark">
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tour="meetings-dark" data-i18n="tab_md">
               Meetings · Dark
             </button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tour="actions-light">
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tour="actions-light" data-i18n="tab_al">
               Action Items &amp; Radar
             </button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tour="queue-light">
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tour="queue-light" data-i18n="tab_ql">
               Transcription Queue
             </button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tour="setup-light">
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tour="setup-light" data-i18n="tab_sl">
               Setup &amp; AI (MCP)
             </button>
           </div>
@@ -263,18 +273,18 @@
       <section class="section" id="features">
         <div class="container">
           <div class="section-head">
-            <span class="section-kicker">Complete Meeting Suite</span>
-            <h2>Built for calm, reliable daily use.</h2>
-            <p>
+            <span class="section-kicker" data-i18n="feat_kicker">Complete Meeting Suite</span>
+            <h2 data-i18n="feat_h2">Built for calm, reliable daily use.</h2>
+            <p data-i18n="feat_p">
               Everything needed to capture, search, review, and follow through on
               meetings without uploading a single byte of audio.
             </p>
           </div>
           <div class="bento-grid">
             <article class="bento-card bento-7">
-              <span class="bento-tag">Offline Transcription</span>
-              <h3>Two engines built in: ultra-light CPU or full GPU accuracy</h3>
-              <p>
+              <span class="bento-tag" data-i18n="b1_tag">Offline Transcription</span>
+              <h3 data-i18n="b1_h">Two engines built in: ultra-light CPU or full GPU accuracy</h3>
+              <p data-i18n-html="b1_p">
                 Run <strong>TinyASR Lite</strong> (~35 MB INT4 Zipformer) in pure
                 Rust with zero Python or GPU required. Switch to
                 <strong>PhoWhisper Large</strong> whenever you want CUDA fp16
@@ -292,23 +302,23 @@
             </article>
 
             <article class="bento-card bento-5">
-              <span class="bento-tag">Queue Control</span>
-              <h3>Cancel stuck jobs immediately</h3>
-              <p>
+              <span class="bento-tag" data-i18n="b2_tag">Queue Control</span>
+              <h3 data-i18n="b2_h">Cancel stuck jobs immediately</h3>
+              <p data-i18n-html="b2_p">
                 Per-job <strong>Stop</strong> and header <strong>Stop all</strong>
                 buttons terminate active workers cleanly (both Rust threads and
                 Python process trees) and free the queue with one click.
               </p>
               <div class="bento-meta">
-                <span class="chip">Atomic cancel</span>
-                <span class="chip">Clear history</span>
+                <span class="chip" data-i18n="b2_c1">Atomic cancel</span>
+                <span class="chip" data-i18n="b2_c2">Clear history</span>
               </div>
             </article>
 
             <article class="bento-card bento-4">
-              <span class="bento-tag">Smart Memory</span>
-              <h3>Search every word &amp; prep in seconds</h3>
-              <p>
+              <span class="bento-tag" data-i18n="b3_tag">Smart Memory</span>
+              <h3 data-i18n="b3_h">Search every word &amp; prep in seconds</h3>
+              <p data-i18n-html="b3_p">
                 Full-text snippet search spans every saved transcript, paired
                 with a <code>Ctrl+K</code> Spotlight palette and Pre-Meeting
                 Briefs per teammate.
@@ -316,21 +326,21 @@
             </article>
 
             <article class="bento-card bento-4">
-              <span class="bento-tag">Action Tracker</span>
-              <h3>Catch overdue work early</h3>
-              <p>
+              <span class="bento-tag" data-i18n="b4_tag">Action Tracker</span>
+              <h3 data-i18n="b4_h">Catch overdue work early</h3>
+              <p data-i18n="b4_p">
                 Track owners, due dates, and source meetings. Smart Radar flags
                 overdue items and work carried across weeks before deadlines slip.
               </p>
             </article>
 
             <article class="bento-card bento-4">
-              <span class="bento-tag">Local-First Safety</span>
-              <h3>Non-destructive &amp; memory safe</h3>
-              <p>
+              <span class="bento-tag" data-i18n="b5_tag">Local-First Safety</span>
+              <h3 data-i18n="b5_h">Non-destructive &amp; memory safe</h3>
+              <p data-i18n-html="b5_p">
                 Originals in <code>Input/</code> are never deleted or renamed.
                 Compiled with <code>#![forbid(unsafe_code)]</code> and covered by
-                14/14 unit tests.
+                16/16 unit tests.
               </p>
             </article>
           </div>
@@ -341,9 +351,9 @@
       <section class="section section-alt" id="engines">
         <div class="container">
           <div class="section-head">
-            <span class="section-kicker">Recognition Engines</span>
-            <h2>Fast on laptops. Accurate on GPUs.</h2>
-            <p>
+            <span class="section-kicker" data-i18n="eng_kicker">Recognition Engines</span>
+            <h2 data-i18n="eng_h2">Fast on laptops. Accurate on GPUs.</h2>
+            <p data-i18n-html="eng_p">
               Switch anytime in <strong>Settings &amp; AI → Step 3</strong>. Both
               engines save plain UTF-8 transcripts in <code>Output/</code> and
               keep untouched backups as <code>.raw.txt</code>.
@@ -353,41 +363,41 @@
             <table>
               <thead>
                 <tr>
-                  <th>Criteria</th>
-                  <th>TinyASR Lite (default)</th>
-                  <th>PhoWhisper Large (optional)</th>
+                  <th data-i18n="th_criteria">Criteria</th>
+                  <th data-i18n="th_tiny">TinyASR Lite (default)</th>
+                  <th data-i18n="th_pho">PhoWhisper Large (optional)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Runtime</td>
-                  <td>Pure Rust — zero Python, zero Conda</td>
-                  <td>Local Python bridge (<code>setup.bat</code>)</td>
+                  <td data-i18n="e_r1_k">Runtime</td>
+                  <td data-i18n="e_r1_a">Pure Rust — zero Python, zero Conda</td>
+                  <td data-i18n-html="e_r1_b">Local Python bridge (<code>setup.bat</code>)</td>
                 </tr>
                 <tr>
-                  <td>Model download</td>
-                  <td>~35 MB INT4 Zipformer (auto on first run)</td>
-                  <td>~3 GB CTranslate2 weights</td>
+                  <td data-i18n="e_r2_k">Model download</td>
+                  <td data-i18n="e_r2_a">~35 MB INT4 Zipformer (auto on first run)</td>
+                  <td data-i18n="e_r2_b">~3 GB CTranslate2 weights</td>
                 </tr>
                 <tr>
-                  <td>Hardware</td>
-                  <td>Any Windows CPU (no GPU needed)</td>
-                  <td>NVIDIA GPU ≥ 4 GB VRAM (CUDA)</td>
+                  <td data-i18n="e_r3_k">Hardware</td>
+                  <td data-i18n="e_r3_a">Any Windows CPU (no GPU needed)</td>
+                  <td data-i18n="e_r3_b">NVIDIA GPU ≥ 4 GB VRAM (CUDA)</td>
                 </tr>
                 <tr>
-                  <td>Measured speed</td>
-                  <td>1.33s for 30s audio (i5-10400F, 8 threads)</td>
-                  <td>Fast GPU fp16 batching</td>
+                  <td data-i18n="e_r4_k">Measured speed</td>
+                  <td data-i18n="e_r4_a">1.33s for 30s audio (i5-10400F, 8 threads)</td>
+                  <td data-i18n="e_r4_b">Fast GPU fp16 batching</td>
                 </tr>
                 <tr>
-                  <td>Output format</td>
-                  <td><code>[MM:SS]</code> timestamps &amp; TinyPar paragraphs</td>
-                  <td>Full transcript + speaker diarization</td>
+                  <td data-i18n="e_r5_k">Output format</td>
+                  <td data-i18n-html="e_r5_a"><code>[MM:SS]</code> timestamps &amp; TinyPar paragraphs</td>
+                  <td data-i18n="e_r5_b">Full transcript + speaker diarization</td>
                 </tr>
                 <tr>
-                  <td>Choose this if…</td>
-                  <td>You want instant, zero-setup transcription on any PC</td>
-                  <td>You record long meetings and have an NVIDIA GPU</td>
+                  <td data-i18n="e_r6_k">Choose this if…</td>
+                  <td data-i18n="e_r6_a">You want instant, zero-setup transcription on any PC</td>
+                  <td data-i18n="e_r6_b">You record long meetings and have an NVIDIA GPU</td>
                 </tr>
               </tbody>
             </table>
@@ -400,9 +410,9 @@
         <div class="container">
           <div class="mcp-grid">
             <div>
-              <span class="section-kicker">Built-in MCP Server</span>
-              <h2 class="mcp-heading">Pair with your AI assistant in one click.</h2>
-              <p class="mcp-intro">
+              <span class="section-kicker" data-i18n="mcp_kicker">Built-in MCP Server</span>
+              <h2 class="mcp-heading" data-i18n="mcp_h2">Pair with your AI assistant in one click.</h2>
+              <p class="mcp-intro" data-i18n-html="mcp_intro">
                 MiTx exposes a full Model Context Protocol (MCP) server over both
                 <code>STDIO</code> and local <code>Streamable HTTP</code> so your
                 AI can read transcripts, extract decisions, and write structured
@@ -410,16 +420,16 @@
               </p>
               <ul class="mcp-list">
                 <li>
-                  <strong>1-click auto-install</strong>
-                  <span>Detects Antigravity, Cursor, and Claude Desktop, backs up existing config (<code>.bak</code>), and merges cleanly.</span>
+                  <strong data-i18n="mcp_l1_h">1-click auto-install</strong>
+                  <span data-i18n-html="mcp_l1_p">Detects Antigravity, Cursor, and Claude Desktop, backs up existing config (<code>.bak</code>), and merges cleanly.</span>
                 </li>
                 <li>
-                  <strong>Works even when MiTx is closed</strong>
-                  <span><code>STDIO</code> mode runs through <code>MiTx.exe --stdio</code> with zero background daemon or open ports.</span>
+                  <strong data-i18n="mcp_l2_h">Works even when MiTx is closed</strong>
+                  <span data-i18n-html="mcp_l2_p"><code>STDIO</code> mode runs through <code>MiTx.exe --stdio</code> with zero background daemon or open ports.</span>
                 </li>
                 <li>
-                  <strong>Or 1-button copy for any client</strong>
-                  <span>Click <strong>Copy for AI</strong> in Step 2 and paste directly into VS Code, Windsurf, or Claude Code.</span>
+                  <strong data-i18n="mcp_l3_h">Or 1-button copy for any client</strong>
+                  <span data-i18n-html="mcp_l3_p">Click <strong>Copy for AI</strong> in Step 2 and paste directly into VS Code, Windsurf, or Claude Code.</span>
                 </li>
               </ul>
             </div>
@@ -430,7 +440,7 @@
                   <button type="button" class="code-tab" role="tab" aria-selected="true" data-mcp="stdio">STDIO</button>
                   <button type="button" class="code-tab" role="tab" aria-selected="false" data-mcp="http">HTTP</button>
                 </div>
-                <button type="button" class="copy-btn" data-copy-target="mcpSnippet">Copy JSON</button>
+                <button type="button" class="copy-btn" data-copy-target="mcpSnippet" data-i18n="copy_json">Copy JSON</button>
               </div>
               <pre id="mcpSnippet"><code>{
   <span class="tok-key">"mcpServers"</span>: {
@@ -445,42 +455,42 @@
 
           <div class="tools-grid">
             <div class="tool-group">
-              <h3>Setup &amp; Queue (5 tools)</h3>
+              <h3 data-i18n="tg1_h">Setup &amp; Queue (5 tools)</h3>
               <ul>
-                <li><code>get_hardware_profile</code> Inspect CPU, RAM, GPU, FFmpeg</li>
-                <li><code>configure_asr</code> Save active model &amp; speaker names</li>
-                <li><code>list_audio_files</code> List recordings in <code>Input/</code></li>
-                <li><code>start_transcription</code> Queue an audio file offline</li>
-                <li><code>get_job_status</code> Poll live job progress &amp; state</li>
+                <li data-i18n-html="t_hw"><code>get_hardware_profile</code> Inspect CPU, RAM, GPU, FFmpeg</li>
+                <li data-i18n-html="t_cfg"><code>configure_asr</code> Save active model &amp; speaker names</li>
+                <li data-i18n-html="t_audio"><code>list_audio_files</code> List recordings in <code>Input/</code></li>
+                <li data-i18n-html="t_start"><code>start_transcription</code> Queue an audio file offline</li>
+                <li data-i18n-html="t_job"><code>get_job_status</code> Poll live job progress &amp; state</li>
               </ul>
             </div>
             <div class="tool-group">
-              <h3>Search &amp; Reading (4 tools)</h3>
+              <h3 data-i18n="tg2_h">Search &amp; Reading (4 tools)</h3>
               <ul>
-                <li><code>list_meetings</code> Browse meetings &amp; analysis status</li>
-                <li><code>get_meeting_transcript</code> Read full raw transcript text</li>
-                <li><code>search_meetings</code> Keyword search across transcripts</li>
-                <li><code>list_action_items</code> View owners, dates &amp; Radar state</li>
+                <li data-i18n-html="t_lm"><code>list_meetings</code> Browse meetings &amp; analysis status</li>
+                <li data-i18n-html="t_gt"><code>get_meeting_transcript</code> Read full raw transcript text</li>
+                <li data-i18n-html="t_sm"><code>search_meetings</code> Keyword search across transcripts</li>
+                <li data-i18n-html="t_la"><code>list_action_items</code> View owners, dates &amp; Radar state</li>
               </ul>
             </div>
             <div class="tool-group">
-              <h3>Write-Back to UI (3 tools)</h3>
+              <h3 data-i18n="tg3_h">Write-Back to UI (3 tools)</h3>
               <ul>
-                <li><code>save_meeting_analysis</code> Save summary, decisions, risks</li>
-                <li><code>upsert_action_item</code> Create or update follow-up tasks</li>
-                <li><code>update_action_item_status</code> FSM-validated status changes</li>
+                <li data-i18n-html="t_sa"><code>save_meeting_analysis</code> Save summary, decisions, risks</li>
+                <li data-i18n-html="t_ua"><code>upsert_action_item</code> Create or update follow-up tasks</li>
+                <li data-i18n-html="t_us"><code>update_action_item_status</code> FSM-validated status changes</li>
               </ul>
             </div>
           </div>
 
           <div class="prompt-card">
             <div>
-              <strong>Example prompt to paste into your AI assistant</strong>
-              <p id="examplePrompt">
+              <strong data-i18n="prompt_label">Example prompt to paste into your AI assistant</strong>
+              <p id="examplePrompt" data-i18n="prompt_text">
                 "Read my latest unanalyzed meeting in MiTx using get_meeting_transcript, summarize key decisions and risks, extract every action item with owner and due date, and save everything back using save_meeting_analysis and upsert_action_item."
               </p>
             </div>
-            <button type="button" class="btn btn-secondary btn-sm" data-copy-target="examplePrompt">
+            <button type="button" class="btn btn-secondary btn-sm" data-copy-target="examplePrompt" data-i18n="copy_prompt">
               Copy Prompt
             </button>
           </div>
@@ -491,9 +501,9 @@
       <section class="section section-alt" id="install">
         <div class="container">
           <div class="section-head">
-            <span class="section-kicker">Install &amp; Privacy</span>
-            <h2>Two ways to run. Zero hidden storage.</h2>
-            <p>
+            <span class="section-kicker" data-i18n="inst_kicker">Install &amp; Privacy</span>
+            <h2 data-i18n="inst_h2">Two ways to run. Zero hidden storage.</h2>
+            <p data-i18n="inst_p">
               Whether you want a 3.1 MB portable download or prefer compiling from
               Rust source, every byte stays visible in plain folders.
             </p>
@@ -501,16 +511,16 @@
 
           <div class="install-grid">
             <div class="install-card">
-              <h3>Portable Windows (No coding)</h3>
+              <h3 data-i18n="inst_c1_h">Portable Windows (No coding)</h3>
               <ol class="install-steps">
-                <li>Install FFmpeg once so MiTx can decode any audio format.</li>
-                <li>Download and unzip <code>MiTx-v0.2.0-windows-x64.zip</code> anywhere.</li>
-                <li>Double-click <code>MiTx.exe</code> and drag in a recording.</li>
+                <li data-i18n="inst_c1_s1">Install FFmpeg once so MiTx can decode any audio format.</li>
+                <li data-i18n-html="inst_c1_s2">Download and unzip <code>MiTx-v0.2.0-windows-x64.zip</code> anywhere.</li>
+                <li data-i18n-html="inst_c1_s3">Double-click <code>MiTx.exe</code> and drag in a recording.</li>
               </ol>
               <div class="code-card">
                 <div class="code-head">
                   <span>PowerShell</span>
-                  <button type="button" class="copy-btn" data-copy-target="portableCmd">Copy</button>
+                  <button type="button" class="copy-btn" data-copy-target="portableCmd" data-i18n="copy">Copy</button>
                 </div>
                 <pre id="portableCmd"><code>winget install Gyan.FFmpeg
 <span class="tok-comment"># Optional: verify release zip checksum</span>
@@ -519,16 +529,16 @@ Get-FileHash .\MiTx-v0.2.0-windows-x64.zip -Algorithm SHA256</code></pre>
             </div>
 
             <div class="install-card">
-              <h3>Build from Source (Rust)</h3>
+              <h3 data-i18n="inst_c2_h">Build from Source (Rust)</h3>
               <ol class="install-steps">
-                <li>Clone the repository and enter <code>rattle_hub/</code>.</li>
-                <li>Run the 14 unit tests and compile an optimized release build.</li>
-                <li>Use <code>--fixtures</code> anytime to test with synthetic demo data.</li>
+                <li data-i18n-html="inst_c2_s1">Clone the repository and enter <code>rattle_hub/</code>.</li>
+                <li data-i18n="inst_c2_s2">Run the 16 unit tests and compile an optimized release build.</li>
+                <li data-i18n-html="inst_c2_s3">Use <code>--fixtures</code> anytime to test with synthetic demo data.</li>
               </ol>
               <div class="code-card">
                 <div class="code-head">
                   <span>PowerShell</span>
-                  <button type="button" class="copy-btn" data-copy-target="sourceCmd">Copy</button>
+                  <button type="button" class="copy-btn" data-copy-target="sourceCmd" data-i18n="copy">Copy</button>
                 </div>
                 <pre id="sourceCmd"><code>git clone https://github.com/chusaubanh/MiTx.git
 cd MiTx/rattle_hub
@@ -541,19 +551,19 @@ cargo test &amp;&amp; cargo build --release
           <div class="folder-map" aria-label="Local folder structure">
             <div class="folder-item">
               <code>Input/</code>
-              <p>Dropped recordings. Copied safely — never deleted or renamed.</p>
+              <p data-i18n="f_input">Dropped recordings. Copied safely — never deleted or renamed.</p>
             </div>
             <div class="folder-item">
               <code>Output/</code>
-              <p>Plain UTF-8 transcripts formatted as <code>YYYY-MM-DD_name.txt</code>.</p>
+              <p data-i18n-html="f_output">Plain UTF-8 transcripts formatted as <code>YYYY-MM-DD_name.txt</code>.</p>
             </div>
             <div class="folder-item">
               <code>.raw.txt</code>
-              <p>Untouched raw backup saved automatically alongside each transcript.</p>
+              <p data-i18n="f_raw">Untouched raw backup saved automatically alongside each transcript.</p>
             </div>
             <div class="folder-item">
               <code>data/</code>
-              <p>Local JSON for meetings, actions, job history, and cached models.</p>
+              <p data-i18n="f_data">Local JSON for meetings, actions, job history, and cached models.</p>
             </div>
           </div>
         </div>
@@ -564,12 +574,12 @@ cargo test &amp;&amp; cargo build --release
         <div class="container">
           <div class="section-head">
             <span class="section-kicker">FAQ</span>
-            <h2>Common questions.</h2>
+            <h2 data-i18n="faq_h2">Common questions.</h2>
           </div>
           <div class="faq-list">
             <details open>
-              <summary>Does MiTx work without a GPU or Python installed?</summary>
-              <p>
+              <summary data-i18n="q1">Does MiTx work without a GPU or Python installed?</summary>
+              <p data-i18n-html="a1">
                 Yes. MiTx defaults to TinyASR Lite (a ~35 MB INT4 speech model
                 running directly in Rust on CPU). Unzip the portable release,
                 ensure FFmpeg is installed (<code>winget install Gyan.FFmpeg</code>),
@@ -577,8 +587,8 @@ cargo test &amp;&amp; cargo build --release
               </p>
             </details>
             <details>
-              <summary>Does MiTx upload my meeting recordings to the cloud?</summary>
-              <p>
+              <summary data-i18n="q2">Does MiTx upload my meeting recordings to the cloud?</summary>
+              <p data-i18n-html="a2">
                 No. Audio files, transcripts, summaries, and action items stay
                 on your local drive inside <code>Input/</code>,
                 <code>Output/</code>, and <code>data/</code>. The only automatic
@@ -587,16 +597,16 @@ cargo test &amp;&amp; cargo build --release
               </p>
             </details>
             <details>
-              <summary>What if a transcription gets stuck or I pick the wrong file?</summary>
-              <p>
+              <summary data-i18n="q3">What if a transcription gets stuck or I pick the wrong file?</summary>
+              <p data-i18n-html="a3">
                 Click <strong>Stop</strong> on that job or <strong>Stop all</strong>
                 at the top of the Progress card. MiTx signals the Rust engine or
                 terminates the Python worker tree immediately and frees the queue.
               </p>
             </details>
             <details>
-              <summary>Which AI assistants work with the built-in MCP server?</summary>
-              <p>
+              <summary data-i18n="q4">Which AI assistants work with the built-in MCP server?</summary>
+              <p data-i18n="a4">
                 Any MCP-compatible client works. MiTx detects and configures
                 Antigravity, Cursor, and Claude Desktop automatically, and offers
                 a 1-click prompt for tools such as VS Code, Windsurf, or Claude
@@ -604,12 +614,11 @@ cargo test &amp;&amp; cargo build --release
               </p>
             </details>
             <details>
-              <summary>Which languages are supported right now?</summary>
-              <p>
-                Built-in defaults currently focus on Vietnamese meetings
-                (<code>tinyasr-vi-int4</code> and <code>PhoWhisper Large</code>).
-                Because TinyASR supports 75 languages, additional quantized
-                models can be added cleanly.
+              <summary data-i18n="q5">Can I switch between English and Vietnamese?</summary>
+              <p data-i18n-html="a5">
+                Yes. Both the desktop app and this website default to
+                <strong>English</strong> and include a 1-click <strong>VI / EN</strong>
+                toggle (also available via <code>Ctrl+K</code> inside the app).
               </p>
             </details>
           </div>
@@ -620,8 +629,8 @@ cargo test &amp;&amp; cargo build --release
       <section class="cta-band">
         <div class="container cta-inner">
           <div>
-            <h2>Ready for calmer, private meetings?</h2>
-            <p>
+            <h2 data-i18n="cta_band_h">Ready for calmer, private meetings?</h2>
+            <p data-i18n="cta_band_p">
               Download the portable Windows build — 3.11 MB, MIT licensed, no
               account required.
             </p>
@@ -630,12 +639,14 @@ cargo test &amp;&amp; cargo build --release
             <a
               href="https://github.com/chusaubanh/MiTx/releases/latest"
               class="btn btn-primary btn-lg"
+              data-i18n="cta_download"
             >
               Download for Windows
             </a>
             <a
               href="https://github.com/chusaubanh/MiTx/blob/main/rattle_hub/MCP_AGENT_GUIDE.md"
               class="btn btn-secondary btn-lg"
+              data-i18n="cta_mcp_guide"
             >
               Read MCP Guide
             </a>
@@ -646,7 +657,7 @@ cargo test &amp;&amp; cargo build --release
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>MiTx v0.2.0 · Built in Rust with egui &amp; TinyASR · MIT License</span>
+        <span data-i18n="footer_copy">MiTx v0.2.0 · Built in Rust with egui &amp; TinyASR · MIT License</span>
         <div class="footer-links">
           <a href="https://github.com/chusaubanh/MiTx">GitHub</a>
           <a href="https://github.com/chusaubanh/MiTx/releases">Releases</a>
@@ -660,11 +671,304 @@ cargo test &amp;&amp; cargo build --release
       (function () {
         var root = document.documentElement;
         var themeBtn = document.getElementById("themeToggle");
+        var langBtn = document.getElementById("langToggle");
         var heroShot = document.getElementById("heroShot");
+        var currentLang = "en";
+        var currentTheme = "light";
+        var currentTour = "meetings-light";
+
+        var VI_TEXT = {
+          nav_workflow: "Quy trình",
+          nav_preview: "Xem trước",
+          nav_features: "Tính năng",
+          nav_engines: "Engine",
+          nav_mcp: "MCP Server",
+          nav_install: "Cài đặt",
+          nav_faq: "Hỏi đáp",
+          cta_download: "Tải cho Windows",
+          cta_github: "Xem trên GitHub",
+          cta_mcp_guide: "Hướng dẫn MCP",
+          hero_eyebrow: "Mã nguồn mở · Thuần Rust · Windows 10/11",
+          hero_h1: "Họp riêng tư.<br />Không tải lên đám mây.",
+          hero_sub: "Gỡ băng ngoại tuyến, tìm kiếm biên bản, theo dõi việc cần làm và MCP Server tích hợp sẵn — trong một ứng dụng Windows portable.",
+          proof_1: "Bản phát hành Windows siêu gọn",
+          proof_2: "Nhanh hơn thời gian thực trên CPU (TinyASR)",
+          proof_3_val: "12 công cụ",
+          proof_3: "MCP Server tích hợp (STDIO & HTTP)",
+          proof_4_val: "100% cục bộ",
+          proof_4: "Âm thanh & biên bản lưu ngay trên máy",
+          wf_kicker: "Cách hoạt động",
+          wf_h2: "Từ file ghi âm đến quyết định rõ ràng trong 60 giây.",
+          wf_p: "Thiết kế cho người không rành kỹ thuật trên Windows. Mọi thao tác gọn trong một cửa sổ sạch đẹp với file thường dễ sở hữu.",
+          wf_s1_n: "BƯỚC 01",
+          wf_s1_h: "Giải nén & mở ngay",
+          wf_s1_p: "Giải nén <code>MiTx.exe</code> ở bất kỳ đâu. App tự tạo <code>Input/</code>, <code>Output/</code>, <code>data/</code> ngay cạnh file và mặc định chạy TinyASR Lite (không cần Python/GPU).",
+          wf_s2_n: "BƯỚC 02",
+          wf_s2_h: "Kéo thả & gỡ băng",
+          wf_s2_p: "Kéo file <code>.m4a</code>, <code>.mp3</code>, <code>.wav</code>, <code>.flac</code>, <code>.ogg</code>, <code>.mp4</code> hoặc <code>.webm</code> vào cửa sổ. MiTx sao chép an toàn và bắt đầu gỡ băng offline.",
+          wf_s3_n: "BƯỚC 03",
+          wf_s3_h: "Thao tác 1 cú nhấp",
+          wf_s3_p: "Vừa gỡ xong là app tự cập nhật và hiện 4 nút liền tay: <strong>Xem biên bản</strong>, <strong>Copy nội dung</strong>, <strong>Nhờ AI tóm tắt</strong> và <strong>Mở file</strong>.",
+          wf_s4_n: "BƯỚC 04",
+          wf_s4_h: "Đồng bộ AI & theo dõi việc",
+          wf_s4_p: "Dán câu lệnh có sẵn vào Antigravity, Cursor hoặc Claude Desktop. Trợ lý AI tự ghi tóm tắt và việc cần làm kèm cảnh báo Smart Radar ngược lên MiTx.",
+          tour_kicker: "Tham quan giao diện",
+          tour_h2: "Từng màn hình rõ ràng, dễ hiểu.",
+          tour_p: "Khám phá đủ 4 màn hình chính qua ảnh chụp sắc nét không viền đen từ dữ liệu mẫu (<code>--fixtures</code>) — không chứa nội dung họp thật.",
+          tab_ml: "Cuộc họp · Sáng",
+          tab_md: "Cuộc họp · Tối",
+          tab_al: "Việc cần làm & Radar",
+          tab_ql: "Hàng chờ gỡ băng",
+          tab_sl: "Cài đặt & AI (MCP)",
+          feat_kicker: "Bộ ứng dụng họp toàn diện",
+          feat_h2: "Nhẹ nhàng, ổn định cho công việc hàng ngày.",
+          feat_p: "Đủ mọi thứ để ghi lại, tra cứu, tổng hợp và bám sát cam kết sau cuộc họp mà không gửi một byte âm thanh nào lên cloud.",
+          b1_tag: "Gỡ băng ngoại tuyến",
+          b1_h: "2 engine tích hợp: CPU siêu nhẹ hoặc GPU chuẩn cao nhất",
+          b1_p: "Chạy <strong>TinyASR Lite</strong> (~35 MB INT4 Zipformer) thuần Rust không cần Python/GPU. Đổi sang <strong>PhoWhisper Large</strong> khi cần độ chính xác CUDA fp16 và tách người nói.",
+          b2_tag: "Kiểm soát hàng chờ",
+          b2_h: "Dừng ngay các lượt bị kẹt",
+          b2_p: "Nút <strong>Dừng</strong> từng lượt và <strong>Dừng tất cả</strong> ngắt gọn cả tiến trình Rust lẫn cây tiến trình Python để giải phóng hàng chờ chỉ với 1 click.",
+          b2_c1: "Hủy tức thì",
+          b2_c2: "Dọn lịch sử",
+          b3_tag: "Trí nhớ thông minh",
+          b3_h: "Tìm xuyên biên bản & chuẩn bị họp",
+          b3_p: "Tìm từ khóa kèm trích đoạn trên toàn bộ file gốc, mở nhanh qua <code>Ctrl+K</code> và xem Pre-Meeting Brief theo từng đồng nghiệp.",
+          b4_tag: "Theo dõi công việc",
+          b4_h: "Phát hiện việc trễ hạn từ sớm",
+          b4_p: "Quản lý người phụ trách, hạn chót và liên kết biên bản. Smart Radar tự gắn nhãn việc quá hạn hoặc treo nhiều tuần.",
+          b5_tag: "An toàn cục bộ",
+          b5_h: "Không xóa file gốc & an toàn bộ nhớ",
+          b5_p: "Bản ghi trong <code>Input/</code> không bao giờ bị xóa hay đổi tên. Biên dịch với <code>#![forbid(unsafe_code)]</code> và 16/16 unit test.",
+          eng_kicker: "So sánh engine nhận dạng",
+          eng_h2: "Nhanh trên laptop. Chuẩn trên GPU.",
+          eng_p: "Chuyển đổi bất cứ lúc nào tại <strong>Cài đặt & AI → Bước 3</strong>. Cả hai đều lưu biên bản UTF-8 tại <code>Output/</code> kèm bản sao gốc <code>.raw.txt</code>.",
+          th_criteria: "Tiêu chí",
+          th_tiny: "TinyASR Lite (mặc định)",
+          th_pho: "PhoWhisper Large (tùy chọn)",
+          e_r1_k: "Nền tảng chạy",
+          e_r1_a: "Thuần Rust — không cần Python, không Conda",
+          e_r1_b: "Cầu nối Python cục bộ (<code>setup.bat</code>)",
+          e_r2_k: "Dung lượng model",
+          e_r2_a: "~35 MB INT4 Zipformer (tự tải lần đầu)",
+          e_r2_b: "~3 GB CTranslate2",
+          e_r3_k: "Phần cứng",
+          e_r3_a: "Mọi CPU Windows (không cần GPU)",
+          e_r3_b: "GPU NVIDIA ≥ 4 GB VRAM (CUDA)",
+          e_r4_k: "Tốc độ đo thực tế",
+          e_r4_a: "1.33s cho 30s audio (i5-10400F, 8 luồng)",
+          e_r4_b: "Nhanh với GPU fp16",
+          e_r5_k: "Định dạng đầu ra",
+          e_r5_a: "Mốc thời gian <code>[MM:SS]</code> & ngắt đoạn TinyPar",
+          e_r5_b: "Biên bản đầy đủ + tách tên người nói",
+          e_r6_k: "Nên chọn khi…",
+          e_r6_a: "Muốn dùng ngay trên mọi máy, không cài đặt",
+          e_r6_b: "Họp dài và có sẵn GPU NVIDIA",
+          mcp_kicker: "MCP Server tích hợp",
+          mcp_h2: "Kết nối trợ lý AI chỉ với 1 cú nhấp.",
+          mcp_intro: "MiTx mở sẵn Model Context Protocol (MCP) server qua cả <code>STDIO</code> lẫn <code>Streamable HTTP</code> cục bộ để AI đọc biên bản, rút quyết định và ghi tóm tắt ngược lên app.",
+          mcp_l1_h: "Gắn tự động 1-click",
+          mcp_l1_p: "Tự nhận diện Antigravity, Cursor và Claude Desktop, sao lưu cấu hình cũ (<code>.bak</code>) trước khi gộp.",
+          mcp_l2_h: "Hoạt động kể cả khi đóng app",
+          mcp_l2_p: "Chế độ <code>STDIO</code> chạy trực tiếp qua <code>MiTx.exe --stdio</code>, không cần chạy nền.",
+          mcp_l3_h: "Hoặc 1 nút copy cho mọi AI Client",
+          mcp_l3_p: "Bấm <strong>Copy để AI tự kết nối</strong> ở Bước 2 rồi dán thẳng vào VS Code, Windsurf hoặc Claude Code.",
+          copy_json: "Copy JSON",
+          tg1_h: "Cấu hình & Hàng chờ (5 công cụ)",
+          tg2_h: "Tìm kiếm & Đọc (4 công cụ)",
+          tg3_h: "Ghi ngược lên UI (3 công cụ)",
+          t_hw: "<code>get_hardware_profile</code> Đọc CPU, RAM, GPU, FFmpeg",
+          t_cfg: "<code>configure_asr</code> Lưu model & tên người họp",
+          t_audio: "<code>list_audio_files</code> Xem file ghi âm trong <code>Input/</code>",
+          t_start: "<code>start_transcription</code> Đưa file vào hàng chờ gỡ băng",
+          t_job: "<code>get_job_status</code> Kiểm tra tiến độ gỡ băng",
+          t_lm: "<code>list_meetings</code> Duyệt cuộc họp & trạng thái tóm tắt",
+          t_gt: "<code>get_meeting_transcript</code> Đọc nguyên văn biên bản",
+          t_sm: "<code>search_meetings</code> Tìm từ khóa xuyên biên bản",
+          t_la: "<code>list_action_items</code> Xem việc cần làm & cảnh báo Radar",
+          t_sa: "<code>save_meeting_analysis</code> Lưu tóm tắt, quyết định, rủi ro",
+          t_ua: "<code>upsert_action_item</code> Tạo hoặc cập nhật việc cần làm",
+          t_us: "<code>update_action_item_status</code> Chuyển trạng thái theo FSM",
+          prompt_label: "Câu lệnh mẫu dán vào khung chat AI",
+          prompt_text: "\"Hãy đọc cuộc họp mới nhất chưa tóm tắt trong MiTx bằng get_meeting_transcript, tổng hợp quyết định và vướng mắc, rút toàn bộ việc cần làm kèm người phụ trách/hạn chót rồi lưu lại bằng save_meeting_analysis và upsert_action_item.\"",
+          copy_prompt: "Copy câu lệnh",
+          inst_kicker: "Cài đặt & Riêng tư",
+          inst_h2: "Hai cách chạy. Không dữ liệu ẩn.",
+          inst_p: "Dù chọn bản portable 3.1 MB hay tự biên dịch từ mã nguồn Rust, mọi dữ liệu đều nằm trong thư mục rõ ràng.",
+          inst_c1_h: "Bản Portable Windows (Không cần code)",
+          inst_c1_s1: "Cài FFmpeg một lần để MiTx giải mã mọi định dạng âm thanh.",
+          inst_c1_s2: "Tải và giải nén <code>MiTx-v0.2.0-windows-x64.zip</code> ở bất kỳ đâu.",
+          inst_c1_s3: "Mở <code>MiTx.exe</code> và kéo thả file ghi âm vào.",
+          inst_c2_h: "Tự biên dịch từ mã nguồn (Rust)",
+          inst_c2_s1: "Clone repo và đi vào thư mục <code>rattle_hub/</code>.",
+          inst_c2_s2: "Chạy 16 unit test và biên dịch bản release tối ưu.",
+          inst_c2_s3: "Dùng cờ <code>--fixtures</code> để thử bằng dữ liệu mẫu.",
+          copy: "Copy",
+          f_input: "Bản ghi đã kéo thả. Sao chép an toàn — không xóa hay đổi tên.",
+          f_output: "Biên bản UTF-8 dạng <code>YYYY-MM-DD_name.txt</code>.",
+          f_raw: "Bản sao thô nguyên gốc lưu tự động cạnh mỗi biên bản.",
+          f_data: "JSON cục bộ lưu cuộc họp, việc cần làm, lịch sử và model.",
+          faq_h2: "Câu hỏi thường gặp.",
+          q1: "MiTx có chạy được khi không có GPU hay Python không?",
+          a1: "Có. MiTx mặc định dùng TinyASR Lite (~35 MB INT4 chạy thuần Rust trên CPU). Chỉ cần giải nén bản portable, có sẵn FFmpeg (<code>winget install Gyan.FFmpeg</code>) và mở <code>MiTx.exe</code>.",
+          q2: "MiTx có tải file ghi âm lên đám mây không?",
+          a2: "Không. Âm thanh, biên bản, tóm tắt và việc cần làm nằm hoàn toàn trong <code>Input/</code>, <code>Output/</code> và <code>data/</code> trên máy bạn. Kết nối mạng duy nhất là tải model TinyASR từ Hugging Face ở lần chạy đầu.",
+          q3: "Nếu bị kẹt hoặc chọn nhầm file thì sao?",
+          a3: "Bấm <strong>Dừng</strong> trên lượt đó hoặc <strong>Dừng tất cả</strong> ở đầu bảng Tiến độ. MiTx ngắt ngay luồng Rust hoặc cây tiến trình Python để giải phóng hàng chờ.",
+          q4: "Trợ lý AI nào dùng được với MCP Server tích hợp?",
+          a4: "Mọi ứng dụng hỗ trợ MCP đều dùng được. MiTx tự nhận diện và gắn cho Antigravity, Cursor, Claude Desktop; đồng thời có sẵn nút copy cho VS Code, Windsurf, Claude Code.",
+          q5: "Tôi có thể đổi qua lại giữa tiếng Anh và tiếng Việt không?",
+          a5: "Có. Cả ứng dụng desktop lẫn website này đều mặc định <strong>tiếng Anh</strong> và có nút đổi <strong>VI / EN</strong> 1 chạm (hoặc qua <code>Ctrl+K</code> trong app).",
+          cta_band_h: "Sẵn sàng cho những cuộc họp gọn gàng, riêng tư?",
+          cta_band_p: "Tải bản portable Windows — chỉ 3.11 MB, giấy phép MIT, không cần đăng ký tài khoản.",
+          footer_copy: "MiTx v0.2.0 · Viết bằng Rust với egui & TinyASR · Giấy phép MIT"
+        };
+
+        // Snapshot original English copy from DOM
+        var EN_TEXT = {};
+        var EN_HTML = {};
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          EN_TEXT[el.getAttribute("data-i18n")] = el.textContent;
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          EN_HTML[el.getAttribute("data-i18n-html")] = el.innerHTML;
+        });
+
+        var TOUR_DATA = {
+          en: {
+            "meetings-light": {
+              src: "screenshots/meetings-light.png",
+              alt: "MiTx Meetings workspace in Light Mode",
+              items: [
+                ["AI summary card", "Structured summary, key decisions, and risks written back by your AI assistant over MCP."],
+                ["Raw transcript separated", "Speaker turns stay visually distinct below so you can always verify exact quotes against the source text."],
+                ["1-click sharing", "Copy Summary, Copy Transcript, Open File, or filter by teammate to open a Pre-Meeting Brief."]
+              ]
+            },
+            "meetings-dark": {
+              src: "screenshots/meetings-dark.png",
+              alt: "MiTx Meetings workspace in Dark Mode",
+              items: [
+                ["Unified dark palette", "Every surface, pill, input, and border adapts cleanly to Dark Mode — no jarring white text boxes."],
+                ["Full-text snippet search", "Search any keyword across all meeting transcripts and jump directly to matching quotes."],
+                ["Ctrl+K quick jump", "Open meetings, people, or actions instantly without leaving the keyboard."]
+              ]
+            },
+            "actions-light": {
+              src: "screenshots/actions-light.png",
+              alt: "MiTx Action Items and Smart Radar screen",
+              items: [
+                ["Smart Radar alerts", "Automatically highlights overdue commitments and tasks carried across multiple weeks."],
+                ["Strict FSM transitions", "Completed items can only reopen to In Progress so meeting history never silently resets."],
+                ["Workload & status charts", "See open tasks by owner and status at a glance, with direct links back to the source transcript."]
+              ]
+            },
+            "queue-light": {
+              src: "screenshots/queue-light.png",
+              alt: "MiTx offline transcription queue with Stop controls",
+              items: [
+                ["Drag & drop anywhere", "Drop audio files onto the window; MiTx copies safely into Input/ without modifying originals."],
+                ["Stop & Stop all", "Cancel running or stuck jobs immediately — frees the queue for both Rust and Python engines."],
+                ["4 post-finish actions", "Completed jobs surface Read Transcript, Copy Text, Summarize with AI, and Open File right away."]
+              ]
+            },
+            "setup-light": {
+              src: "screenshots/setup-light.png",
+              alt: "MiTx hardware diagnostics and 1-click MCP setup",
+              items: [
+                ["Automatic hardware scan", "Reads OS, CPU threads, RAM, NVIDIA CUDA VRAM, and FFmpeg availability on launch."],
+                ["Two clear AI options", "Auto-connect detected apps (Antigravity, Cursor, Claude Desktop) or copy one prompt for any client."],
+                ["Engine unlocked upfront", "Switch between TinyASR Lite (35 MB) and PhoWhisper Large immediately without waiting on MCP."]
+              ]
+            }
+          },
+          vi: {
+            "meetings-light": {
+              src: "screenshots/meetings-light.png",
+              alt: "Màn hình Cuộc họp MiTx ở chế độ Sáng",
+              items: [
+                ["Thẻ tóm tắt AI", "Tóm tắt, quyết định chính và vướng mắc do trợ lý AI ghi ngược qua MCP."],
+                ["Tách riêng nguyên văn", "Lời từng người nói hiển thị riêng bên dưới để luôn đối chiếu được câu gốc."],
+                ["Chia sẻ 1 cú nhấp", "Copy tóm tắt, Copy biên bản, Mở file hoặc lọc theo đồng nghiệp để xem Pre-Meeting Brief."]
+              ]
+            },
+            "meetings-dark": {
+              src: "screenshots/meetings-dark.png",
+              alt: "Màn hình Cuộc họp MiTx ở chế độ Tối",
+              items: [
+                ["Giao diện tối đồng bộ", "Toàn bộ thẻ, nút, ô nhập liệu và đường viền đồng nhất trong Dark Mode."],
+                ["Tìm kiếm trích đoạn", "Tìm từ khóa xuyên toàn bộ biên bản và nhảy thẳng tới đoạn khớp."],
+                ["Ctrl+K mở nhanh", "Tìm cuộc họp, đồng nghiệp hoặc thao tác nhanh bằng bàn phím."]
+              ]
+            },
+            "actions-light": {
+              src: "screenshots/actions-light.png",
+              alt: "Màn hình Việc cần làm và Smart Radar",
+              items: [
+                ["Cảnh báo Smart Radar", "Tự gắn nhãn việc quá hạn hoặc treo nhiều tuần để kịp xử lý."],
+                ["Chuyển trạng thái an toàn", "Việc đã xong chỉ có thể mở lại sang Đang làm, không làm sai lịch sử."],
+                ["Biểu đồ tiến độ & phụ trách", "Nhìn ngay khối lượng việc của từng người kèm link về đúng biên bản gốc."]
+              ]
+            },
+            "queue-light": {
+              src: "screenshots/queue-light.png",
+              alt: "Hàng chờ gỡ băng ngoại tuyến với nút Dừng",
+              items: [
+                ["Kéo thả mọi nơi", "Thả file ghi âm vào cửa sổ; MiTx tự chép vào Input/ và giữ nguyên bản gốc."],
+                ["Nút Dừng & Dừng tất cả", "Ngắt ngay lượt đang chạy hoặc bị kẹt để giải phóng hàng chờ."],
+                ["4 nút sau khi gỡ xong", "Xem biên bản, Copy nội dung, Nhờ AI tóm tắt và Mở file hiện ngay bên dưới."]
+              ]
+            },
+            "setup-light": {
+              src: "screenshots/setup-light.png",
+              alt: "Kiểm tra cấu hình và gắn MCP 1-click",
+              items: [
+                ["Tự quét phần cứng", "Đọc hệ điều hành, CPU, RAM, VRAM CUDA và trạng thái FFmpeg khi mở app."],
+                ["2 lựa chọn AI gọn gàng", "Tự gắn cho app đã cài (Antigravity, Cursor, Claude Desktop) hoặc copy 1 câu lệnh cho AI khác."],
+                ["Mở khóa chọn engine sẵn", "Đổi giữa TinyASR Lite (35 MB) và PhoWhisper Large ngay không cần chờ MCP."]
+              ]
+            }
+          }
+        };
+
+        var tourTabs = document.querySelectorAll(".tab-btn");
+        var showcaseImg = document.getElementById("showcaseImg");
+        var tourCallouts = document.getElementById("tourCallouts");
+
+        function renderTour(key) {
+          currentTour = key;
+          var data = TOUR_DATA[currentLang][key];
+          if (!data) return;
+          tourTabs.forEach(function (t) {
+            t.setAttribute("aria-selected", t.getAttribute("data-tour") === key ? "true" : "false");
+          });
+          showcaseImg.src = data.src;
+          showcaseImg.alt = data.alt;
+          tourCallouts.innerHTML = data.items
+            .map(function (pair) {
+              return (
+                '<div class="callout-item"><strong>' +
+                pair[0] +
+                "</strong><span>" +
+                pair[1] +
+                "</span></div>"
+              );
+            })
+            .join("");
+        }
+
+        function updateThemeLabel() {
+          if (currentLang === "vi") {
+            themeBtn.textContent = currentTheme === "dark" ? "Sáng" : "Tối";
+          } else {
+            themeBtn.textContent = currentTheme === "dark" ? "Light" : "Dark";
+          }
+        }
 
         function applyTheme(mode) {
+          currentTheme = mode;
           root.setAttribute("data-theme", mode);
-          themeBtn.textContent = mode === "dark" ? "Light" : "Dark";
+          updateThemeLabel();
           heroShot.src =
             mode === "dark"
               ? "screenshots/meetings-dark.png"
@@ -674,95 +978,47 @@ cargo test &amp;&amp; cargo build --release
           } catch (e) {}
         }
 
-        var saved = null;
-        try {
-          saved = localStorage.getItem("mitx-theme");
-        } catch (e) {}
-        if (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-          saved = "dark";
+        function applyLang(lang) {
+          currentLang = lang === "vi" ? "vi" : "en";
+          root.setAttribute("lang", currentLang);
+          langBtn.textContent = currentLang === "en" ? "VI" : "EN";
+          document.querySelectorAll("[data-i18n]").forEach(function (el) {
+            var k = el.getAttribute("data-i18n");
+            el.textContent = currentLang === "vi" ? (VI_TEXT[k] || EN_TEXT[k]) : EN_TEXT[k];
+          });
+          document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+            var k = el.getAttribute("data-i18n-html");
+            el.innerHTML = currentLang === "vi" ? (VI_TEXT[k] || EN_HTML[k]) : EN_HTML[k];
+          });
+          updateThemeLabel();
+          renderTour(currentTour);
+          try {
+            localStorage.setItem("mitx-lang", currentLang);
+          } catch (e) {}
         }
-        applyTheme(saved === "dark" ? "dark" : "light");
+
+        var savedTheme = null;
+        var savedLang = null;
+        try {
+          savedTheme = localStorage.getItem("mitx-theme");
+          savedLang = localStorage.getItem("mitx-lang");
+        } catch (e) {}
+        if (!savedTheme && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          savedTheme = "dark";
+        }
+        applyTheme(savedTheme === "dark" ? "dark" : "light");
+        applyLang(savedLang === "vi" ? "vi" : "en");
 
         themeBtn.addEventListener("click", function () {
-          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-          applyTheme(next);
+          applyTheme(currentTheme === "dark" ? "light" : "dark");
         });
-
-        // 5-Tab App Tour with dynamic 3-point callout strip
-        var tourData = {
-          "meetings-light": {
-            src: "screenshots/meetings-light.png",
-            alt: "MiTx Meetings workspace in Light Mode",
-            items: [
-              ["AI summary card", "Structured summary, key decisions, and risks written back by your AI assistant over MCP."],
-              ["Raw transcript separated", "Speaker turns stay visually distinct below so you can always verify exact quotes against the source text."],
-              ["1-click sharing", "Copy Summary, Copy Transcript, Open File, or filter by teammate to open a Pre-Meeting Brief."]
-            ]
-          },
-          "meetings-dark": {
-            src: "screenshots/meetings-dark.png",
-            alt: "MiTx Meetings workspace in Dark Mode",
-            items: [
-              ["Unified dark palette", "Every surface, pill, input, and border adapts cleanly to Dark Mode — no jarring white text boxes."],
-              ["Full-text snippet search", "Search any keyword across all meeting transcripts and jump directly to matching quotes."],
-              ["Ctrl+K quick jump", "Open meetings, people, or actions instantly without leaving the keyboard."]
-            ]
-          },
-          "actions-light": {
-            src: "screenshots/actions-light.png",
-            alt: "MiTx Action Items and Smart Radar screen",
-            items: [
-              ["Smart Radar alerts", "Automatically highlights overdue commitments and tasks carried across multiple weeks."],
-              ["Strict FSM transitions", "Completed items can only reopen to In Progress so meeting history never silently resets."],
-              ["Workload & status charts", "See open tasks by owner and status at a glance, with direct links back to the source transcript."]
-            ]
-          },
-          "queue-light": {
-            src: "screenshots/queue-light.png",
-            alt: "MiTx offline transcription queue with Stop controls",
-            items: [
-              ["Drag & drop anywhere", "Drop audio files onto the window; MiTx copies safely into Input/ without modifying originals."],
-              ["Stop & Stop all", "Cancel running or stuck jobs immediately — frees the queue for both Rust and Python engines."],
-              ["4 post-finish actions", "Completed jobs surface Read Transcript, Copy Text, Summarize with AI, and Open File right away."]
-            ]
-          },
-          "setup-light": {
-            src: "screenshots/setup-light.png",
-            alt: "MiTx hardware diagnostics and 1-click MCP setup",
-            items: [
-              ["Automatic hardware scan", "Reads OS, CPU threads, RAM, NVIDIA CUDA VRAM, and FFmpeg availability on launch."],
-              ["Two clear AI options", "Auto-connect detected apps (Antigravity, Cursor, Claude Desktop) or copy one prompt for any client."],
-              ["Engine unlocked upfront", "Switch between TinyASR Lite (35 MB) and PhoWhisper Large immediately without waiting on MCP."]
-            ]
-          }
-        };
-
-        var tourTabs = document.querySelectorAll(".tab-btn");
-        var showcaseImg = document.getElementById("showcaseImg");
-        var tourCallouts = document.getElementById("tourCallouts");
+        langBtn.addEventListener("click", function () {
+          applyLang(currentLang === "en" ? "vi" : "en");
+        });
 
         tourTabs.forEach(function (tab) {
           tab.addEventListener("click", function () {
-            var key = tab.getAttribute("data-tour");
-            var data = tourData[key];
-            if (!data) return;
-            tourTabs.forEach(function (t) {
-              t.setAttribute("aria-selected", "false");
-            });
-            tab.setAttribute("aria-selected", "true");
-            showcaseImg.src = data.src;
-            showcaseImg.alt = data.alt;
-            tourCallouts.innerHTML = data.items
-              .map(function (pair) {
-                return (
-                  '<div class="callout-item"><strong>' +
-                  pair[0] +
-                  "</strong><span>" +
-                  pair[1] +
-                  "</span></div>"
-                );
-              })
-              .join("");
+            renderTour(tab.getAttribute("data-tour"));
           });
         });
 
@@ -788,15 +1044,16 @@ cargo test &amp;&amp; cargo build --release
 
         // Unified copy buttons
         document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
-          var original = btn.textContent;
           btn.addEventListener("click", function () {
             var target = document.getElementById(btn.getAttribute("data-copy-target"));
             if (!target || !navigator.clipboard || !navigator.clipboard.writeText) return;
+            var key = btn.getAttribute("data-i18n");
+            var prev = btn.textContent;
             var raw = (target.textContent || "").trim();
             navigator.clipboard.writeText(raw).then(function () {
-              btn.textContent = "Copied";
+              btn.textContent = currentLang === "vi" ? "Đã copy" : "Copied";
               setTimeout(function () {
-                btn.textContent = original;
+                btn.textContent = key ? (currentLang === "vi" ? VI_TEXT[key] : EN_TEXT[key]) : prev;
               }, 1600);
             });
           });

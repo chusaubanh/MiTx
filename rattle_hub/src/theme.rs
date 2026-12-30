@@ -274,20 +274,20 @@ pub fn clickable_pill(ui: &mut egui::Ui, text: &str, fg: Color32, bg: Color32) -
     ui.add(btn)
 }
 
-pub fn status_label_vi(status: &str) -> &'static str {
+pub fn status_label(status: &str, lang: crate::i18n::Lang) -> &'static str {
     match status {
-        "done" | "analyzed" => "Hoàn tất",
-        "in_progress" => "Đang làm",
-        "running" => "Đang gỡ",
-        "blocked" => "Đang vướng",
-        "error" => "Lỗi",
-        "cancelled" => "Đã dừng",
-        "queued" | "pending" => "Đang chờ",
-        _ => "Chưa làm",
+        "done" | "analyzed" => lang.t("Done", "Hoàn tất"),
+        "in_progress" => lang.t("In Progress", "Đang làm"),
+        "running" => lang.t("Running", "Đang gỡ"),
+        "blocked" => lang.t("Blocked", "Đang vướng"),
+        "error" => lang.t("Error", "Lỗi"),
+        "cancelled" => lang.t("Stopped", "Đã dừng"),
+        "queued" | "pending" => lang.t("Queued", "Đang chờ"),
+        _ => lang.t("To Do", "Chưa làm"),
     }
 }
 
-pub fn status_pill(ui: &mut egui::Ui, pal: &Palette, status: &str) {
+pub fn status_pill_lang(ui: &mut egui::Ui, pal: &Palette, status: &str, lang: crate::i18n::Lang) {
     let (fg, bg) = match status {
         "done" | "analyzed" => (pal.ok, pal.ok_soft),
         "in_progress" | "running" => (pal.accent, pal.accent_soft),
@@ -296,7 +296,7 @@ pub fn status_pill(ui: &mut egui::Ui, pal: &Palette, status: &str) {
         "cancelled" => (pal.ink_secondary, pal.bg_subtle),
         _ => (pal.ink_secondary, pal.bg_subtle),
     };
-    pill(ui, status_label_vi(status), fg, bg);
+    pill(ui, status_label(status, lang), fg, bg);
 }
 
 pub fn primary_button(ui: &mut egui::Ui, pal: &Palette, text: &str) -> egui::Response {

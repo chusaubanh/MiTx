@@ -3,6 +3,7 @@
 mod action_fsm;
 mod asr_tiny;
 mod gui;
+mod i18n;
 mod icon;
 mod mcp;
 mod mcp_installer;
@@ -113,6 +114,7 @@ fn main() {
     let mut headless_mode = false;
     let mut fixtures_mode = false;
     let mut force_dark: Option<bool> = None;
+    let mut force_lang: Option<i18n::Lang> = None;
     let mut explicit_tab: Option<u8> = None;
     let mut win_size: [f32; 2] = [1160.0, 740.0];
     let mut data_dir_arg: Option<PathBuf> = None;
@@ -146,6 +148,10 @@ fn main() {
             "--dark" => {
                 force_dark = Some(true);
                 i += 1;
+            }
+            "--lang" if i + 1 < args.len() => {
+                force_lang = Some(i18n::Lang::from_code(Some(&args[i + 1])));
+                i += 2;
             }
             "--fixtures" => {
                 fixtures_mode = true;
@@ -253,11 +259,13 @@ fn main() {
     thread::spawn(move || run_mcp_http_server(mcp_store, port));
 
     // Mở cửa sổ Desktop Native Rust (eframe / egui) với icon thương hiệu riêng
+    let startup_lang =
+        force_lang.unwrap_or_else(|| i18n::Lang::from_code(store.get_config()["language"].as_str()));
     let options = eframe::NativeOptions {
         viewport: eframe::egui::ViewportBuilder::default()
             .with_inner_size(win_size)
             .with_min_inner_size([860.0, 560.0])
-            .with_title("MiTx · Sổ tay Cuộc họp")
+            .with_title(startup_lang.window_title())
             .with_icon(icon::app_icon()),
         ..Default::default()
     };
@@ -271,6 +279,7 @@ fn main() {
                 port,
                 explicit_tab.map(Tab::from_index),
                 force_dark,
+                force_lang,
             )))
         }),
     );
