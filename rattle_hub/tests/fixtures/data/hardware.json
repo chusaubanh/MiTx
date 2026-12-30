@@ -1,0 +1,39 @@
+{
+  "available_models": [
+    {
+      "id": "pho-whisper-large-ct2",
+      "label": "PhoWhisper Large (CT2 · GPU fp16)",
+      "params": "1.55B"
+    },
+    {
+      "id": "tinyasr-vi-int4",
+      "label": "TinyASR Siêu nhẹ (35 MB · Không cần GPU/Python)",
+      "params": "INT4 · 35 MB"
+    },
+    {
+      "id": "quan-transcribe-1.0",
+      "label": "QUAN-Transcribe 1.0 (CTC · bf16)",
+      "params": "100M"
+    },
+    {
+      "id": "pho-whisper-small-ct2",
+      "label": "PhoWhisper Small (CT2 · CPU int8)",
+      "params": "244M"
+    },
+    {
+      "id": "pho-whisper-base-ct2",
+      "label": "PhoWhisper Base (CT2 · CPU int8)",
+      "params": "74M"
+    }
+  ],
+  "cpu_cores": 12,
+  "cpu_name": "Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz",
+  "cuda_available": true,
+  "ffmpeg_available": true,
+  "gpu_name": "NVIDIA GeForce RTX 3050",
+  "os": "Windows 11 (26200)",
+  "ram_gb": 31.9,
+  "recommended_model": "pho-whisper-large-ct2",
+  "scanned_at": "epoch:1798619595",
+  "vram_gb": 8.0
+}

@@ -1,0 +1,53 @@
+//! Entrypoint của Transcrible Hub Server (thuần Rattle, x86-64 Linux / WSL2).
+//! Gồm: Verified Path Guard + Verified ActionItem FSM + Bounds-safe HTTP/JSON-RPC Parser.
+
+#![never_panics]
+
+mod action_fsm;
+mod json_rpc;
+mod path_guard;
+
+use std::io::{self, Errno};
+
+const STDOUT: u32 = 1;
+
+fn write_all(mut bytes: &[u8]) -> Result<(), Errno> {
+    while bytes.len() > 0 {
+        let written = io::write(STDOUT, bytes)?;
+        bytes = bytes.split_at(written).1;
+    }
+    Ok(())
+}
+
+/// Self-check toàn bộ 3 module lõi đã chứng minh khi khởi động.
+#[total]
+fn verify_core_invariants() -> bool {
+    // 1. Path guard chặn traversal và chấp nhận đường dẫn sạch
+    let ok_path = path_guard::is_safe_relative_path(b"2026-12-28_check-in.json")
+        && !path_guard::is_safe_relative_path(b"../secret.txt")
+        && !path_guard::is_safe_relative_path(b"/etc/passwd");
+
+    // 2. ActionItem FSM chặn Done -> Todo và cho phép Done -> InProgress
+    let ok_fsm = !action_fsm::can_transition(action_fsm::STATUS_DONE, action_fsm::STATUS_TODO)
+        && action_fsm::can_transition(action_fsm::STATUS_DONE, action_fsm::STATUS_IN_PROGRESS)
+        && action_fsm::can_transition(action_fsm::STATUS_TODO, action_fsm::STATUS_DONE);
+
+    // 3. HTTP framing parser nhận đúng GET /api/health
+    let sample = b"GET /api/health HTTP/1.1\r\nHost: localhost\r\n\r\n";
+    let ok_http = match json_rpc::parse_http_head(sample) {
+        Some(span) => span.method_end == 3 && span.path_start == 4 && span.path_end == 15,
+        None => false,
+    };
+
+    ok_path && ok_fsm && ok_http
+}
+
+#[never_panics]
+fn main() -> u8 {
+    if !verify_core_invariants() {
+        let _ = write_all(b"[transcrible-hub] Core invariant check FAILED\n");
+        return 1;
+    }
+    let _ = write_all(b"[transcrible-hub] Rattle verified core OK (path_guard, action_fsm, json_rpc)\n");
+    0
+}

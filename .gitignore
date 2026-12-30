@@ -1,0 +1,34 @@
+# Dữ liệu cuộc họp riêng tư và cấu hình máy
+/Input/
+/Output/
+/data/
+/scratch/
+/config.json
+/app/models/
+/dist/
+/rattle_hub/target/
+*.bak.*
+.env
+
+# File âm thanh và model AI nặng
+*.mp3
+*.m4a
+*.wav
+*.aac
+*.ogg
+*.wma
+*.mp4
+*.amr
+*.flac
+*.tzf
+*.onnx
+*.tpar
+*.bin
+
+# Môi trường Python & file tạm
+__pycache__/
+*.py[cod]
+.venv/
+*.tmp
+Thumbs.db
+.DS_Store

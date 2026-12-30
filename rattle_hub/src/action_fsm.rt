@@ -1,0 +1,41 @@
+//! Verified ActionItem finite state machine (Rattle).
+//! States: 0 = Todo, 1 = InProgress, 2 = Blocked, 3 = Done.
+
+#![never_panics]
+
+pub const STATUS_TODO: u8 = 0;
+pub const STATUS_IN_PROGRESS: u8 = 1;
+pub const STATUS_BLOCKED: u8 = 2;
+pub const STATUS_DONE: u8 = 3;
+
+#[total]
+pub fn is_valid_status(s: u8) -> bool {
+    s <= STATUS_DONE
+}
+
+/// Pure transition check:
+/// - Same-state transitions are always allowed (idempotent).
+/// - From Todo/InProgress/Blocked: may move to any valid status.
+/// - From Done: may only stay Done or reopen to InProgress.
+#[total]
+pub fn can_transition(curr: u8, next: u8) -> bool {
+    if !is_valid_status(curr) || !is_valid_status(next) {
+        return false;
+    }
+    if curr == next {
+        return true;
+    }
+    if curr == STATUS_DONE {
+        return next == STATUS_IN_PROGRESS;
+    }
+    true
+}
+
+#[total]
+pub fn apply_transition(curr: u8, next: u8) -> Option<u8> {
+    if can_transition(curr, next) {
+        Some(next)
+    } else {
+        None
+    }
+}

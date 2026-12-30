@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-28_check-in-hoang-nam",
+  "date": "2026-12-28",
+  "title": "Check-in tuần 52 — Hoàng Nam (Dữ liệu mẫu)",
+  "participants": ["Minh Anh", "Hoàng Nam"],
+  "transcript_file": "Output/2026-12-28_check-in-hoang-nam.txt",
+  "analysis_status": "analyzed",
+  "summary": "Hai bên rà soát tiến độ bảng chỉ số chiến dịch Q1 (đạt khoảng 70%), chốt hạn gửi bản hoàn chỉnh trước thứ Năm và thống nhất bổ sung bước rà soát kịch bản onboarding cho cộng tác viên mới.",
+  "decisions": [
+    "Giữ nguyên mốc bàn giao báo cáo Q1 vào thứ Năm tuần đầu tháng 1",
+    "Tách riêng tài liệu hướng dẫn cài đặt cho nhóm không dùng GPU"
+  ],
+  "risks": [
+    "Quyền truy cập kho dữ liệu đối tác vẫn đang bị chặn, có thể ảnh hưởng số liệu đối chiếu"
+  ],
+  "tags": ["check-in", "Q1", "onboarding"],
+  "updated_at": "2026-12-30T14:05:00+07:00"
+}

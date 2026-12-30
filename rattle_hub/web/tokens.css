@@ -1,0 +1,50 @@
+:root {
+  /* Palette: Warm archival paper + crisp studio surface */
+  --bg-page: #f6f5f0;
+  --bg-surface: #ffffff;
+  --bg-subtle: #efede6;
+  --bg-code: #18181b;
+
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --text-on-dark: #f4f4f5;
+
+  --border-subtle: #e4e2da;
+  --border-strong: #cfccc2;
+
+  /* Semantic accents */
+  --accent: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --accent-ink: #1e3a8a;
+
+  --ok: #15803d;
+  --ok-soft: #f0fdf4;
+
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+
+  --speaker-a: #1e40af;
+  --speaker-a-bg: #eff6ff;
+  --speaker-b: #9a3412;
+  --speaker-b-bg: #fff7ed;
+
+  /* Typography */
+  --font-sans: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+
+  /* Spacing & sizing */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --touch-min: 44px;
+  --measure-reading: 68ch;
+  --max-page: 1200px;
+
+  /* Motion */
+  --dur-fast: 140ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-21_check-in-lan-chi",
+  "date": "2026-12-21",
+  "title": "Check-in tuần 51 — Lan Chi (Dữ liệu mẫu)",
+  "participants": ["Minh Anh", "Lan Chi"],
+  "transcript_file": "Output/2026-12-21_check-in-lan-chi.txt",
+  "analysis_status": "analyzed",
+  "summary": "Tổng kết tài liệu hướng dẫn cài đặt offline cho nhóm nội dung và ghi nhận vướng mắc về quyền truy cập dữ liệu phía đối tác.",
+  "decisions": [
+    "Đóng gói bộ hướng dẫn dạng 1 thư mục tự chứa"
+  ],
+  "risks": [],
+  "tags": ["check-in", "tài-liệu"],
+  "updated_at": "2026-12-26T10:20:00+07:00"
+}

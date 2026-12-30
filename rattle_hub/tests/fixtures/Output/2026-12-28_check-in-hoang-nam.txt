@@ -1,0 +1,7 @@
+Minh Anh: Hôm nay mình check-in nhanh tiến độ bảng chỉ số chiến dịch Q1 nhé, Nam cập nhật giúp chị xem đã tới đâu rồi.
+
+Hoàng Nam: Dạ phần khung số liệu em làm được khoảng 70% rồi ạ, chỉ còn phần đối chiếu từ kho dữ liệu đối tác nhưng hiện tài khoản bên họ chưa duyệt nên hơi vướng một chút [không nghe rõ].
+
+Minh Anh: Ok, vậy em cứ hoàn thiện phần số liệu nội bộ trước thứ Năm nhé. Chị sẽ rà soát lại kịch bản onboarding cho nhóm cộng tác viên mới trong tuần này để kịp đồng bộ.
+
+Hoàng Nam: Dạ vâng ạ, em sẽ chốt bản nháp rồi gửi chị kiểm tra trước khi ghép số liệu đối tác.

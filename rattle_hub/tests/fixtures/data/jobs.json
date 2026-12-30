@@ -1,0 +1,24 @@
+[
+  {
+    "id": "job-20261230-01",
+    "file_name": "check-in-tuan-52-mau.m4a",
+    "model": "pho-whisper-large-ct2",
+    "status": "done",
+    "progress": 100,
+    "message": "Hoàn tất gỡ băng (2 người nói)",
+    "started_at": "2026-12-30T13:10:00+07:00",
+    "finished_at": "2026-12-30T13:12:18+07:00",
+    "output_meeting_id": "2026-12-28_check-in-hoang-nam"
+  },
+  {
+    "id": "job-20261230-02",
+    "file_name": "hop-ke-hoach-q1-mau.m4a",
+    "model": "pho-whisper-large-ct2",
+    "status": "running",
+    "progress": 64,
+    "message": "Đang nghe... 18:40 / 29:10",
+    "started_at": "2026-12-30T14:01:00+07:00",
+    "finished_at": null,
+    "output_meeting_id": null
+  }
+]

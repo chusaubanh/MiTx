@@ -1,0 +1,13 @@
+{
+  "asr_configured": true,
+  "asr_model": "pho-whisper-large-ct2",
+  "compute_type": "float16",
+  "device": "cuda",
+  "last_mcp_client": "AI Client",
+  "last_mcp_seen_at": "epoch:1798616484",
+  "mcp_connected": true,
+  "speakers": [
+    "Minh Anh",
+    "Hoàng Nam"
+  ]
+}

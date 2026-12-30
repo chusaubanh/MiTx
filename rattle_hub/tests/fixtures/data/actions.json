@@ -1,0 +1,49 @@
+[
+  {
+    "id": "act-001",
+    "title": "Chốt bảng chỉ số đo lường chiến dịch Q1 và gửi trước thứ Năm",
+    "owner": "Hoàng Nam",
+    "due_date": "2027-01-02",
+    "status": "in_progress",
+    "meeting_id": "2026-12-28_check-in-hoang-nam",
+    "history": [
+      { "at": "2026-12-21", "from": "todo", "to": "todo", "note": "Giao trong buổi check-in tuần 51" },
+      { "at": "2026-12-28", "from": "todo", "to": "in_progress", "note": "Đã xong bản nháp 70%, chờ chốt số liệu" }
+    ]
+  },
+  {
+    "id": "act-002",
+    "title": "Rà soát lại kịch bản onboarding cho nhóm cộng tác viên mới",
+    "owner": "Minh Anh",
+    "due_date": "2027-01-03",
+    "status": "todo",
+    "meeting_id": "2026-12-28_check-in-hoang-nam",
+    "history": [
+      { "at": "2026-12-28", "from": "todo", "to": "todo", "note": "Tạo mới sau khi chốt quy trình" }
+    ]
+  },
+  {
+    "id": "act-003",
+    "title": "Gửi bộ tài liệu hướng dẫn cài đặt offline cho nhóm nội dung",
+    "owner": "Lan Chi",
+    "due_date": "2026-12-27",
+    "status": "done",
+    "meeting_id": "2026-12-21_check-in-lan-chi",
+    "history": [
+      { "at": "2026-12-21", "from": "todo", "to": "in_progress", "note": "Bắt đầu biên tập" },
+      { "at": "2026-12-26", "from": "in_progress", "to": "done", "note": "Đã gửi và xác nhận nhận đủ" }
+    ]
+  },
+  {
+    "id": "act-004",
+    "title": "Xử lý quyền truy cập kho dữ liệu lưu trữ của đối tác",
+    "owner": "Hoàng Nam",
+    "due_date": "2026-12-30",
+    "status": "blocked",
+    "meeting_id": "2026-12-21_check-in-lan-chi",
+    "history": [
+      { "at": "2026-12-21", "from": "todo", "to": "in_progress", "note": "Đã gửi yêu cầu" },
+      { "at": "2026-12-28", "from": "in_progress", "to": "blocked", "note": "Chờ phía đối tác duyệt tài khoản" }
+    ]
+  }
+]
