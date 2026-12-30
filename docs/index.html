@@ -6,7 +6,7 @@
     <title>MiTx — Private, Offline Meeting Suite for Windows</title>
     <meta
       name="description"
-      content="MiTx is a private, offline meeting suite for Windows written in pure Rust. Fast local speech-to-text (TinyASR 35 MB or PhoWhisper GPU), searchable meeting notes, action-item tracker, and a built-in MCP server for AI assistants."
+      content="MiTx is a private, offline meeting suite for Windows written in pure Rust. Fast local speech-to-text (TinyASR 35 MB or PhoWhisper GPU), searchable meeting notes, Smart Radar action tracker, and a built-in 12-tool MCP server for AI assistants."
     />
     <meta
       name="keywords"
@@ -18,7 +18,7 @@
     <meta property="og:title" content="MiTx — Private, Offline Meeting Suite for Windows" />
     <meta
       property="og:description"
-      content="Drag in any recording, transcribe offline on CPU in seconds, act in one click, and pair with Antigravity, Cursor, or Claude Desktop via MCP."
+      content="Unzip and drop any recording. Transcribe offline on CPU in seconds, act in one click, track overdue follow-ups, and pair with AI assistants via MCP."
     />
     <meta property="og:url" content="https://chusaubanh.github.io/MiTx/" />
     <meta
@@ -64,10 +64,12 @@
           <span>MiTx</span>
         </a>
         <nav class="nav-links" aria-label="Primary">
-          <a href="#features">Features</a>
+          <a href="#workflow">Workflow</a>
           <a href="#preview">Preview</a>
+          <a href="#features">Features</a>
           <a href="#engines">Engines</a>
           <a href="#mcp">MCP Server</a>
+          <a href="#install">Install</a>
           <a href="#faq">FAQ</a>
         </nav>
         <div class="nav-actions">
@@ -117,8 +119,8 @@
               id="heroShot"
               src="screenshots/meetings-light.png"
               alt="MiTx desktop meeting workspace showing transcripts, AI summaries, and decisions"
-              width="1296"
-              height="879"
+              width="1280"
+              height="870"
             />
           </div>
         </div>
@@ -128,7 +130,7 @@
       <section class="proof-strip" aria-label="Key benchmarks">
         <div class="container proof-grid">
           <div class="proof-item">
-            <span class="proof-value">3.1 MB</span>
+            <span class="proof-value">3.11 MB</span>
             <span class="proof-label">Portable Windows release archive</span>
           </div>
           <div class="proof-item">
@@ -146,15 +148,126 @@
         </div>
       </section>
 
+      <!-- How MiTx Works in 60 Seconds -->
+      <section class="section" id="workflow">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">How It Works</span>
+            <h2>From raw recording to tracked decisions in 60 seconds.</h2>
+            <p>
+              Designed for non-technical Windows users. Every step happens
+              inside one calm desktop window with plain files you own.
+            </p>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-num">STEP 01</span>
+              <h3>Unzip &amp; open</h3>
+              <p>
+                Extract <code>MiTx.exe</code> anywhere. It automatically creates
+                <code>Input/</code>, <code>Output/</code>, and <code>data/</code>
+                beside the app and defaults to TinyASR Lite (no Python or GPU).
+              </p>
+            </article>
+            <article class="step-card">
+              <span class="step-num">STEP 02</span>
+              <h3>Drag &amp; transcribe</h3>
+              <p>
+                Drop any <code>.m4a</code>, <code>.mp3</code>, <code>.wav</code>,
+                <code>.flac</code>, <code>.ogg</code>, <code>.mp4</code>, or
+                <code>.webm</code> file onto the window. MiTx copies it safely and
+                starts transcribing offline.
+              </p>
+            </article>
+            <article class="step-card">
+              <span class="step-num">STEP 03</span>
+              <h3>Act in one click</h3>
+              <p>
+                The moment a job finishes, MiTx refreshes and shows four instant
+                buttons: <strong>Read Transcript</strong>, <strong>Copy Text</strong>,
+                <strong>Summarize with AI</strong>, and <strong>Open File</strong>.
+              </p>
+            </article>
+            <article class="step-card">
+              <span class="step-num">STEP 04</span>
+              <h3>Sync AI &amp; track work</h3>
+              <p>
+                Paste the generated prompt into Antigravity, Cursor, or Claude
+                Desktop. Your AI saves summaries and action items straight back
+                into MiTx with Smart Radar alerts.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Upgraded Interactive 5-Tab App Tour -->
+      <section class="section section-alt" id="preview">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">Interactive App Tour</span>
+            <h2>Every screen, crystal clear.</h2>
+            <p>
+              Explore all four core screens in real, border-free captures using
+              synthetic fixture data (<code>--fixtures</code>) — zero private
+              recordings or transcripts.
+            </p>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="MiTx screens">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tour="meetings-light">
+              Meetings · Light
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tour="meetings-dark">
+              Meetings · Dark
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tour="actions-light">
+              Action Items &amp; Radar
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tour="queue-light">
+              Transcription Queue
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tour="setup-light">
+              Setup &amp; AI (MCP)
+            </button>
+          </div>
+
+          <div class="showcase-frame">
+            <img
+              id="showcaseImg"
+              src="screenshots/meetings-light.png"
+              alt="MiTx Meetings workspace in Light Mode"
+              width="1280"
+              height="870"
+            />
+          </div>
+
+          <div class="callout-strip" id="tourCallouts" aria-live="polite">
+            <div class="callout-item">
+              <strong>AI summary card</strong>
+              <span>Structured summary, key decisions, and risks written back by your AI assistant over MCP.</span>
+            </div>
+            <div class="callout-item">
+              <strong>Raw transcript separated</strong>
+              <span>Speaker turns stay visually distinct below so you can always verify exact quotes against the source text.</span>
+            </div>
+            <div class="callout-item">
+              <strong>1-click sharing</strong>
+              <span>Copy Summary, Copy Transcript, Open File, or filter by teammate to open a Pre-Meeting Brief.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 5-cell Asymmetric Bento Grid -->
       <section class="section" id="features">
         <div class="container">
           <div class="section-head">
-            <span class="section-kicker">Complete Meeting Workflow</span>
-            <h2>Built for everyday people, not just engineers.</h2>
+            <span class="section-kicker">Complete Meeting Suite</span>
+            <h2>Built for calm, reliable daily use.</h2>
             <p>
-              Drop a recording onto the window, get clean text in seconds, and
-              turn decisions into follow-ups without touching a terminal.
+              Everything needed to capture, search, review, and follow through on
+              meetings without uploading a single byte of audio.
             </p>
           </div>
           <div class="bento-grid">
@@ -179,37 +292,35 @@
             </article>
 
             <article class="bento-card bento-5">
-              <span class="bento-tag">One-Click Actions</span>
-              <h3>Never stuck staring at 100%</h3>
+              <span class="bento-tag">Queue Control</span>
+              <h3>Cancel stuck jobs immediately</h3>
               <p>
-                The moment a job finishes, MiTx refreshes your list and shows
-                four instant buttons: <strong>Read Transcript</strong>,
-                <strong>Copy Text</strong>, <strong>Summarize with AI</strong>,
-                and <strong>Open File</strong>.
+                Per-job <strong>Stop</strong> and header <strong>Stop all</strong>
+                buttons terminate active workers cleanly (both Rust threads and
+                Python process trees) and free the queue with one click.
               </p>
               <div class="bento-meta">
-                <span class="chip">Auto-refresh</span>
-                <span class="chip">Stop / Stop all</span>
+                <span class="chip">Atomic cancel</span>
+                <span class="chip">Clear history</span>
               </div>
             </article>
 
             <article class="bento-card bento-4">
               <span class="bento-tag">Smart Memory</span>
-              <h3>Search every word &amp; brief before calls</h3>
+              <h3>Search every word &amp; prep in seconds</h3>
               <p>
                 Full-text snippet search spans every saved transcript, paired
-                with a <code>Ctrl+K</code> command palette and contextual
-                Pre-Meeting Briefs per teammate.
+                with a <code>Ctrl+K</code> Spotlight palette and Pre-Meeting
+                Briefs per teammate.
               </p>
             </article>
 
             <article class="bento-card bento-4">
               <span class="bento-tag">Action Tracker</span>
-              <h3>Catch overdue commitments early</h3>
+              <h3>Catch overdue work early</h3>
               <p>
-                Track owners, due dates, and meeting links. Smart Radar flags
-                overdue items and work carried across weeks so nothing quietly
-                slips.
+                Track owners, due dates, and source meetings. Smart Radar flags
+                overdue items and work carried across weeks before deadlines slip.
               </p>
             </article>
 
@@ -217,106 +328,32 @@
               <span class="bento-tag">Local-First Safety</span>
               <h3>Non-destructive &amp; memory safe</h3>
               <p>
-                Original files in <code>Input/</code> are never deleted or
-                renamed. Compiled with <code>#![forbid(unsafe_code)]</code> and
-                plain TXT/JSON storage you always own.
+                Originals in <code>Input/</code> are never deleted or renamed.
+                Compiled with <code>#![forbid(unsafe_code)]</code> and covered by
+                14/14 unit tests.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Interactive App Preview -->
-      <section class="section section-alt" id="preview">
-        <div class="container">
-          <div class="section-head">
-            <span class="section-kicker">Interface Preview</span>
-            <h2>Calm, focused desktop design.</h2>
-            <p>
-              Switch between screens below. All previews use clean synthetic
-              fixture data (<code>--fixtures</code>) with zero private content.
-            </p>
-          </div>
-
-          <div class="tabs" role="tablist" aria-label="MiTx screens">
-            <button
-              type="button"
-              class="tab-btn"
-              role="tab"
-              aria-selected="true"
-              data-src="screenshots/meetings-light.png"
-              data-alt="MiTx Meetings workspace in Light Mode"
-              data-caption="Meetings (Light): AI summary, decisions, speaker turns, and 1-click Copy Transcript."
-            >
-              Meetings · Light
-            </button>
-            <button
-              type="button"
-              class="tab-btn"
-              role="tab"
-              aria-selected="false"
-              data-src="screenshots/meetings-dark.png"
-              data-alt="MiTx Meetings workspace in Dark Mode"
-              data-caption="Meetings (Dark): Unified macOS-inspired dark palette across cards, pills, and inputs."
-            >
-              Meetings · Dark
-            </button>
-            <button
-              type="button"
-              class="tab-btn"
-              role="tab"
-              aria-selected="false"
-              data-src="screenshots/queue-light.png"
-              data-alt="MiTx offline transcription queue with Stop controls"
-              data-caption="Queue: Drag & drop audio import, live progress bars, per-job Stop, Stop all, and Clear History."
-            >
-              Queue
-            </button>
-            <button
-              type="button"
-              class="tab-btn"
-              role="tab"
-              aria-selected="false"
-              data-src="screenshots/setup-light.png"
-              data-alt="MiTx hardware scan and 1-click MCP setup"
-              data-caption="Setup & AI: Hardware diagnostics, 1-click MCP pairing, and instant recognition-engine switching."
-            >
-              Setup &amp; AI
-            </button>
-          </div>
-
-          <div class="showcase-frame">
-            <img
-              id="showcaseImg"
-              src="screenshots/meetings-light.png"
-              alt="MiTx Meetings workspace in Light Mode"
-              width="1296"
-              height="879"
-            />
-          </div>
-          <p class="showcase-caption" id="showcaseCaption">
-            Meetings (Light): AI summary, decisions, speaker turns, and 1-click
-            Copy Transcript.
-          </p>
-        </div>
-      </section>
-
       <!-- Engine Comparison -->
-      <section class="section" id="engines">
+      <section class="section section-alt" id="engines">
         <div class="container">
           <div class="section-head">
             <span class="section-kicker">Recognition Engines</span>
             <h2>Fast on laptops. Accurate on GPUs.</h2>
             <p>
-              Both engines store transcripts locally in <code>Output/</code> and
-              keep raw backups as <code>.raw.txt</code>.
+              Switch anytime in <strong>Settings &amp; AI → Step 3</strong>. Both
+              engines save plain UTF-8 transcripts in <code>Output/</code> and
+              keep untouched backups as <code>.raw.txt</code>.
             </p>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Metric</th>
+                  <th>Criteria</th>
                   <th>TinyASR Lite (default)</th>
                   <th>PhoWhisper Large (optional)</th>
                 </tr>
@@ -324,7 +361,7 @@
               <tbody>
                 <tr>
                   <td>Runtime</td>
-                  <td>Pure Rust — zero Python or Conda</td>
+                  <td>Pure Rust — zero Python, zero Conda</td>
                   <td>Local Python bridge (<code>setup.bat</code>)</td>
                 </tr>
                 <tr>
@@ -347,48 +384,55 @@
                   <td><code>[MM:SS]</code> timestamps &amp; TinyPar paragraphs</td>
                   <td>Full transcript + speaker diarization</td>
                 </tr>
+                <tr>
+                  <td>Choose this if…</td>
+                  <td>You want instant, zero-setup transcription on any PC</td>
+                  <td>You record long meetings and have an NVIDIA GPU</td>
+                </tr>
               </tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- MCP Integration -->
-      <section class="section section-alt" id="mcp">
-        <div class="container mcp-grid">
-          <div>
-            <span class="section-kicker">AI Assistant Integration</span>
-            <h2 style="margin: 0 0 12px; font-size: clamp(1.85rem, 3.2vw, 2.4rem); font-weight: 720; letter-spacing: -0.03em; line-height: 1.12;">
-              Pair with your AI assistant in one click.
-            </h2>
-            <p style="margin: 0 0 28px; color: var(--ink-secondary); font-size: 1.02rem;">
-              MiTx exposes a built-in Model Context Protocol (MCP) server over
-              both <code>STDIO</code> and local <code>Streamable HTTP</code> so
-              your AI can read meetings, extract decisions, and write summaries
-              back into the app.
-            </p>
-            <ul class="mcp-list">
-              <li>
-                <strong>1-click auto-install</strong>
-                <span>Detects Antigravity, Cursor, and Claude Desktop, backs up existing config, and merges cleanly.</span>
-              </li>
-              <li>
-                <strong>Works even when MiTx is closed</strong>
-                <span><code>STDIO</code> mode runs directly through <code>MiTx.exe --stdio</code> with zero background daemon.</span>
-              </li>
-              <li>
-                <strong>12 structured MCP tools</strong>
-                <span>Hardware diagnostics, queue control, full-text search, transcript reading, analysis write-back, and action-item updates.</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="code-card">
-            <div class="code-head">
-              <span>mcp_config.json (STDIO)</span>
-              <button type="button" class="copy-btn" id="copyMcpBtn">Copy JSON</button>
+      <!-- Detailed MCP Server & 12-Tool Explorer -->
+      <section class="section" id="mcp">
+        <div class="container">
+          <div class="mcp-grid">
+            <div>
+              <span class="section-kicker">Built-in MCP Server</span>
+              <h2 class="mcp-heading">Pair with your AI assistant in one click.</h2>
+              <p class="mcp-intro">
+                MiTx exposes a full Model Context Protocol (MCP) server over both
+                <code>STDIO</code> and local <code>Streamable HTTP</code> so your
+                AI can read transcripts, extract decisions, and write structured
+                notes straight back into the desktop UI.
+              </p>
+              <ul class="mcp-list">
+                <li>
+                  <strong>1-click auto-install</strong>
+                  <span>Detects Antigravity, Cursor, and Claude Desktop, backs up existing config (<code>.bak</code>), and merges cleanly.</span>
+                </li>
+                <li>
+                  <strong>Works even when MiTx is closed</strong>
+                  <span><code>STDIO</code> mode runs through <code>MiTx.exe --stdio</code> with zero background daemon or open ports.</span>
+                </li>
+                <li>
+                  <strong>Or 1-button copy for any client</strong>
+                  <span>Click <strong>Copy for AI</strong> in Step 2 and paste directly into VS Code, Windsurf, or Claude Code.</span>
+                </li>
+              </ul>
             </div>
-            <pre id="mcpSnippet"><code>{
+
+            <div class="code-card">
+              <div class="code-head">
+                <div class="code-tabs" role="tablist" aria-label="MCP transport">
+                  <button type="button" class="code-tab" role="tab" aria-selected="true" data-mcp="stdio">STDIO (Recommended)</button>
+                  <button type="button" class="code-tab" role="tab" aria-selected="false" data-mcp="http">HTTP (App Open)</button>
+                </div>
+                <button type="button" class="copy-btn" data-copy-target="mcpSnippet">Copy JSON</button>
+              </div>
+              <pre id="mcpSnippet"><code>{
   <span class="tok-key">"mcpServers"</span>: {
     <span class="tok-key">"transcrible-hub"</span>: {
       <span class="tok-key">"command"</span>: <span class="tok-str">"C:\\path\\to\\MiTx\\MiTx.exe"</span>,
@@ -396,6 +440,121 @@
     }
   }
 }</code></pre>
+            </div>
+          </div>
+
+          <div class="tools-grid">
+            <div class="tool-group">
+              <h3>Setup &amp; Queue (5 tools)</h3>
+              <ul>
+                <li><code>get_hardware_profile</code> Inspect CPU, RAM, GPU, FFmpeg</li>
+                <li><code>configure_asr</code> Save active model &amp; speaker names</li>
+                <li><code>list_audio_files</code> List recordings in <code>Input/</code></li>
+                <li><code>start_transcription</code> Queue an audio file offline</li>
+                <li><code>get_job_status</code> Poll live job progress &amp; state</li>
+              </ul>
+            </div>
+            <div class="tool-group">
+              <h3>Search &amp; Reading (4 tools)</h3>
+              <ul>
+                <li><code>list_meetings</code> Browse meetings &amp; analysis status</li>
+                <li><code>get_meeting_transcript</code> Read full raw transcript text</li>
+                <li><code>search_meetings</code> Keyword search across transcripts</li>
+                <li><code>list_action_items</code> View owners, dates &amp; Radar state</li>
+              </ul>
+            </div>
+            <div class="tool-group">
+              <h3>Write-Back to UI (3 tools)</h3>
+              <ul>
+                <li><code>save_meeting_analysis</code> Save summary, decisions, risks</li>
+                <li><code>upsert_action_item</code> Create or update follow-up tasks</li>
+                <li><code>update_action_item_status</code> FSM-validated status changes</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="prompt-card">
+            <div>
+              <strong>Example prompt to paste into your AI assistant</strong>
+              <p id="examplePrompt">
+                "Read my latest unanalyzed meeting in MiTx using get_meeting_transcript, summarize key decisions and risks, extract every action item with owner and due date, and save everything back using save_meeting_analysis and upsert_action_item."
+              </p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-copy-target="examplePrompt">
+              Copy Prompt
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Install & Local Folder Map -->
+      <section class="section section-alt" id="install">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">Install &amp; Privacy</span>
+            <h2>Two ways to run. Zero hidden storage.</h2>
+            <p>
+              Whether you want a 3.1 MB portable download or prefer compiling from
+              Rust source, every byte stays visible in plain folders.
+            </p>
+          </div>
+
+          <div class="install-grid">
+            <div class="install-card">
+              <h3>Portable Windows (No coding)</h3>
+              <ol class="install-steps">
+                <li>Install FFmpeg once so MiTx can decode any audio format.</li>
+                <li>Download and unzip <code>MiTx-v0.2.0-windows-x64.zip</code> anywhere.</li>
+                <li>Double-click <code>MiTx.exe</code> and drag in a recording.</li>
+              </ol>
+              <div class="code-card">
+                <div class="code-head">
+                  <span>PowerShell</span>
+                  <button type="button" class="copy-btn" data-copy-target="portableCmd">Copy</button>
+                </div>
+                <pre id="portableCmd"><code>winget install Gyan.FFmpeg
+<span class="tok-comment"># Optional: verify release zip checksum</span>
+Get-FileHash .\MiTx-v0.2.0-windows-x64.zip -Algorithm SHA256</code></pre>
+              </div>
+            </div>
+
+            <div class="install-card">
+              <h3>Build from Source (Rust)</h3>
+              <ol class="install-steps">
+                <li>Clone the repository and enter <code>rattle_hub/</code>.</li>
+                <li>Run the 14 unit tests and compile an optimized release build.</li>
+                <li>Use <code>--fixtures</code> anytime to test with synthetic demo data.</li>
+              </ol>
+              <div class="code-card">
+                <div class="code-head">
+                  <span>PowerShell</span>
+                  <button type="button" class="copy-btn" data-copy-target="sourceCmd">Copy</button>
+                </div>
+                <pre id="sourceCmd"><code>git clone https://github.com/chusaubanh/MiTx.git
+cd MiTx/rattle_hub
+cargo test &amp;&amp; cargo build --release
+.\target\release\transcrible-hub.exe --fixtures</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="folder-map" aria-label="Local folder structure">
+            <div class="folder-item">
+              <code>Input/</code>
+              <p>Dropped recordings. Copied safely — never deleted or renamed.</p>
+            </div>
+            <div class="folder-item">
+              <code>Output/</code>
+              <p>Plain UTF-8 transcripts formatted as <code>YYYY-MM-DD_name.txt</code>.</p>
+            </div>
+            <div class="folder-item">
+              <code>.raw.txt</code>
+              <p>Untouched raw backup saved automatically alongside each transcript.</p>
+            </div>
+            <div class="folder-item">
+              <code>data/</code>
+              <p>Local JSON for meetings, actions, job history, and cached models.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -423,17 +582,25 @@
                 No. Audio files, transcripts, summaries, and action items stay
                 on your local drive inside <code>Input/</code>,
                 <code>Output/</code>, and <code>data/</code>. The only automatic
-                download is fetching the TinyASR model files from Hugging Face
-                the first time you run TinyASR Lite.
+                network request is downloading the TinyASR model files from
+                Hugging Face the first time you run TinyASR Lite.
+              </p>
+            </details>
+            <details>
+              <summary>What if a transcription gets stuck or I pick the wrong file?</summary>
+              <p>
+                Click <strong>Stop</strong> on that job or <strong>Stop all</strong>
+                at the top of the Progress card. MiTx signals the Rust engine or
+                terminates the Python worker tree immediately and frees the queue.
               </p>
             </details>
             <details>
               <summary>Which AI assistants work with the built-in MCP server?</summary>
               <p>
                 Any MCP-compatible client works. MiTx detects and configures
-                Antigravity, Cursor, and Claude Desktop automatically, and gives
-                you a 1-click prompt for other tools such as VS Code, Windsurf,
-                or Claude Code.
+                Antigravity, Cursor, and Claude Desktop automatically, and offers
+                a 1-click prompt for tools such as VS Code, Windsurf, or Claude
+                Code.
               </p>
             </details>
             <details>
@@ -455,7 +622,7 @@
           <div>
             <h2>Ready for calmer, private meetings?</h2>
             <p>
-              Download the portable Windows build — 3.1 MB, MIT licensed, no
+              Download the portable Windows build — 3.11 MB, MIT licensed, no
               account required.
             </p>
           </div>
@@ -521,35 +688,118 @@
           applyTheme(next);
         });
 
-        // 4-tab App Showcase
-        var tabs = document.querySelectorAll(".tab-btn");
+        // 5-Tab App Tour with dynamic 3-point callout strip
+        var tourData = {
+          "meetings-light": {
+            src: "screenshots/meetings-light.png",
+            alt: "MiTx Meetings workspace in Light Mode",
+            items: [
+              ["AI summary card", "Structured summary, key decisions, and risks written back by your AI assistant over MCP."],
+              ["Raw transcript separated", "Speaker turns stay visually distinct below so you can always verify exact quotes against the source text."],
+              ["1-click sharing", "Copy Summary, Copy Transcript, Open File, or filter by teammate to open a Pre-Meeting Brief."]
+            ]
+          },
+          "meetings-dark": {
+            src: "screenshots/meetings-dark.png",
+            alt: "MiTx Meetings workspace in Dark Mode",
+            items: [
+              ["Unified dark palette", "Every surface, pill, input, and border adapts cleanly to Dark Mode — no jarring white text boxes."],
+              ["Full-text snippet search", "Search any keyword across all meeting transcripts and jump directly to matching quotes."],
+              ["Ctrl+K quick jump", "Open meetings, people, or actions instantly without leaving the keyboard."]
+            ]
+          },
+          "actions-light": {
+            src: "screenshots/actions-light.png",
+            alt: "MiTx Action Items and Smart Radar screen",
+            items: [
+              ["Smart Radar alerts", "Automatically highlights overdue commitments and tasks carried across multiple weeks."],
+              ["Strict FSM transitions", "Completed items can only reopen to In Progress so meeting history never silently resets."],
+              ["Workload & status charts", "See open tasks by owner and status at a glance, with direct links back to the source transcript."]
+            ]
+          },
+          "queue-light": {
+            src: "screenshots/queue-light.png",
+            alt: "MiTx offline transcription queue with Stop controls",
+            items: [
+              ["Drag & drop anywhere", "Drop audio files onto the window; MiTx copies safely into Input/ without modifying originals."],
+              ["Stop & Stop all", "Cancel running or stuck jobs immediately — frees the queue for both Rust and Python engines."],
+              ["4 post-finish actions", "Completed jobs surface Read Transcript, Copy Text, Summarize with AI, and Open File right away."]
+            ]
+          },
+          "setup-light": {
+            src: "screenshots/setup-light.png",
+            alt: "MiTx hardware diagnostics and 1-click MCP setup",
+            items: [
+              ["Automatic hardware scan", "Reads OS, CPU threads, RAM, NVIDIA CUDA VRAM, and FFmpeg availability on launch."],
+              ["Two clear AI options", "Auto-connect detected apps (Antigravity, Cursor, Claude Desktop) or copy one prompt for any client."],
+              ["Engine unlocked upfront", "Switch between TinyASR Lite (35 MB) and PhoWhisper Large immediately without waiting on MCP."]
+            ]
+          }
+        };
+
+        var tourTabs = document.querySelectorAll(".tab-btn");
         var showcaseImg = document.getElementById("showcaseImg");
-        var showcaseCaption = document.getElementById("showcaseCaption");
-        tabs.forEach(function (tab) {
+        var tourCallouts = document.getElementById("tourCallouts");
+
+        tourTabs.forEach(function (tab) {
           tab.addEventListener("click", function () {
-            tabs.forEach(function (t) {
+            var key = tab.getAttribute("data-tour");
+            var data = tourData[key];
+            if (!data) return;
+            tourTabs.forEach(function (t) {
               t.setAttribute("aria-selected", "false");
             });
             tab.setAttribute("aria-selected", "true");
-            showcaseImg.src = tab.getAttribute("data-src");
-            showcaseImg.alt = tab.getAttribute("data-alt");
-            showcaseCaption.textContent = tab.getAttribute("data-caption");
+            showcaseImg.src = data.src;
+            showcaseImg.alt = data.alt;
+            tourCallouts.innerHTML = data.items
+              .map(function (pair) {
+                return (
+                  '<div class="callout-item"><strong>' +
+                  pair[0] +
+                  "</strong><span>" +
+                  pair[1] +
+                  "</span></div>"
+                );
+              })
+              .join("");
           });
         });
 
-        // Copy MCP JSON
-        var copyBtn = document.getElementById("copyMcpBtn");
+        // MCP STDIO / HTTP code tab switcher
+        var mcpTabs = document.querySelectorAll(".code-tab");
         var mcpSnippet = document.getElementById("mcpSnippet");
-        copyBtn.addEventListener("click", function () {
-          var text = mcpSnippet.textContent || "";
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function () {
-              copyBtn.textContent = "Copied";
+        var mcpSnippets = {
+          stdio:
+            '{\n  <span class="tok-key">"mcpServers"</span>: {\n    <span class="tok-key">"transcrible-hub"</span>: {\n      <span class="tok-key">"command"</span>: <span class="tok-str">"C:\\\\path\\\\to\\\\MiTx\\\\MiTx.exe"</span>,\n      <span class="tok-key">"args"</span>: [<span class="tok-str">"--stdio"</span>]\n    }\n  }\n}',
+          http:
+            '{\n  <span class="tok-key">"mcpServers"</span>: {\n    <span class="tok-key">"transcrible-hub"</span>: {\n      <span class="tok-key">"url"</span>: <span class="tok-str">"http://127.0.0.1:8765/mcp"</span>\n    }\n  }\n}'
+        };
+        mcpTabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            var mode = tab.getAttribute("data-mcp");
+            mcpTabs.forEach(function (t) {
+              t.setAttribute("aria-selected", "false");
+            });
+            tab.setAttribute("aria-selected", "true");
+            mcpSnippet.innerHTML = "<code>" + mcpSnippets[mode] + "</code>";
+          });
+        });
+
+        // Unified copy buttons
+        document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+          var original = btn.textContent;
+          btn.addEventListener("click", function () {
+            var target = document.getElementById(btn.getAttribute("data-copy-target"));
+            if (!target || !navigator.clipboard || !navigator.clipboard.writeText) return;
+            var raw = (target.textContent || "").trim();
+            navigator.clipboard.writeText(raw).then(function () {
+              btn.textContent = "Copied";
               setTimeout(function () {
-                copyBtn.textContent = "Copy JSON";
+                btn.textContent = original;
               }, 1600);
             });
-          }
+          });
         });
       })();
     </script>

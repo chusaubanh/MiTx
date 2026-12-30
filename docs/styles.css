@@ -4,7 +4,7 @@
   --bg: #fafafa;
   --bg-elevated: #ffffff;
   --bg-subtle: #f2f3f5;
-  --nav-bg: rgba(250, 250, 250, 0.84);
+  --nav-bg: rgba(250, 250, 250, 0.86);
   --border: #e5e7eb;
   --border-strong: #d1d5db;
   --ink: #18181b;
@@ -15,7 +15,7 @@
   --accent-soft: rgba(10, 102, 255, 0.08);
   --accent-ink: #ffffff;
   --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
-  --shadow-lg: 0 24px 60px rgba(24, 24, 27, 0.1), 0 4px 14px rgba(24, 24, 27, 0.05);
+  --shadow-lg: 0 22px 54px rgba(24, 24, 27, 0.1), 0 4px 12px rgba(24, 24, 27, 0.04);
   --code-bg: #111318;
   --code-ink: #e5e7eb;
   --code-muted: #9ca3af;
@@ -23,7 +23,7 @@
   --code-str: #86efac;
   --radius-sm: 10px;
   --radius-md: 16px;
-  --radius-lg: 20px;
+  --radius-lg: 18px;
   --max-w: 1180px;
   --font-sans: "Segoe UI Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-mono: "Cascadia Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -33,7 +33,7 @@
   --bg: #0e0f12;
   --bg-elevated: #16181d;
   --bg-subtle: #1d2027;
-  --nav-bg: rgba(14, 15, 18, 0.86);
+  --nav-bg: rgba(14, 15, 18, 0.88);
   --border: #262a33;
   --border-strong: #363c49;
   --ink: #f4f4f5;
@@ -44,7 +44,7 @@
   --accent-soft: rgba(59, 130, 246, 0.14);
   --accent-ink: #ffffff;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-lg: 0 26px 60px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.05);
   --code-bg: #0b0c0f;
 }
 
@@ -67,6 +67,7 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   line-height: 1.6;
+  overflow-x: hidden;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -79,6 +80,16 @@ img {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink);
 }
 
 .container {
@@ -135,7 +146,7 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
 }
 
 .nav-links a {
@@ -181,6 +192,7 @@ a {
 
 .btn:focus-visible,
 .tab-btn:focus-visible,
+.code-tab:focus-visible,
 .theme-toggle:focus-visible,
 .copy-btn:focus-visible,
 summary:focus-visible {
@@ -222,8 +234,8 @@ summary:focus-visible {
 
 .theme-toggle {
   height: 36px;
-  min-width: 36px;
-  padding-inline: 10px;
+  min-width: 52px;
+  padding-inline: 12px;
   border-radius: var(--radius-sm);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
@@ -233,7 +245,7 @@ summary:focus-visible {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .theme-toggle:hover {
@@ -246,19 +258,19 @@ summary:focus-visible {
   min-height: min(86dvh, 760px);
   display: flex;
   align-items: center;
-  padding: 5.5rem 0 4rem;
+  padding: 5.25rem 0 4rem;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
   gap: 48px;
   align-items: center;
 }
 
 .hero-eyebrow {
   display: inline-block;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -267,18 +279,18 @@ summary:focus-visible {
 }
 
 .hero h1 {
-  margin: 0 0 20px;
-  font-size: clamp(2.5rem, 4.8vw, 4rem);
+  margin: 0 0 18px;
+  font-size: clamp(2.4rem, 4.6vw, 3.85rem);
   font-weight: 750;
-  line-height: 1.04;
+  line-height: 1.05;
   letter-spacing: -0.04em;
 }
 
 .hero-sub {
   margin: 0 0 28px;
   max-width: 44ch;
-  font-size: 1.125rem;
-  line-height: 1.6;
+  font-size: 1.12rem;
+  line-height: 1.58;
   color: var(--ink-secondary);
 }
 
@@ -289,7 +301,9 @@ summary:focus-visible {
   align-items: center;
 }
 
-.hero-visual {
+/* Clean borderless screenshot frame (no DWM rim) */
+.hero-visual,
+.showcase-frame {
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--border);
@@ -297,10 +311,11 @@ summary:focus-visible {
   box-shadow: var(--shadow-lg);
 }
 
-.hero-visual img {
+.hero-visual img,
+.showcase-frame img {
   width: 100%;
-  aspect-ratio: 1296 / 879;
-  object-fit: cover;
+  height: auto;
+  display: block;
 }
 
 /* Proof strip */
@@ -337,7 +352,7 @@ summary:focus-visible {
 
 /* Sections */
 .section {
-  padding: 88px 0;
+  padding: 84px 0;
 }
 
 .section-alt {
@@ -346,8 +361,8 @@ summary:focus-visible {
 }
 
 .section-head {
-  max-width: 640px;
-  margin-bottom: 44px;
+  max-width: 660px;
+  margin-bottom: 42px;
 }
 
 .section-kicker {
@@ -362,7 +377,7 @@ summary:focus-visible {
 
 .section-head h2 {
   margin: 0 0 12px;
-  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-size: clamp(1.85rem, 3.2vw, 2.45rem);
   font-weight: 720;
   line-height: 1.12;
   letter-spacing: -0.03em;
@@ -371,7 +386,106 @@ summary:focus-visible {
 .section-head p {
   margin: 0;
   color: var(--ink-secondary);
-  font-size: 1.05rem;
+  font-size: 1.03rem;
+}
+
+/* 4-Step Workflow Timeline */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.step-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.step-num {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.step-card h3 {
+  margin: 2px 0 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+/* Interactive 5-Tab App Tour */
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+
+.tab-btn {
+  height: 36px;
+  padding-inline: 15px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tab-btn[aria-selected="true"] {
+  background: var(--bg-elevated);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.callout-strip {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.callout-item {
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.callout-item strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.callout-item span {
+  display: block;
+  font-size: 0.87rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
 }
 
 /* 5-cell Asymmetric Bento Grid (Row 1: 7+5, Row 2: 4+4+4) */
@@ -422,7 +536,7 @@ summary:focus-visible {
 
 .bento-card h3 {
   margin: 4px 0 0;
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -430,7 +544,7 @@ summary:focus-visible {
 .bento-card p {
   margin: 0;
   color: var(--ink-secondary);
-  font-size: 0.96rem;
+  font-size: 0.95rem;
 }
 
 .bento-meta {
@@ -441,7 +555,6 @@ summary:focus-visible {
   gap: 8px;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--ink-muted);
 }
 
 .chip {
@@ -450,60 +563,6 @@ summary:focus-visible {
   background: var(--bg-subtle);
   border: 1px solid var(--border);
   color: var(--ink-secondary);
-}
-
-/* Interactive App Showcase */
-.tabs {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 12px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  margin-bottom: 24px;
-}
-
-.tab-btn {
-  height: 36px;
-  padding-inline: 16px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  color: var(--ink-secondary);
-  font-family: inherit;
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.tab-btn[aria-selected="true"] {
-  background: var(--bg-elevated);
-  color: var(--ink);
-  box-shadow: var(--shadow-sm);
-}
-
-.showcase-frame {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--bg-elevated);
-  box-shadow: var(--shadow-lg);
-}
-
-.showcase-frame img {
-  width: 100%;
-  aspect-ratio: 1296 / 879;
-  object-fit: cover;
-  transition: opacity 0.2s ease;
-}
-
-.showcase-caption {
-  margin-top: 14px;
-  font-size: 0.92rem;
-  color: var(--ink-muted);
 }
 
 /* Engine comparison table */
@@ -534,9 +593,9 @@ tbody tr:last-child td {
 }
 
 th {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-muted);
   background: var(--bg-subtle);
@@ -560,6 +619,20 @@ td {
   align-items: start;
 }
 
+.mcp-heading {
+  margin: 0 0 12px;
+  font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.mcp-intro {
+  margin: 0 0 24px;
+  color: var(--ink-secondary);
+  font-size: 1.02rem;
+}
+
 .mcp-list {
   margin: 0;
   padding: 0;
@@ -581,7 +654,7 @@ td {
 .mcp-list strong {
   display: block;
   margin-bottom: 3px;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
 }
 
 .mcp-list span {
@@ -602,11 +675,32 @@ td {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
+  gap: 12px;
+  padding: 10px 14px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+}
+
+.code-tabs {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.code-tab {
+  height: 28px;
+  padding-inline: 10px;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
   color: var(--code-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.code-tab[aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f4f4f5;
 }
 
 .copy-btn {
@@ -633,8 +727,16 @@ pre {
   padding: 18px 20px;
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   line-height: 1.65;
+}
+
+pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
 }
 
 .tok-key {
@@ -643,6 +745,142 @@ pre {
 
 .tok-str {
   color: var(--code-str);
+}
+
+.tok-comment {
+  color: var(--code-muted);
+}
+
+/* 12 MCP tools grid + Example prompt */
+.tools-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tool-group {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  background: var(--bg);
+}
+
+.tool-group h3 {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tool-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.tool-group li {
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+.tool-group code {
+  font-size: 0.8rem;
+  margin-right: 4px;
+}
+
+.prompt-card {
+  margin-top: 22px;
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--accent-soft);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.prompt-card strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.prompt-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink);
+  max-width: 72ch;
+}
+
+.prompt-card .btn {
+  flex-shrink: 0;
+}
+
+/* Install & Quick Start */
+.install-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.install-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 26px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.install-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.install-steps {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--ink-secondary);
+  font-size: 0.94rem;
+  display: grid;
+  gap: 8px;
+}
+
+.folder-map {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.folder-item {
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.folder-item code {
+  font-weight: 700;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.folder-item p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
 }
 
 /* FAQ */
@@ -662,7 +900,7 @@ summary {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  font-size: 1.03rem;
+  font-size: 1.02rem;
   font-weight: 650;
   cursor: pointer;
   color: var(--ink);
@@ -677,7 +915,6 @@ summary::after {
   font-size: 1.3rem;
   font-weight: 400;
   color: var(--ink-muted);
-  transition: transform 0.15s ease;
 }
 
 details[open] summary::after {
@@ -686,9 +923,9 @@ details[open] summary::after {
 
 details p {
   margin: 12px 0 0;
-  max-width: 66ch;
+  max-width: 68ch;
   color: var(--ink-secondary);
-  font-size: 0.96rem;
+  font-size: 0.95rem;
 }
 
 /* Bottom CTA */
@@ -756,9 +993,20 @@ details p {
   }
 
   .hero-grid,
-  .mcp-grid {
+  .mcp-grid,
+  .install-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 28px;
+  }
+
+  .steps-grid,
+  .folder-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tools-grid,
+  .callout-strip {
+    grid-template-columns: 1fr;
   }
 
   .bento-7,
@@ -773,12 +1021,14 @@ details p {
     padding-inline: 18px;
   }
 
-  .proof-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .proof-grid,
+  .steps-grid,
+  .folder-map {
+    grid-template-columns: 1fr;
   }
 
   .section {
-    padding: 64px 0;
+    padding: 60px 0;
   }
 
   .nav-actions .btn-sm {
@@ -786,7 +1036,11 @@ details p {
   }
 
   .hero h1 {
-    font-size: 2.25rem;
+    font-size: 2.15rem;
+  }
+
+  .prompt-card {
+    flex-direction: column;
   }
 
   .tabs {
