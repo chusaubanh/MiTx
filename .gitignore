@@ -4,7 +4,6 @@
 /data/
 /scratch/
 /config.json
-/app/models/
 /dist/
 /rattle_hub/target/
 *.bak.*
@@ -24,6 +23,27 @@
 *.onnx
 *.tpar
 *.bin
+
+# Pipeline CLI Python cũ & prototype cục bộ (giữ trên máy, không đẩy lên repo MiTx)
+/app/
+/Agent_Setup_Docs/
+/.agents/
+/tools/
+/AGENTS.md
+/CLAUDE.md
+/SKILL.md
+/setup.bat
+/setup.py
+/transcribe.bat
+/transcribe.py
+/docs/DESIGN.md
+/docs/KE-HOACH-TOI-UU-CPU.md
+/docs/PROMPT.md
+/docs/SETUP.md
+/rattle_hub/bridge/
+/rattle_hub/scripts/
+/rattle_hub/web/
+/rattle_hub/src/*.rt
 
 # Môi trường Python & file tạm
 __pycache__/

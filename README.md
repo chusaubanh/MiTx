@@ -127,16 +127,6 @@ cargo build --release
 .\target\release\transcrible-hub.exe --fixtures
 ```
 
-### Optional: Python / GPU CLI Pipeline
-
-For maximum-accuracy PhoWhisper Large with speaker diarization via CLI:
-
-```powershell
-.\setup.bat
-.\transcribe.bat --list
-.\transcribe.bat "weekly-sync.m4a" --json
-```
-
 ---
 
 ## AI Assistant Integration (MCP Server)
@@ -179,16 +169,21 @@ See [`rattle_hub/MCP_AGENT_GUIDE.md`](rattle_hub/MCP_AGENT_GUIDE.md) for the ful
 
 - **Local-first by design:** Your audio files, transcripts, summaries, and action items stay on your disk as plain Markdown/TXT and JSON (`Input/`, `Output/`, `data/`).
 - **Non-destructive:** Original recordings in `Input/` are never renamed, overwritten, or deleted. Raw transcripts are preserved as `.raw.txt`.
-- **Memory-safe Rust:** The desktop crate is compiled with `#![forbid(unsafe_code)]` and passes **14/14 unit tests** covering path traversal protection, action-item FSM rules, MCP JSON-RPC, auto-installer merging, queue cancellation, and transcript linking.
+- **Memory-safe Rust:** The desktop crate is compiled with `#![forbid(unsafe_code)]` and passes **16/16 unit tests** covering path traversal protection, action-item FSM rules, MCP JSON-RPC, auto-installer merging, queue cancellation, transcript linking, and EN/VI i18n.
 - **No accidental leaks:** `.gitignore` blocks `/Input/`, `/Output/`, `/data/`, `/config.json`, build targets, audio files, and downloaded AI models.
 
 ```text
 MiTx/
 ├── .github/workflows/release.yml   # Automated Windows release builds & SHA256SUMS
-├── rattle_hub/                     # Native Rust desktop suite (eframe / egui)
+├── docs/                           # GitHub Pages website (EN/VI) & border-free previews
+│   ├── index.html
+│   ├── styles.css
+│   └── screenshots/
+├── rattle_hub/                     # Standalone Native Rust desktop suite (eframe / egui)
 │   ├── src/
 │   │   ├── main.rs                 # Entry point, portable path resolver, MCP server
 │   │   ├── gui.rs                  # Meetings, Action Tracker, Queue, Setup, Ctrl+K
+│   │   ├── i18n.rs                 # Bilingual English (default) & Vietnamese support
 │   │   ├── theme.rs                # Apple-inspired Light/Dark design system
 │   │   ├── asr_tiny.rs             # Pure-Rust TinyASR engine + auto model downloader
 │   │   ├── storage.rs              # Markdown/JSON store, queue cancel, Smart Radar
@@ -198,11 +193,9 @@ MiTx/
 │   │   ├── path_guard.rs           # Path traversal guard
 │   │   └── icon.rs                 # Embedded MiTx app icon & brand mark
 │   ├── assets/                     # icon.ico & favicon.svg
-│   ├── bridge/win_worker.py        # Optional Python/CUDA PhoWhisper bridge
 │   ├── tests/fixtures/             # Clean synthetic demo dataset
+│   ├── HARNESS.md                  # Visual & UX verification checklist
 │   └── MCP_AGENT_GUIDE.md          # Standard MCP onboarding guide for AI agents
-├── docs/screenshots/               # Light & Dark UI previews
-├── app/                            # Optional PhoWhisper + diarization CLI pipeline
 └── LICENSE                         # MIT License
 ```
 
