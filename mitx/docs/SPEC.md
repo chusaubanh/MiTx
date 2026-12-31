@@ -1,4 +1,4 @@
-# Đặc tả kỹ thuật: Transcrible Hub (`rattle_hub`)
+# Đặc tả kỹ thuật: Transcrible Hub (`mitx`)
 
 > Ứng dụng tổng hợp & phân tích cuộc họp End-to-End, xây dựng bằng **[anthropics/rattle](https://github.com/anthropics/rattle)** (chạy trong WSL2 Ubuntu), mở cổng **MCP** (`Streamable HTTP` + `stdio`) và **Web Dashboard** trên `http://127.0.0.1:8765`, kết nối trực tiếp với pipeline gỡ băng CUDA của `Transcrible` trên Windows.
 
@@ -10,11 +10,11 @@
 Windows Host (RTX 3050 8GB, 32GB RAM)
 ├── Trình duyệt ──────────► http://127.0.0.1:8765/         (Web Dashboard tĩnh)
 ├── AI Client (MCP) ──────► http://127.0.0.1:8765/mcp      (Streamable HTTP)
-│                       └── wsl ... rattle_hub --stdio     (chế độ stdio)
+│                       └── wsl ... mitx --stdio     (chế độ stdio)
 └── Python Worker ◄─────── WSL2 interop (python.exe)       (quét máy & gỡ băng CUDA)
                             ▲
 WSL2 Ubuntu (x86-64 Linux)  │
-└── rattle_hub_server (biên dịch từ Rattle, build trong ~/rattle-build)
+└── mitx_server (biên dịch từ Rattle, build trong ~/rattle-build)
     ├── HTTP/1.1 Server (static web + /api/* + /mcp)
     ├── MCP JSON-RPC 2.0 Engine (handshake tracking + 12 tools)
     ├── Verified Core Modules (AnTT contracts: parser, path guard, action state machine)
@@ -37,7 +37,7 @@ Transcrible/
 │   ├── people.json                     ← Hồ sơ tổng hợp theo người tham gia / chủ đề
 │   └── meetings/
 │       └── <meeting_id>.json           ← Metadata + summary/decisions/tags AI ghi ngược
-└── rattle_hub/
+└── mitx/
     ├── HARNESS.md                      ← Quy chuẩn thiết kế & kiểm thử giao diện
     ├── docs/SPEC.md                    ← File đặc tả này
     ├── bridge/
@@ -137,7 +137,7 @@ Tổng hợp động theo từng người tham gia (`name`, `role`, `meeting_cou
 
 | Method & Path | Chức năng |
 |---|---|
-| `GET /` & `GET /assets/*` | Phục vụ Web Dashboard tĩnh từ `rattle_hub/web/`. |
+| `GET /` & `GET /assets/*` | Phục vụ Web Dashboard tĩnh từ `mitx/web/`. |
 | `GET /api/health` | Kiểm tra server sống, phiên bản, đường dẫn data. |
 | `GET /api/onboarding` | Trả trạng thái 3 bước + `hardware.json` + trạng thái kết nối MCP + cấu hình copy. |
 | `POST /api/hardware/scan` | Kích hoạt quét lại phần cứng Windows. |

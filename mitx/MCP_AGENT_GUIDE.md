@@ -12,7 +12,7 @@ Hoạt động với mọi AI Client **ngay cả khi người dùng đã đóng 
 {
   "mcpServers": {
     "transcrible-hub": {
-      "command": "D:\\Total_AI\\02_Audio_Voice_AI\\Web_Apps\\Transcrible\\rattle_hub\\target\\release\\transcrible-hub.exe",
+      "command": "D:\\Total_AI\\02_Audio_Voice_AI\\Web_Apps\\Transcrible\\mitx\\target\\release\\transcrible-hub.exe",
       "args": ["--stdio"]
     }
   }

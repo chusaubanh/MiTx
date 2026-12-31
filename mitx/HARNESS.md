@@ -1,8 +1,8 @@
-# Transcrible Hub (`rattle_hub`) · Thiết kế và kiểm thử giao diện Native Rust
+# Transcrible Hub (`mitx`) · Thiết kế và kiểm thử giao diện Native Rust
 
 ## Bắt đầu mỗi công việc
 
-1. Kiểm tra thư mục và nhánh bằng `git rev-parse --show-toplevel` và `git status -sb`. Xác nhận mã nguồn `rattle_hub/src/`, bộ dữ liệu mẫu `rattle_hub/tests/fixtures/` và binary `rattle_hub/target/release/transcrible-hub.exe` cùng thuộc đúng bản đang sửa.
+1. Kiểm tra thư mục và nhánh bằng `git rev-parse --show-toplevel` và `git status -sb`. Xác nhận mã nguồn `mitx/src/`, bộ dữ liệu mẫu `mitx/tests/fixtures/` và binary `mitx/target/release/transcrible-hub.exe` cùng thuộc đúng bản đang sửa.
 2. Đọc phần liên quan trong [thiết kế pipeline gốc](../docs/DESIGN.md), [kế hoạch tối ưu CPU](../docs/KE-HOACH-TOI-UU-CPU.md) và [đặc tả hệ thống](docs/SPEC.md). Mọi nhãn trạng thái MCP, hồ sơ phần cứng, model ASR (`PhoWhisper` / `QUAN-Transcribe`), thực thể `Meeting` / `ActionItem` / `Person` phải khớp đúng schema JSON/Markdown của `storage.rs` và `mcp.rs`.
 3. **Xem màn hình hiện tại trước khi sửa:** Chụp ảnh cửa sổ `transcrible-hub.exe --fixtures` cho đủ các màn hình liên quan (1..4) và soi trực tiếp ảnh chụp để phát hiện lỗi căn trục, cắt chữ tiếng Việt, tràn cột, tương phản hoặc khoảng trống thừa trước khi chỉnh `theme.rs` / `gui.rs`.
 4. Chọn skill và bài kiểm tra theo phạm vi thay đổi. Khi bàn giao, nêu rõ màn hình đã sửa, kết quả kiểm tra thực đo (kèm ảnh trước/sau trên fixtures) và phần còn chưa xác minh.
@@ -17,7 +17,7 @@
   3. *Timeline & Biên bản* (`--tab 3`): Thanh tìm kiếm + lọc trạng thái MCP; chia cột master-detail tách biệt hoàn toàn **Khối phân tích AI ghi ngược qua MCP** với **Biên bản gốc `.txt`**.
   4. *Action Items & Biểu đồ* (`--tab 4`): 4 ô KPI + bộ lọc người phụ trách/trạng thái + bảng việc chuyển trạng thái qua FSM + 2 biểu đồ thanh ngang.
 - **Phản hồi ngắn và trạng thái rõ ràng:** Mọi thao tác lưu cấu hình, copy MCP, đẩy job hoặc bị FSM chặn (`done -> todo`) phải có toast phản hồi rõ ràng. Trạng thái kết nối MCP trên Sidebar tự cập nhật định kỳ không gây giật bố cục.
-- **Bảo mật dữ liệu cuộc họp khi chụp ảnh & kiểm thử:** **Bắt buộc chạy cờ `--fixtures`** (`rattle_hub/tests/fixtures/`) khi chụp ảnh hoặc chạy kiểm thử tự động. Tuyệt đối không chụp ảnh, commit hay đưa nội dung biên bản thật trong `Output/` vào báo cáo.
+- **Bảo mật dữ liệu cuộc họp khi chụp ảnh & kiểm thử:** **Bắt buộc chạy cờ `--fixtures`** (`mitx/tests/fixtures/`) khi chụp ảnh hoặc chạy kiểm thử tự động. Tuyệt đối không chụp ảnh, commit hay đưa nội dung biên bản thật trong `Output/` vào báo cáo.
 
 ## Chọn skill theo công việc
 
@@ -39,7 +39,7 @@ Có thể tham khảo [Spacing Skill](https://github.com/buidangminh23/spacing-s
 
 ## Kiểm tra local
 
-Chạy tại `rattle_hub/`. Luôn đóng tiến trình `transcrible-hub.exe` cũ trước khi build release để tránh lỗi khóa file Windows (`os error 5`).
+Chạy tại `mitx/`. Luôn đóng tiến trình `transcrible-hub.exe` cũ trước khi build release để tránh lỗi khóa file Windows (`os error 5`).
 
 ```powershell
 # 1. Kiểm tra git & build release không cảnh báo

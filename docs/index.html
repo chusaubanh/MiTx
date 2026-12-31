@@ -536,7 +536,7 @@ Get-FileHash .\MiTx-v0.2.0-windows-x64.zip -Algorithm SHA256</code></pre>
             <div class="install-card">
               <h3 data-i18n="inst_c2_h">Build from Source (Rust)</h3>
               <ol class="install-steps">
-                <li data-i18n-html="inst_c2_s1">Clone the repository and enter <code>rattle_hub/</code>.</li>
+                <li data-i18n-html="inst_c2_s1">Clone the repository and enter <code>mitx/</code>.</li>
                 <li data-i18n="inst_c2_s2">Run the 16 unit tests and compile an optimized release build.</li>
                 <li data-i18n-html="inst_c2_s3">Use <code>--fixtures</code> anytime to test with synthetic demo data.</li>
               </ol>
@@ -546,7 +546,7 @@ Get-FileHash .\MiTx-v0.2.0-windows-x64.zip -Algorithm SHA256</code></pre>
                   <button type="button" class="copy-btn" data-copy-target="sourceCmd" data-i18n="copy">Copy</button>
                 </div>
                 <pre id="sourceCmd"><code>git clone https://github.com/chusaubanh/MiTx.git
-cd MiTx/rattle_hub
+cd MiTx/mitx
 cargo test &amp;&amp; cargo build --release
 .\target\release\transcrible-hub.exe --fixtures</code></pre>
               </div>
@@ -649,7 +649,7 @@ cargo test &amp;&amp; cargo build --release
               Download for Windows
             </a>
             <a
-              href="https://github.com/chusaubanh/MiTx/blob/main/rattle_hub/MCP_AGENT_GUIDE.md"
+              href="https://github.com/chusaubanh/MiTx/blob/main/mitx/MCP_AGENT_GUIDE.md"
               class="btn btn-secondary btn-lg"
               data-i18n="cta_mcp_guide"
             >
@@ -805,7 +805,7 @@ cargo test &amp;&amp; cargo build --release
           inst_c1_s2: "Tải và giải nén <code>MiTx-v0.2.0-windows-x64.zip</code> ở bất kỳ đâu.",
           inst_c1_s3: "Mở <code>MiTx.exe</code> và kéo thả file ghi âm vào.",
           inst_c2_h: "Tự biên dịch từ mã nguồn (Rust)",
-          inst_c2_s1: "Clone repo và đi vào thư mục <code>rattle_hub/</code>.",
+          inst_c2_s1: "Clone repo và đi vào thư mục <code>mitx/</code>.",
           inst_c2_s2: "Chạy 16 unit test và biên dịch bản release tối ưu.",
           inst_c2_s3: "Dùng cờ <code>--fixtures</code> để thử bằng dữ liệu mẫu.",
           copy: "Copy",

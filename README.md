@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="rattle_hub/assets/favicon.svg" width="84" height="84" alt="MiTx — Private Offline Meeting Suite logo" />
+<img src="mitx/assets/favicon.svg" width="84" height="84" alt="MiTx — Private Offline Meeting Suite logo" />
 
 # MiTx
 
@@ -115,7 +115,7 @@ Pick the engine that matches your computer — **MiTx** runs both offline and sw
 
 ```powershell
 git clone https://github.com/chusaubanh/MiTx.git
-cd MiTx/rattle_hub
+cd MiTx/mitx
 
 cargo test
 cargo build --release
@@ -151,7 +151,7 @@ Open **Settings & AI → Step 2**:
 }
 ```
 
-> *When running from a Cargo source build, point `command` to `rattle_hub\target\release\transcrible-hub.exe`.*
+> *When running from a Cargo source build, point `command` to `mitx\target\release\transcrible-hub.exe`.*
 
 ### 12 Included MCP Tools
 
@@ -161,7 +161,7 @@ Open **Settings & AI → Step 2**:
 | **Search & Reading** | `list_meetings`, `get_meeting_transcript`, `search_meetings`, `list_action_items` |
 | **Write-Back to UI** | `save_meeting_analysis`, `upsert_action_item`, `update_action_item_status` |
 
-See [`rattle_hub/MCP_AGENT_GUIDE.md`](rattle_hub/MCP_AGENT_GUIDE.md) for the full agent protocol.
+See [`mitx/MCP_AGENT_GUIDE.md`](mitx/MCP_AGENT_GUIDE.md) for the full agent protocol.
 
 ---
 
@@ -179,7 +179,7 @@ MiTx/
 │   ├── index.html
 │   ├── styles.css
 │   └── screenshots/
-├── rattle_hub/                     # Standalone Native Rust desktop suite (eframe / egui)
+├── mitx/                     # Standalone Native Rust desktop suite (eframe / egui)
 │   ├── src/
 │   │   ├── main.rs                 # Entry point, portable path resolver, MCP server
 │   │   ├── gui.rs                  # Meetings, Action Tracker, Queue, Setup, Ctrl+K

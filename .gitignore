@@ -5,7 +5,7 @@
 /scratch/
 /config.json
 /dist/
-/rattle_hub/target/
+/mitx/target/
 *.bak.*
 .env
 
@@ -40,10 +40,10 @@
 /docs/KE-HOACH-TOI-UU-CPU.md
 /docs/PROMPT.md
 /docs/SETUP.md
-/rattle_hub/bridge/
-/rattle_hub/scripts/
-/rattle_hub/web/
-/rattle_hub/src/*.rt
+/mitx/bridge/
+/mitx/scripts/
+/mitx/web/
+/mitx/src/*.rt
 
 # Môi trường Python & file tạm
 __pycache__/
