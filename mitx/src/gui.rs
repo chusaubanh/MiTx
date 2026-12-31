@@ -359,7 +359,35 @@ impl HubApp {
     }
 
     fn open_in_explorer(path: &std::path::Path) {
-        let _ = Command::new("explorer.exe").arg(path).spawn();
+        let target = prepare_explorer_path(path);
+        #[cfg(target_os = "windows")]
+        {
+            if target.is_file() {
+                let _ = Command::new("explorer.exe").arg("/select,").arg(&target).spawn();
+            } else if target.is_dir() {
+                let _ = Command::new("explorer.exe").arg(&target).spawn();
+            } else if let Some(parent) = target.parent().filter(|p| p.is_dir()) {
+                let _ = Command::new("explorer.exe").arg(parent).spawn();
+            }
+        }
+        #[cfg(target_os = "macos")]
+        {
+            if target.is_file() {
+                let _ = Command::new("open").arg("-R").arg(&target).spawn();
+            } else if target.is_dir() {
+                let _ = Command::new("open").arg(&target).spawn();
+            } else if let Some(parent) = target.parent().filter(|p| p.is_dir()) {
+                let _ = Command::new("open").arg(parent).spawn();
+            }
+        }
+        #[cfg(all(not(target_os = "windows"), not(target_os = "macos")))]
+        {
+            if target.is_dir() {
+                let _ = Command::new("xdg-open").arg(&target).spawn();
+            } else if let Some(parent) = target.parent().filter(|p| p.is_dir()) {
+                let _ = Command::new("xdg-open").arg(parent).spawn();
+            }
+        }
     }
 
     fn page_header(
@@ -2227,4 +2255,49 @@ fn render_transcript_body(ui: &mut egui::Ui, pal: &Palette, body: &str) {
         job.append(rest, 0.0, normal);
     }
     ui.add(egui::Label::new(job).wrap());
+}
+
+#[cfg(any(target_os = "windows", test))]
+fn normalize_windows_path_str(raw: &str) -> String {
+    let stripped = if let Some(unc) = raw.strip_prefix(r"\\?\UNC\") {
+        format!(r"\\{unc}")
+    } else if let Some(rest) = raw.strip_prefix(r"\\?\") {
+        rest.to_string()
+    } else {
+        raw.to_string()
+    };
+    stripped.replace('/', r"\")
+}
+
+fn prepare_explorer_path(path: &std::path::Path) -> std::path::PathBuf {
+    let resolved = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
+    #[cfg(target_os = "windows")]
+    {
+        std::path::PathBuf::from(normalize_windows_path_str(&resolved.to_string_lossy()))
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        resolved
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn normalizes_windows_explorer_paths() {
+        assert_eq!(
+            normalize_windows_path_str(r"D:\App\Output/2026-12-30_demo.txt"),
+            r"D:\App\Output\2026-12-30_demo.txt"
+        );
+        assert_eq!(
+            normalize_windows_path_str(r"\\?\D:\App\Output/demo.txt"),
+            r"D:\App\Output\demo.txt"
+        );
+        assert_eq!(
+            normalize_windows_path_str(r"\\?\UNC\server\share/file.txt"),
+            r"\\server\share\file.txt"
+        );
+    }
 }
