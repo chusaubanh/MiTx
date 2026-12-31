@@ -304,7 +304,8 @@ impl HubStore {
             .map(|o| o.status.success())
             .unwrap_or(false);
 
-        let rec = if cuda_ok {
+        let has_python_worker = self.hub_dir.join("bridge").join("win_worker.py").is_file();
+        let rec = if cuda_ok && has_python_worker {
             "pho-whisper-large-ct2"
         } else {
             "tinyasr-vi-int4"
@@ -320,6 +321,7 @@ impl HubStore {
             "vram_gb": vram_gb,
             "cuda_available": cuda_ok,
             "ffmpeg_available": ffmpeg_ok,
+            "has_python_worker": has_python_worker,
             "recommended_model": rec,
             "available_models": [
                 {"id": "pho-whisper-large-ct2", "label": "PhoWhisper Large (CT2 · GPU fp16)", "params": "1.55B"},
@@ -331,6 +333,118 @@ impl HubStore {
         });
         let _ = self.write_json(&self.data_dir.join("hardware.json"), &hw);
         hw
+    }
+
+    pub fn is_model_ready(&self, model_id: &str) -> bool {
+        if model_id == "tinyasr-vi-int4" {
+            return crate::asr_tiny::models_ready(&self.data_dir.join("models").join("tinyasr"));
+        }
+        let needle = match model_id {
+            "pho-whisper-large-ct2" => "phowhisper-large",
+            "pho-whisper-small-ct2" => "phowhisper-small",
+            "pho-whisper-base-ct2" => "phowhisper-base",
+            "quan-transcribe-1.0" => "quan-transcribe",
+            _ => return false,
+        };
+        let mut hub_dirs = Vec::new();
+        if let Some(hf_home) = std::env::var_os("HF_HOME").map(PathBuf::from) {
+            hub_dirs.push(hf_home.join("hub"));
+        }
+        if let Some(up) = std::env::var_os("USERPROFILE").map(PathBuf::from) {
+            hub_dirs.push(up.join(".cache").join("huggingface").join("hub"));
+        }
+        if let Some(home) = std::env::var_os("HOME").map(PathBuf::from) {
+            hub_dirs.push(home.join(".cache").join("huggingface").join("hub"));
+        }
+        for hub in hub_dirs {
+            let Ok(entries) = fs::read_dir(&hub) else {
+                continue;
+            };
+            for entry in entries.flatten() {
+                let name = entry.file_name().to_string_lossy().to_ascii_lowercase();
+                if !name.starts_with("models--") || !name.contains(needle) {
+                    continue;
+                }
+                let snaps = entry.path().join("snapshots");
+                if let Ok(mut it) = fs::read_dir(&snaps) {
+                    if it.next().is_some() {
+                        return true;
+                    }
+                }
+            }
+        }
+        false
+    }
+
+    pub fn download_model(
+        &self,
+        model_id: &str,
+        cancel: &AtomicBool,
+        mut on_progress: impl FnMut(u64, &str),
+    ) -> Result<(), String> {
+        if model_id == "tinyasr-vi-int4" {
+            return crate::asr_tiny::download_models_with_progress(
+                &self.data_dir.join("models").join("tinyasr"),
+                cancel,
+                on_progress,
+            );
+        }
+        if !self.hub_dir.join("bridge").join("win_worker.py").is_file() {
+            return Err(
+                "Standalone MiTx runs TinyASR natively. Switch to TinyASR to download & run offline."
+                    .to_string(),
+            );
+        }
+        let repo = match model_id {
+            "pho-whisper-large-ct2" => "kiendt/PhoWhisper-large-ct2",
+            "pho-whisper-small-ct2" => "kiendt/PhoWhisper-small-ct2",
+            "pho-whisper-base-ct2" => "kiendt/PhoWhisper-base-ct2",
+            "quan-transcribe-1.0" => "qnguyen3/QUAN-Transcribe-1.0",
+            _ => return Err(format!("Unsupported model: {model_id}")),
+        };
+        on_progress(15, &format!("Connecting to HuggingFace ({repo})..."));
+        let py = resolve_python_exe();
+        let script = format!(
+            "from huggingface_hub import snapshot_download; snapshot_download('{repo}')"
+        );
+        let mut cmd = Command::new(&py);
+        cmd.args(["-c", &script])
+            .stdout(Stdio::null())
+            .stderr(Stdio::piped());
+        let mut child = hide_console(&mut cmd)
+            .spawn()
+            .map_err(|e| format!("Failed to start Python downloader: {e}"))?;
+        let mut pct = 15_u64;
+        loop {
+            if cancel.load(Ordering::Relaxed) {
+                let _ = child.kill();
+                let _ = child.wait();
+                return Err("cancelled".to_string());
+            }
+            match child.try_wait() {
+                Ok(Some(st)) => {
+                    if st.success() {
+                        on_progress(100, "Model ready");
+                        return Ok(());
+                    }
+                    let mut err_out = String::new();
+                    if let Some(mut se) = child.stderr.take() {
+                        let _ = std::io::Read::read_to_string(&mut se, &mut err_out);
+                    }
+                    return Err(friendly_job_error(&err_out));
+                }
+                Ok(None) => {
+                    pct = (pct + 2).min(92);
+                    on_progress(pct, &format!("Downloading {repo}..."));
+                    thread::sleep(std::time::Duration::from_millis(600));
+                }
+                Err(e) => {
+                    let _ = child.kill();
+                    let _ = child.wait();
+                    return Err(format!("Download wait failed: {e}"));
+                }
+            }
+        }
     }
 
     pub fn get_hardware(&self) -> Value {

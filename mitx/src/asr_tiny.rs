@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread;
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 #[cfg(target_os = "windows")]
 use std::os::windows::process::CommandExt;
@@ -30,17 +30,65 @@ fn file_ready(path: &Path) -> bool {
     path.is_file() && fs::metadata(path).map(|m| m.len() > 0).unwrap_or(false)
 }
 
-fn download_and_gunzip(
+pub fn models_ready(models_dir: &Path) -> bool {
+    file_ready(&models_dir.join("vi.tzf")) && file_ready(&models_dir.join("silero_vad.onnx"))
+}
+
+fn parse_content_length(headers: &str) -> Option<u64> {
+    let mut last: Option<u64> = None;
+    for line in headers.lines() {
+        let lower = line.to_ascii_lowercase();
+        if let Some(val) = lower.strip_prefix("content-length:") {
+            if let Ok(n) = val.trim().parse::<u64>() {
+                if n > 0 {
+                    last = Some(n);
+                }
+            }
+        }
+    }
+    last
+}
+
+fn probe_content_length(url: &str, fallback: u64) -> u64 {
+    let curl_bin = if cfg!(target_os = "windows") { "curl.exe" } else { "curl" };
+    let mut cmd = Command::new(curl_bin);
+    cmd.args(["-fsSLI", "--max-time", "8", url])
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null());
+    match hide_console(&mut cmd).output() {
+        Ok(out) if out.status.success() => {
+            let headers = String::from_utf8_lossy(&out.stdout);
+            parse_content_length(&headers).unwrap_or(fallback)
+        }
+        _ => fallback,
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn download_and_gunzip_with_progress(
     url: &str,
     dest: &Path,
-    progress_msg: &str,
-    progress_pct: u64,
+    label: &str,
+    pct_start: u64,
+    pct_dl_end: u64,
+    pct_extract_end: u64,
+    fallback_bytes: u64,
+    cancel: &AtomicBool,
     on_progress: &mut dyn FnMut(u64, &str),
 ) -> Result<(), String> {
     if file_ready(dest) {
+        on_progress(pct_extract_end, &format!("{label} ready"));
         return Ok(());
     }
-    on_progress(progress_pct, progress_msg);
+    if cancel.load(Ordering::Relaxed) {
+        return Err("cancelled".to_string());
+    }
+
+    let total = probe_content_length(url, fallback_bytes);
+    on_progress(
+        pct_start,
+        &format!("{label} (0.0 / {:.1} MB)", total as f64 / 1_048_576.0),
+    );
 
     let tmp_gz = dest.with_extension("gz.tmp");
     let tmp_out = dest.with_extension("part.tmp");
@@ -55,17 +103,52 @@ fn download_and_gunzip(
         .stdout(Stdio::null())
         .stderr(Stdio::piped());
 
-    let output = hide_console(&mut cmd)
-        .output()
+    let mut child = hide_console(&mut cmd)
+        .spawn()
         .map_err(|e| format!("curl failed to start: {e}"))?;
 
-    if !output.status.success() {
+    let status = loop {
+        if cancel.load(Ordering::Relaxed) {
+            let _ = child.kill();
+            let _ = child.wait();
+            let _ = fs::remove_file(&tmp_gz);
+            return Err("cancelled".to_string());
+        }
+        match child.try_wait() {
+            Ok(Some(st)) => break st,
+            Ok(None) => {
+                let cur = fs::metadata(&tmp_gz).map(|m| m.len()).unwrap_or(0);
+                let frac = (cur as f64 / total.max(1) as f64).clamp(0.0, 1.0);
+                let pct = pct_start + ((pct_dl_end - pct_start) as f64 * frac) as u64;
+                on_progress(
+                    pct.min(pct_dl_end),
+                    &format!(
+                        "{label} ({:.1} / {:.1} MB)",
+                        cur as f64 / 1_048_576.0,
+                        total as f64 / 1_048_576.0
+                    ),
+                );
+                thread::sleep(Duration::from_millis(120));
+            }
+            Err(e) => {
+                let _ = child.kill();
+                let _ = child.wait();
+                let _ = fs::remove_file(&tmp_gz);
+                return Err(format!("curl wait error: {e}"));
+            }
+        }
+    };
+
+    if !status.success() {
+        let mut stderr_msg = String::new();
+        if let Some(mut err) = child.stderr.take() {
+            let _ = err.read_to_string(&mut stderr_msg);
+        }
         let _ = fs::remove_file(&tmp_gz);
-        let stderr = String::from_utf8_lossy(&output.stderr);
-        return Err(format!("curl download failed ({url}): {}", stderr.trim()));
+        return Err(format!("curl download failed ({url}): {}", stderr_msg.trim()));
     }
 
-    on_progress(progress_pct + 1, "Đang giải nén model TinyASR...");
+    on_progress(pct_dl_end, &format!("Extracting {label}..."));
 
     let gz_file = File::open(&tmp_gz).map_err(|e| format!("cannot open downloaded gz: {e}"))?;
     let mut decoder = GzDecoder::new(gz_file);
@@ -89,6 +172,59 @@ fn download_and_gunzip(
         let _ = fs::remove_file(&tmp_out);
         format!("cannot finalize model file: {e}")
     })?;
+    on_progress(pct_extract_end, &format!("{label} ready"));
+    Ok(())
+}
+
+/// Tải đầy đủ bộ model TinyASR với tiến độ 0–100% và hỗ trợ hủy giữa chừng.
+pub fn download_models_with_progress(
+    models_dir: &Path,
+    cancel: &AtomicBool,
+    mut on_progress: impl FnMut(u64, &str),
+) -> Result<(), String> {
+    fs::create_dir_all(models_dir).map_err(|e| format!("cannot create models dir: {e}"))?;
+
+    let asr_path = models_dir.join("vi.tzf");
+    let vad_path = models_dir.join("silero_vad.onnx");
+    let para_path = models_dir.join("tinypar.tpar");
+
+    download_and_gunzip_with_progress(
+        &format!("{HF_MODELS_BASE}/vi.tzf.gz"),
+        &asr_path,
+        "TinyASR Vietnamese",
+        0,
+        80,
+        88,
+        39_500_000,
+        cancel,
+        &mut on_progress,
+    )?;
+
+    download_and_gunzip_with_progress(
+        &format!("{HF_MODELS_BASE}/silero_vad.onnx.gz"),
+        &vad_path,
+        "Silero VAD",
+        88,
+        94,
+        96,
+        2_200_000,
+        cancel,
+        &mut on_progress,
+    )?;
+
+    let _ = download_and_gunzip_with_progress(
+        &format!("{HF_MODELS_BASE}/tinypar.tpar.gz"),
+        &para_path,
+        "Paragrapher",
+        96,
+        99,
+        100,
+        800_000,
+        cancel,
+        &mut on_progress,
+    );
+
+    on_progress(100, "Model ready");
     Ok(())
 }
 
@@ -97,39 +233,19 @@ pub fn ensure_models(
     models_dir: &Path,
     on_progress: &mut dyn FnMut(u64, &str),
 ) -> Result<(PathBuf, PathBuf, Option<PathBuf>), String> {
-    fs::create_dir_all(models_dir).map_err(|e| format!("cannot create models dir: {e}"))?;
-
+    let cancel = AtomicBool::new(false);
+    download_models_with_progress(models_dir, &cancel, |pct, msg| {
+        let mapped = 3 + (pct * 7) / 100;
+        on_progress(mapped, msg);
+    })?;
     let asr_path = models_dir.join("vi.tzf");
     let vad_path = models_dir.join("silero_vad.onnx");
     let para_path = models_dir.join("tinypar.tpar");
-
-    download_and_gunzip(
-        &format!("{HF_MODELS_BASE}/vi.tzf.gz"),
-        &asr_path,
-        "Đang tải model tiếng Việt TinyASR (35 MB)...",
-        3,
-        on_progress,
-    )?;
-
-    download_and_gunzip(
-        &format!("{HF_MODELS_BASE}/silero_vad.onnx.gz"),
-        &vad_path,
-        "Đang tải bộ tách giọng nói VAD...",
-        7,
-        on_progress,
-    )?;
-
-    let opt_para = match download_and_gunzip(
-        &format!("{HF_MODELS_BASE}/tinypar.tpar.gz"),
-        &para_path,
-        "Đang tải bộ ngắt đoạn văn...",
-        9,
-        on_progress,
-    ) {
-        Ok(()) => Some(para_path),
-        Err(_) => None,
+    let opt_para = if file_ready(&para_path) {
+        Some(para_path)
+    } else {
+        None
     };
-
     Ok((asr_path, vad_path, opt_para))
 }
 
@@ -449,5 +565,36 @@ mod tests {
         assert!(out.contains("[00:00] Xin chào, đây là"));
         assert!(out.contains("[00:01] đoạn mới."));
         assert!(out.contains("[01:02] Cảm ơn!"));
+    }
+
+    #[test]
+    fn models_ready_checks_required_files() {
+        let stamp = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0);
+        let dir = std::env::temp_dir().join(format!("mitx_tiny_ready_{stamp}"));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        assert!(!models_ready(&dir));
+        fs::write(dir.join("vi.tzf"), b"model").unwrap();
+        assert!(!models_ready(&dir));
+        fs::write(dir.join("silero_vad.onnx"), b"vad").unwrap();
+        assert!(models_ready(&dir));
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn parse_content_length_reads_last_redirect_header() {
+        let headers = "\
+HTTP/2 302\r\n\
+Content-Length: 120\r\n\
+location: https://cdn.example.com/vi.tzf.gz\r\n\
+\r\n\
+HTTP/2 200\r\n\
+content-type: application/octet-stream\r\n\
+content-length: 39271424\r\n\
+\r\n";
+        assert_eq!(parse_content_length(headers), Some(39_271_424));
     }
 }

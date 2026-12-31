@@ -10,7 +10,36 @@ use crate::updater::{self, UpdateState};
 use eframe::egui::{self, Color32, CornerRadius, Key, Margin, RichText, Stroke, Vec2};
 use serde_json::{json, Value};
 use std::process::Command;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
+
+#[derive(Clone, Debug)]
+enum ModelDownloadState {
+    Idle,
+    Downloading {
+        model_id: String,
+        pct: u64,
+        msg: String,
+    },
+    Done {
+        model_id: String,
+    },
+    Error {
+        model_id: String,
+        msg: String,
+    },
+}
+
+fn model_size_hint(model_id: &str) -> &'static str {
+    match model_id {
+        "tinyasr-vi-int4" => "~42 MB",
+        "pho-whisper-large-ct2" => "~3.0 GB",
+        "pho-whisper-small-ct2" => "~500 MB",
+        "pho-whisper-base-ct2" => "~150 MB",
+        "quan-transcribe-1.0" => "~400 MB",
+        _ => "",
+    }
+}
 
 #[derive(PartialEq, Clone, Copy)]
 pub enum Tab {
@@ -127,6 +156,8 @@ pub struct HubApp {
     palette_focus_pending: bool,
     known_done_jobs: std::collections::HashSet<String>,
     update_state: Arc<Mutex<UpdateState>>,
+    model_dl: Arc<Mutex<ModelDownloadState>>,
+    model_dl_cancel: Arc<AtomicBool>,
     toast: Option<(String, std::time::Instant)>,
 }
 
@@ -202,6 +233,8 @@ impl HubApp {
             palette_focus_pending: false,
             known_done_jobs: std::collections::HashSet::new(),
             update_state: Arc::clone(&update_state),
+            model_dl: Arc::new(Mutex::new(ModelDownloadState::Idle)),
+            model_dl_cancel: Arc::new(AtomicBool::new(false)),
             toast: None,
         };
         app.refresh_all();
@@ -245,6 +278,47 @@ impl HubApp {
         std::thread::spawn(move || match updater::download_and_apply_update(&info) {
             Ok(()) => *st.lock().unwrap() = UpdateState::ReadyToRestart,
             Err(_) => *st.lock().unwrap() = UpdateState::Error,
+        });
+    }
+
+    fn trigger_model_download(&mut self, model_id: String) {
+        self.model_dl_cancel.store(false, Ordering::Relaxed);
+        let init_msg = match self.lang {
+            Lang::En => "Preparing download…".to_string(),
+            Lang::Vi => "Đang chuẩn bị tải…".to_string(),
+        };
+        *self.model_dl.lock().unwrap() = ModelDownloadState::Downloading {
+            model_id: model_id.clone(),
+            pct: 1,
+            msg: init_msg,
+        };
+        let store = Arc::clone(&self.store);
+        let state = Arc::clone(&self.model_dl);
+        let cancel = Arc::clone(&self.model_dl_cancel);
+        std::thread::spawn(move || {
+            let res = store.download_model(&model_id, &cancel, |pct, msg| {
+                *state.lock().unwrap() = ModelDownloadState::Downloading {
+                    model_id: model_id.clone(),
+                    pct,
+                    msg: msg.to_string(),
+                };
+            });
+            match res {
+                Ok(()) => {
+                    store.update_config(&json!({
+                        "asr_model": model_id,
+                        "asr_configured": true
+                    }));
+                    *state.lock().unwrap() = ModelDownloadState::Done { model_id };
+                }
+                Err(e) => {
+                    if e == "cancelled" || cancel.load(Ordering::Relaxed) {
+                        *state.lock().unwrap() = ModelDownloadState::Idle;
+                    } else {
+                        *state.lock().unwrap() = ModelDownloadState::Error { model_id, msg: e };
+                    }
+                }
+            }
         });
     }
 
@@ -856,8 +930,14 @@ impl HubApp {
 
         let mut install_target: Option<std::path::PathBuf> = None;
         let mut do_self_test = false;
+        let mut start_model_dl: Option<String> = None;
+        let mut cancel_model_dl = false;
+        let dl_snapshot = self.model_dl.lock().unwrap().clone();
 
-        let step1 = |app: &mut Self, ui: &mut egui::Ui| {
+        let step1 = |app: &mut Self,
+                     ui: &mut egui::Ui,
+                     start_dl: &mut Option<String>,
+                     cancel_dl: &mut bool| {
             surface_card(ui, &pal, |ui| {
                 ui.horizontal(|ui| {
                     pill(ui, lang.t("Step 1", "Bước 1"), pal.ink_secondary, pal.bg_subtle);
@@ -899,8 +979,61 @@ impl HubApp {
                 ui.add_space(8.0);
                 subtle_card(ui, pal.accent_soft, pal.accent_border, |ui| {
                     ui.label(RichText::new(lang.t("Recommended", "Khuyên dùng")).size(11.5).strong().color(pal.accent));
-                    let rec = app.hw["recommended_model"].as_str().unwrap_or("tinyasr-vi-int4");
-                    ui.add(egui::Label::new(RichText::new(friendly_model_name(rec, lang)).size(13.0).strong().color(pal.ink)).wrap());
+                    let rec = app.hw["recommended_model"].as_str().unwrap_or("tinyasr-vi-int4").to_string();
+                    ui.add(egui::Label::new(RichText::new(friendly_model_name(&rec, lang)).size(13.0).strong().color(pal.ink)).wrap());
+                    ui.add_space(6.0);
+                    match &dl_snapshot {
+                        ModelDownloadState::Downloading { model_id, pct, msg } if model_id == &rec => {
+                            ui.add(
+                                egui::ProgressBar::new((*pct as f32 / 100.0_f32).clamp(0.0_f32, 1.0_f32))
+                                    .show_percentage()
+                                    .animate(true),
+                            );
+                            ui.add_space(4.0);
+                            ui.horizontal(|ui| {
+                                ui.add(
+                                    egui::Label::new(RichText::new(msg).size(11.5).color(pal.ink_secondary))
+                                        .wrap(),
+                                );
+                                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                                    if secondary_button(ui, &pal, lang.t("Cancel", "Hủy")).clicked() {
+                                        *cancel_dl = true;
+                                    }
+                                });
+                            });
+                        }
+                        ModelDownloadState::Error { model_id, msg } if model_id == &rec => {
+                            ui.add(
+                                egui::Label::new(RichText::new(msg).size(11.5).color(pal.danger))
+                                    .wrap(),
+                            );
+                            ui.add_space(4.0);
+                            let retry_label = match lang {
+                                Lang::En => format!("Retry ({})", model_size_hint(&rec)),
+                                Lang::Vi => format!("Thử lại ({})", model_size_hint(&rec)),
+                            };
+                            if primary_button(ui, &pal, &retry_label).clicked() {
+                                *start_dl = Some(rec.clone());
+                            }
+                        }
+                        _ if app.store.is_model_ready(&rec) => {
+                            pill(
+                                ui,
+                                lang.t("Model ready · Offline", "Đã tải · Sẵn sàng offline"),
+                                pal.ok,
+                                pal.ok_soft,
+                            );
+                        }
+                        _ => {
+                            let dl_label = match lang {
+                                Lang::En => format!("Download model ({})", model_size_hint(&rec)),
+                                Lang::Vi => format!("Tải model ngay ({})", model_size_hint(&rec)),
+                            };
+                            if primary_button(ui, &pal, &dl_label).clicked() {
+                                *start_dl = Some(rec.clone());
+                            }
+                        }
+                    }
                 });
             });
         };
@@ -974,7 +1107,10 @@ impl HubApp {
             });
         };
 
-        let step3 = |app: &mut Self, ui: &mut egui::Ui| {
+        let step3 = |app: &mut Self,
+                     ui: &mut egui::Ui,
+                     start_dl: &mut Option<String>,
+                     cancel_dl: &mut bool| {
             surface_card(ui, &pal, |ui| {
                 ui.horizontal(|ui| {
                     pill(ui, lang.t("Step 3", "Bước 3"), pal.ink_secondary, pal.bg_subtle);
@@ -991,7 +1127,10 @@ impl HubApp {
                 ui.add_space(6.0);
 
                 let wide_step3 = ui.available_width() >= 560.0;
-                let draw_model = |app: &mut Self, ui: &mut egui::Ui| {
+                let draw_model = |app: &mut Self,
+                                  ui: &mut egui::Ui,
+                                  start_dl: &mut Option<String>,
+                                  cancel_dl: &mut bool| {
                     ui.label(RichText::new(lang.t("Recognition engine", "Chế độ nhận dạng")).size(12.5).color(pal.ink_secondary));
                     egui::ComboBox::from_id_salt("asr_model_box")
                         .selected_text(friendly_model_name(&app.selected_model, lang))
@@ -1004,6 +1143,46 @@ impl HubApp {
                                 }
                             }
                         });
+                    ui.add_space(6.0);
+                    let cur_model = app.selected_model.clone();
+                    match &dl_snapshot {
+                        ModelDownloadState::Downloading { model_id, pct, msg } if model_id == &cur_model => {
+                            ui.add(
+                                egui::ProgressBar::new((*pct as f32 / 100.0_f32).clamp(0.0_f32, 1.0_f32))
+                                    .desired_width(ui.available_width().min(360.0))
+                                    .show_percentage()
+                                    .animate(true),
+                            );
+                            ui.horizontal(|ui| {
+                                ui.add(egui::Label::new(RichText::new(msg).size(11.5).color(pal.ink_secondary)).wrap());
+                                if secondary_button(ui, &pal, lang.t("Cancel", "Hủy")).clicked() {
+                                    *cancel_dl = true;
+                                }
+                            });
+                        }
+                        ModelDownloadState::Error { model_id, msg } if model_id == &cur_model => {
+                            ui.add(egui::Label::new(RichText::new(msg).size(11.5).color(pal.danger)).wrap());
+                            let retry_label = match lang {
+                                Lang::En => format!("Retry ({})", model_size_hint(&cur_model)),
+                                Lang::Vi => format!("Thử lại ({})", model_size_hint(&cur_model)),
+                            };
+                            if secondary_button(ui, &pal, &retry_label).clicked() {
+                                *start_dl = Some(cur_model);
+                            }
+                        }
+                        _ if app.store.is_model_ready(&cur_model) => {
+                            pill(ui, lang.t("Ready offline", "Đã sẵn sàng offline"), pal.ok, pal.ok_soft);
+                        }
+                        _ => {
+                            let dl_label = match lang {
+                                Lang::En => format!("Download model ({})", model_size_hint(&cur_model)),
+                                Lang::Vi => format!("Tải model ({})", model_size_hint(&cur_model)),
+                            };
+                            if secondary_button(ui, &pal, &dl_label).clicked() {
+                                *start_dl = Some(cur_model);
+                            }
+                        }
+                    }
                 };
                 let draw_speakers = |app: &mut Self, ui: &mut egui::Ui| {
                     ui.label(RichText::new(lang.t("Frequent speakers (comma-separated)", "Người hay họp (cách bằng dấu phẩy)")).size(12.5).color(pal.ink_secondary));
@@ -1016,11 +1195,11 @@ impl HubApp {
 
                 if wide_step3 {
                     ui.columns(2, |cols| {
-                        draw_model(app, &mut cols[0]);
+                        draw_model(app, &mut cols[0], start_dl, cancel_dl);
                         draw_speakers(app, &mut cols[1]);
                     });
                 } else {
-                    draw_model(app, ui);
+                    draw_model(app, ui, start_dl, cancel_dl);
                     ui.add_space(8.0);
                     draw_speakers(app, ui);
                 }
@@ -1046,18 +1225,18 @@ impl HubApp {
         };
 
         if is_compact {
-            step1(self, ui);
+            step1(self, ui, &mut start_model_dl, &mut cancel_model_dl);
             ui.add_space(12.0);
             step2(self, ui);
             ui.add_space(12.0);
-            step3(self, ui);
+            step3(self, ui, &mut start_model_dl, &mut cancel_model_dl);
         } else {
             ui.columns(2, |cols| {
-                step1(self, &mut cols[0]);
+                step1(self, &mut cols[0], &mut start_model_dl, &mut cancel_model_dl);
                 step2(self, &mut cols[1]);
             });
             ui.add_space(14.0);
-            step3(self, ui);
+            step3(self, ui, &mut start_model_dl, &mut cancel_model_dl);
         }
 
         if let Some(cfg_path) = install_target {
@@ -1074,6 +1253,12 @@ impl HubApp {
                 Ok(msg) => self.notify(msg),
                 Err(e) => self.notify(e),
             }
+        }
+        if cancel_model_dl {
+            self.model_dl_cancel.store(true, Ordering::Relaxed);
+        }
+        if let Some(mid) = start_model_dl {
+            self.trigger_model_download(mid);
         }
     }
 
@@ -2157,7 +2342,33 @@ impl HubApp {
 
 impl eframe::App for HubApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        ctx.request_repaint_after(std::time::Duration::from_millis(1200));
+        let dl_done_model = {
+            let mut st = self.model_dl.lock().unwrap();
+            match &*st {
+                ModelDownloadState::Downloading { .. } => {
+                    ctx.request_repaint_after(std::time::Duration::from_millis(120));
+                    None
+                }
+                ModelDownloadState::Done { model_id } => {
+                    let mid = model_id.clone();
+                    *st = ModelDownloadState::Idle;
+                    Some(mid)
+                }
+                _ => {
+                    ctx.request_repaint_after(std::time::Duration::from_millis(1200));
+                    None
+                }
+            }
+        };
+        if let Some(mid) = dl_done_model {
+            self.selected_model = mid;
+            self.cfg = self.store.get_config();
+            let lang = self.lang;
+            self.notify(lang.t(
+                "Model downloaded — ready for offline transcription",
+                "Đã tải xong model — sẵn sàng gỡ băng offline",
+            ));
+        }
         if matches!(*self.update_state.lock().unwrap(), UpdateState::ReadyToRestart) {
             ctx.send_viewport_cmd(egui::ViewportCommand::Close);
             return;
