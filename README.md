@@ -127,6 +127,8 @@ cargo build --release
 .\target\release\transcrible-hub.exe --fixtures
 ```
 
+> **Building on macOS?** See [`mitx/MACOS_AGENT_GUIDE.md`](mitx/MACOS_AGENT_GUIDE.md) for the setup guide, macOS fix checklist, and pre-push verification harness for AI agents.
+
 ---
 
 ## AI Assistant Integration (MCP Server)
@@ -195,6 +197,7 @@ MiTx/
 │   ├── assets/                     # icon.ico & favicon.svg
 │   ├── tests/fixtures/             # Clean synthetic demo dataset
 │   ├── HARNESS.md                  # Visual & UX verification checklist
+│   ├── MACOS_AGENT_GUIDE.md        # macOS AI Agent setup, fixes & harness
 │   └── MCP_AGENT_GUIDE.md          # Standard MCP onboarding guide for AI agents
 └── LICENSE                         # MIT License
 ```
