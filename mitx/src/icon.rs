@@ -1,4 +1,4 @@
-//! Biểu tượng thương hiệu thống nhất cho Sổ tay Cuộc họp · Transcrible Hub.
+//! Biểu tượng thương hiệu thống nhất cho MiTx.
 //! Khối vuông bo góc màu mực (#18181B), 4 cột sóng âm (#F6F5F0) và chấm tròn hổ phách (#F59E0B).
 
 use eframe::egui::{self, Color32, CornerRadius, Rect, Vec2};

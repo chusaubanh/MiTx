@@ -124,10 +124,10 @@ cargo test
 cargo build --release
 
 # Run MiTx using the local workspace
-.\target\release\transcrible-hub.exe
+.\target\release\mitx.exe
 
 # Or launch with clean demo fixtures (never touches Input/ or Output/)
-.\target\release\transcrible-hub.exe --fixtures
+.\target\release\mitx.exe --fixtures
 ```
 
 > **Building on macOS?** See [`mitx/MACOS_AGENT_GUIDE.md`](mitx/MACOS_AGENT_GUIDE.md) for the setup guide, macOS fix checklist, and pre-push verification harness for AI agents.
@@ -148,7 +148,7 @@ Open **Settings & AI → Step 2**:
 ```json
 {
   "mcpServers": {
-    "transcrible-hub": {
+    "mitx": {
       "command": "C:\\path\\to\\MiTx\\MiTx.exe",
       "args": ["--stdio"]
     }
@@ -156,7 +156,7 @@ Open **Settings & AI → Step 2**:
 }
 ```
 
-> *When running from a Cargo source build, point `command` to `mitx\target\release\transcrible-hub.exe`.*
+> *When running from a Cargo source build, point `command` to `mitx\target\release\mitx.exe`.*
 
 ### 12 Included MCP Tools
 

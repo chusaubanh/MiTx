@@ -88,10 +88,10 @@ fn friendly_model_name(id: &str, lang: Lang) -> &'static str {
 fn ai_summarize_prompt(meeting_id: &str, title: &str, lang: Lang) -> String {
     match lang {
         Lang::En => format!(
-            "Read the meeting transcript \"{title}\" (ID: {meeting_id}) from Transcrible Hub using get_meeting_transcript, summarize key points, decisions, and action items, then save everything back with save_meeting_analysis and upsert_action_item."
+            "Read the meeting transcript \"{title}\" (ID: {meeting_id}) from MiTx using get_meeting_transcript, summarize key points, decisions, and action items, then save everything back with save_meeting_analysis and upsert_action_item."
         ),
         Lang::Vi => format!(
-            "Hãy đọc biên bản cuộc họp \"{title}\" (ID: {meeting_id}) từ Transcrible Hub bằng get_meeting_transcript, tóm tắt các ý chính, quyết định và việc cần làm rồi lưu lại lên Sổ tay Cuộc họp bằng save_meeting_analysis và upsert_action_item."
+            "Hãy đọc biên bản cuộc họp \"{title}\" (ID: {meeting_id}) từ MiTx bằng get_meeting_transcript, tóm tắt các ý chính, quyết định và việc cần làm rồi lưu lại lên Sổ tay Cuộc họp bằng save_meeting_analysis và upsert_action_item."
         ),
     }
 }
@@ -330,28 +330,28 @@ impl HubApp {
     fn exe_path_str(&self) -> String {
         std::env::current_exe()
             .map(|p| p.display().to_string())
-            .unwrap_or_else(|_| "transcrible-hub.exe".to_string())
+            .unwrap_or_else(|_| "mitx.exe".to_string())
     }
 
     fn mcp_http_snippet(&self) -> String {
         format!(
-            "{{\n  \"mcpServers\": {{\n    \"transcrible-hub\": {{\n      \"url\": \"{}\"\n    }}\n  }}\n}}",
+            "{{\n  \"mcpServers\": {{\n    \"mitx\": {{\n      \"url\": \"{}\"\n    }}\n  }}\n}}",
             self.mcp_url()
         )
     }
 
     fn mcp_stdio_snippet(&self) -> String {
         let exe_json = serde_json::to_string(&self.exe_path_str())
-            .unwrap_or_else(|_| "\"transcrible-hub.exe\"".to_string());
+            .unwrap_or_else(|_| "\"mitx.exe\"".to_string());
         format!(
-            "{{\n  \"mcpServers\": {{\n    \"transcrible-hub\": {{\n      \"command\": {exe_json},\n      \"args\": [\"--stdio\"]\n    }}\n  }}\n}}"
+            "{{\n  \"mcpServers\": {{\n    \"mitx\": {{\n      \"command\": {exe_json},\n      \"args\": [\"--stdio\"]\n    }}\n  }}\n}}"
         )
     }
 
     fn mcp_agent_prompt(&self) -> String {
         let guide_path = self.store.hub_dir.join("MCP_AGENT_GUIDE.md");
         format!(
-            "Hãy kết nối MCP server \"transcrible-hub\" theo file hướng dẫn tại:\n{}\n\nCấu hình STDIO khuyên dùng:\n{}\n\nHoặc HTTP (khi cửa sổ app đang mở):\n{}\n\nSau khi kết nối xong, hãy gọi get_hardware_profile để đọc cấu hình máy và tư vấn model gỡ băng phù hợp.",
+            "Hãy kết nối MCP server \"mitx\" theo file hướng dẫn tại:\n{}\n\nCấu hình STDIO khuyên dùng:\n{}\n\nHoặc HTTP (khi cửa sổ app đang mở):\n{}\n\nSau khi kết nối xong, hãy gọi get_hardware_profile để đọc cấu hình máy và tư vấn model gỡ băng phù hợp.",
             guide_path.display(),
             self.mcp_stdio_snippet(),
             self.mcp_http_snippet()

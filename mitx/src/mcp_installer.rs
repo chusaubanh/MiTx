@@ -22,11 +22,11 @@ fn now_epoch() -> u64 {
         .unwrap_or(0)
 }
 
-fn has_transcrible_hub(path: &Path) -> bool {
+fn has_mitx(path: &Path) -> bool {
     fs::read_to_string(path)
         .ok()
         .and_then(|s| serde_json::from_str::<Value>(&s).ok())
-        .and_then(|v| v.get("mcpServers")?.get("transcrible-hub").cloned())
+        .and_then(|v| v.get("mcpServers")?.get("mitx").cloned())
         .is_some()
 }
 
@@ -40,7 +40,7 @@ pub fn detect_clients() -> Vec<AiClientTarget> {
         targets.push(AiClientTarget {
             name: "Antigravity",
             detected: ag.parent().map_or(false, |p| p.is_dir()) || ag.is_file(),
-            already_configured: has_transcrible_hub(&ag),
+            already_configured: has_mitx(&ag),
             config_path: ag,
         });
 
@@ -48,7 +48,7 @@ pub fn detect_clients() -> Vec<AiClientTarget> {
         targets.push(AiClientTarget {
             name: "Cursor",
             detected: cursor.parent().map_or(false, |p| p.is_dir()) || cursor.is_file(),
-            already_configured: has_transcrible_hub(&cursor),
+            already_configured: has_mitx(&cursor),
             config_path: cursor,
         });
     }
@@ -57,14 +57,14 @@ pub fn detect_clients() -> Vec<AiClientTarget> {
         targets.push(AiClientTarget {
             name: "Claude Desktop",
             detected: claude.parent().map_or(false, |p| p.is_dir()) || claude.is_file(),
-            already_configured: has_transcrible_hub(&claude),
+            already_configured: has_mitx(&claude),
             config_path: claude,
         });
     }
     targets
 }
 
-/// Sao lưu file config cũ sang `.bak.<epoch>` (nếu có) rồi chỉ thêm/cập nhật `mcpServers["transcrible-hub"]`.
+/// Sao lưu file config cũ sang `.bak.<epoch>` (nếu có) rồi chỉ thêm/cập nhật `mcpServers["mitx"]`.
 pub fn install_mcp_for_client(config_path: &Path, exe_path: &str) -> Result<String, String> {
     if let Some(parent) = config_path.parent() {
         fs::create_dir_all(parent).map_err(|e| format!("Không tạo được thư mục: {e}"))?;
@@ -95,8 +95,10 @@ pub fn install_mcp_for_client(config_path: &Path, exe_path: &str) -> Result<Stri
     if !servers.is_object() {
         *servers = json!({});
     }
-    servers.as_object_mut().unwrap().insert(
-        "transcrible-hub".to_string(),
+    let servers_map = servers.as_object_mut().unwrap();
+    servers_map.remove("transcrible-hub");
+    servers_map.insert(
+        "mitx".to_string(),
         json!({
             "command": exe_path,
             "args": ["--stdio"]
@@ -139,7 +141,7 @@ mod tests {
 
     #[test]
     fn merges_mcp_config_preserving_existing_servers() {
-        let dir = env::temp_dir().join(format!("transcrible_hub_mcp_inst_{}", now_epoch()));
+        let dir = env::temp_dir().join(format!("mitx_mcp_inst_{}", now_epoch()));
         let cfg = dir.join("mcp.json");
         fs::create_dir_all(&dir).unwrap();
         fs::write(
@@ -148,12 +150,12 @@ mod tests {
         )
         .unwrap();
 
-        let res = install_mcp_for_client(&cfg, "C:\\app\\transcrible-hub.exe");
+        let res = install_mcp_for_client(&cfg, "C:\\app\\mitx.exe");
         assert!(res.is_ok());
 
         let parsed: Value = serde_json::from_str(&fs::read_to_string(&cfg).unwrap()).unwrap();
         assert!(parsed["mcpServers"]["existing"].is_object());
-        assert_eq!(parsed["mcpServers"]["transcrible-hub"]["args"], json!(["--stdio"]));
+        assert_eq!(parsed["mcpServers"]["mitx"]["args"], json!(["--stdio"]));
 
         // Có file backup `.bak.*` được tạo ra
         let has_bak = fs::read_dir(&dir)

@@ -1786,6 +1786,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mitx"
+version = "0.2.1"
+dependencies = [
+ "eframe",
+ "flate2",
+ "serde",
+ "serde_json",
+ "sysinfo",
+ "tiny_http",
+ "tinyasr",
+ "winresource",
+]
+
+[[package]]
 name = "moxcms"
 version = "0.8.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3145,20 +3159,6 @@ name = "tracing-core"
 version = "0.1.37"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "35ce68ad442924d0ecb5b35745e9f6c4acff2825ebb76cfccafacef9eed5315f"
-
-[[package]]
-name = "transcrible-hub"
-version = "0.2.1"
-dependencies = [
- "eframe",
- "flate2",
- "serde",
- "serde_json",
- "sysinfo",
- "tiny_http",
- "tinyasr",
- "winresource",
-]
 
 [[package]]
 name = "ttf-parser"

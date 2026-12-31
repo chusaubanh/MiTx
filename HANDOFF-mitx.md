@@ -35,7 +35,7 @@ Cập nhật lần cuối: `2026-12-31` · Commit `main`: `0c003d9` · Phiên b�
 - **Bước 2 MCP gom còn 2 lựa chọn, mở khóa Bước 3:** người dùng thắc mắc nút `Copy HTTP` và yêu cầu gom gọn (1: tự gắn AI; 2: copy gửi AI).
 - **Có nút `Stop` từng job và `Stop all`:** người dùng yêu cầu để gỡ các lượt kẹt, giải phóng hàng chờ.
 - **Sau khi gỡ băng phải có thao tác 1-click ngay:** người dùng chê màn hình "Hoàn tất 100%" quá sơ sài cho người không rành công nghệ.
-- **Đổi tên app sang `MiTx`, thư mục `rattle_hub/` → `mitx/`:** người dùng muốn tên gắn với cuộc họp và không còn chữ Rattle (vẫn giữ tên binary `transcrible-hub.exe` trong `Cargo.toml` và key MCP `"transcrible-hub"` để không làm gãy cấu hình cũ).
+- **Đổi tên app sang `MiTx`, thư mục `rattle_hub/` → `mitx/`, crate/binary/MCP key → `mitx`:** người dùng muốn đồng bộ một tên duy nhất gắn với cuộc họp và không còn chữ Rattle hay `transcrible-hub` (`mitx.exe` trên Windows, `mitx` trên macOS, `mcpServers["mitx"]`).
 - **Song ngữ English (mặc định) + Tiếng Việt trên cả app và web:** người dùng yêu cầu rõ.
 - **Website GitHub Pages riêng (không chỉ trang Releases):** người dùng muốn web giới thiệu chi tiết, tối ưu SEO, không viền đen quanh ảnh chụp.
 - **Chỉ giữ app `MiTx` độc lập trên repo GitHub:** người dùng chê việc đẩy cả pipeline CLI Python cũ lên chung.
@@ -77,7 +77,7 @@ Cập nhật lần cuối: `2026-12-31` · Commit `main`: `0c003d9` · Phiên b�
 - `~/.gemini/antigravity/mcp_config.json` — cấu hình MCP cục bộ của Antigravity (ngoài repo).
 
 ## 6. Bẫy cần tránh
-- **Luôn đóng app trước khi build release trên Windows:** `Stop-Process -Name "transcrible-hub" -Force -ErrorAction SilentlyContinue` để tránh `os error 5 (Access denied)`.
+- **Luôn đóng app trước khi build release trên Windows:** `Stop-Process -Name "mitx" -Force -ErrorAction SilentlyContinue` để tránh `os error 5 (Access denied)`.
 - **Rust 1.99 `float_literal_f32_fallback`:** luôn dùng hậu tố `_f32` cho literal trong `Stroke::new(1.0_f32, ...)` và phép `.round()`.
 - **Tuyệt đối KHÔNG `git rebase` qua commit xóa tracking `a1c4c12`:** sẽ làm mất các file cục bộ `app/`, `transcribe.bat`, v.v. trên ổ cứng. Dùng `git merge origin/main` khi đồng bộ nhánh remote.
 - **Bảo mật dữ liệu họp:** bắt buộc chạy `--fixtures` khi chụp ảnh/test UI; không bao giờ đọc/đưa nội dung `Output/` thật lên ảnh hay commit. Không xóa/đổi tên file trong `Input/`.
@@ -90,7 +90,7 @@ Cập nhật lần cuối: `2026-12-31` · Commit `main`: `0c003d9` · Phiên b�
 1. **Việc làm ngay đầu tiên:** Chạy `gh pr list --repo chusaubanh/MiTx` và `git fetch origin` để kiểm tra nhánh/PR `fix/macos-support` từ AI Agent bên macOS. Nếu đã có PR: review diff (đảm bảo giữ `#![forbid(unsafe_code)]`, các block `#[cfg(target_os = "windows")]` không bị hỏng), merge về `main` bằng `git merge` (không rebase), chạy `cargo test` & `cargo build --release` trong `mitx/` trên Windows để kiểm chứng 19+ test pass và 0 warning.
 2. Kiểm tra `mitx/src/updater.rs` & `.github/workflows/release.yml` sau khi merge macOS: đảm bảo asset name (`windows-x64.zip` / `macos-arm64.zip`) khớp nhau và có job build macOS trên `macos-14`.
 3. Bump `mitx/Cargo.toml` lên `0.2.2`, đồng bộ `v0.2.2` trong `README.md` và `docs/index.html`, commit/push, tạo tag `git tag v0.2.2 && git push origin v0.2.2` để GitHub Actions tự build & đăng Release đa nền tảng.
-4. Test thực tế vòng đời auto-update: mở bản `v0.2.1` cục bộ, bấm **Check updates** → xác nhận hiện `Update v0.2.2` → bấm **Update & Restart** → xác nhận tự tải, thay thế `transcrible-hub.exe` và mở lại hiện `v0.2.2`.
+4. Test thực tế vòng đời auto-update: mở bản `v0.2.1` cục bộ, bấm **Check updates** → xác nhận hiện `Update v0.2.2` → bấm **Update & Restart** → xác nhận tự tải, thay thế `mitx.exe` và mở lại hiện `v0.2.2`.
 5. *(Tùy chọn)* Thêm 1 job/lượt gỡ băng hoàn tất có file `.txt` khớp trong `mitx/tests/fixtures/` để ảnh `queue-light.webp` minh họa luôn 4 nút 1-click sau gỡ băng.
 
 ## 8. Câu hỏi còn treo

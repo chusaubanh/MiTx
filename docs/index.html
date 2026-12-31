@@ -449,7 +449,7 @@
               </div>
               <pre id="mcpSnippet"><code>{
   <span class="tok-key">"mcpServers"</span>: {
-    <span class="tok-key">"transcrible-hub"</span>: {
+    <span class="tok-key">"mitx"</span>: {
       <span class="tok-key">"command"</span>: <span class="tok-str">"C:\\path\\to\\MiTx\\MiTx.exe"</span>,
       <span class="tok-key">"args"</span>: [<span class="tok-str">"--stdio"</span>]
     }
@@ -549,7 +549,7 @@ brew install ffmpeg</code></pre>
                 <pre id="sourceCmd"><code>git clone https://github.com/chusaubanh/MiTx.git
 cd MiTx/mitx
 cargo test &amp;&amp; cargo build --release
-.\target\release\transcrible-hub.exe --fixtures</code></pre>
+.\target\release\mitx.exe --fixtures</code></pre>
               </div>
             </div>
           </div>
@@ -1033,9 +1033,9 @@ cargo test &amp;&amp; cargo build --release
         var mcpSnippet = document.getElementById("mcpSnippet");
         var mcpSnippets = {
           stdio:
-            '{\n  <span class="tok-key">"mcpServers"</span>: {\n    <span class="tok-key">"transcrible-hub"</span>: {\n      <span class="tok-key">"command"</span>: <span class="tok-str">"C:\\\\path\\\\to\\\\MiTx\\\\MiTx.exe"</span>,\n      <span class="tok-key">"args"</span>: [<span class="tok-str">"--stdio"</span>]\n    }\n  }\n}',
+            '{\n  <span class="tok-key">"mcpServers"</span>: {\n    <span class="tok-key">"mitx"</span>: {\n      <span class="tok-key">"command"</span>: <span class="tok-str">"C:\\\\path\\\\to\\\\MiTx\\\\MiTx.exe"</span>,\n      <span class="tok-key">"args"</span>: [<span class="tok-str">"--stdio"</span>]\n    }\n  }\n}',
           http:
-            '{\n  <span class="tok-key">"mcpServers"</span>: {\n    <span class="tok-key">"transcrible-hub"</span>: {\n      <span class="tok-key">"url"</span>: <span class="tok-str">"http://127.0.0.1:8765/mcp"</span>\n    }\n  }\n}'
+            '{\n  <span class="tok-key">"mcpServers"</span>: {\n    <span class="tok-key">"mitx"</span>: {\n      <span class="tok-key">"url"</span>: <span class="tok-str">"http://127.0.0.1:8765/mcp"</span>\n    }\n  }\n}'
         };
         mcpTabs.forEach(function (tab) {
           tab.addEventListener("click", function () {

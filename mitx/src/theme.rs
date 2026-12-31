@@ -1,4 +1,4 @@
-//! Hệ thống thiết kế Apple Minimalist (Light + Dark Mode) cho Sổ tay Cuộc họp · Transcrible Hub.
+//! Hệ thống thiết kế Apple Minimalist (Light + Dark Mode) cho MiTx.
 //! Lấy cảm hứng từ Apple Notes / Things 3 (Light mặc định) và macOS Dark Mode.
 
 use eframe::egui::{self, Color32, CornerRadius, Margin, RichText, Stroke, Vec2};

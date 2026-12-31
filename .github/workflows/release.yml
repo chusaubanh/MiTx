@@ -48,7 +48,7 @@ jobs:
           }
           $pkgDir = "dist_pkg/MiTx"
           New-Item -ItemType Directory -Force -Path $pkgDir | Out-Null
-          Copy-Item "mitx/target/release/transcrible-hub.exe" "$pkgDir/MiTx.exe"
+          Copy-Item "mitx/target/release/mitx.exe" "$pkgDir/MiTx.exe"
           Copy-Item "mitx/MCP_AGENT_GUIDE.md" "$pkgDir/MCP_AGENT_GUIDE.md"
           Copy-Item "LICENSE" "$pkgDir/LICENSE"
           @"

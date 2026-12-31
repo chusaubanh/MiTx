@@ -1,4 +1,4 @@
-# Đặc tả kỹ thuật: Transcrible Hub (`mitx`)
+# Đặc tả kỹ thuật: MiTx
 
 > Ứng dụng tổng hợp & phân tích cuộc họp End-to-End, xây dựng bằng **[anthropics/rattle](https://github.com/anthropics/rattle)** (chạy trong WSL2 Ubuntu), mở cổng **MCP** (`Streamable HTTP` + `stdio`) và **Web Dashboard** trên `http://127.0.0.1:8765`, kết nối trực tiếp với pipeline gỡ băng CUDA của `Transcrible` trên Windows.
 

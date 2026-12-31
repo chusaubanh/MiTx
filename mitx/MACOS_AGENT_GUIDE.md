@@ -132,16 +132,16 @@ cargo build --release
 ### Gate 3 — Functional Smoke Tests on macOS
 1. **MCP `--stdio` handshake** (must return 12 tools):
    ```bash
-   printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"macos-harness","version":"1.0"}}}\n{"jsonrpc":"2.0","id":2,"method":"tools/list"}\n' | ./target/release/transcrible-hub --stdio --fixtures
+   printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"macos-harness","version":"1.0"}}}\n{"jsonrpc":"2.0","id":2,"method":"tools/list"}\n' | ./target/release/mitx --stdio --fixtures
    ```
 2. **TinyASR CPU smoke test** (use a temporary 15–20s clip in `/tmp`, never touch real `Input/`):
    ```bash
    ffmpeg -y -f lavfi -i "sine=frequency=440:duration=2" -ar 16000 -ac 1 /tmp/mitx_smoke.wav
-   ./target/release/transcrible-hub --bench-tinyasr /tmp/mitx_smoke.wav /tmp/mitx_out
+   ./target/release/mitx --bench-tinyasr /tmp/mitx_smoke.wav /tmp/mitx_out
    rm -rf /tmp/mitx_smoke.wav /tmp/mitx_out
    ```
    *(If you have a short speech test clip locally, measure real RTF = `elapsed / audio_seconds` and report it.)*
-3. **Interactive UI checks** (`./target/release/transcrible-hub --fixtures`):
+3. **Interactive UI checks** (`./target/release/mitx --fixtures`):
    - Click **Open Input Folder** → opens Finder (no silent failure).
    - Click **Check updates** → reports up-to-date (`v0.2.1`) or newer version cleanly (no raw error).
    - Toggle **Dark / Light** and **VI / EN** → crisp styling, zero clipped text.
@@ -150,11 +150,11 @@ cargo build --release
 ### Gate 4 — Visual Audit on `--fixtures` (Light, Dark, EN, VI)
 Capture all 4 tabs at both `1280×840` and minimum size `860×560` using `--fixtures`:
 ```bash
-./target/release/transcrible-hub --fixtures --lang en --tab 1 --size 1280x840 &
+./target/release/mitx --fixtures --lang en --tab 1 --size 1280x840 &
 PID=$!; sleep 2; screencapture -x /tmp/mitx_mac_tab1.png; kill $PID
-./target/release/transcrible-hub --fixtures --lang vi --tab 3 --size 1280x840 &
+./target/release/mitx --fixtures --lang vi --tab 3 --size 1280x840 &
 PID=$!; sleep 2; screencapture -x /tmp/mitx_mac_tab3_vi.png; kill $PID
-./target/release/transcrible-hub --fixtures --lang vi --tab 4 --size 860x560 --dark &
+./target/release/mitx --fixtures --lang vi --tab 4 --size 860x560 --dark &
 PID=$!; sleep 2; screencapture -x /tmp/mitx_mac_tab4_small_dark.png; kill $PID
 ```
 Inspect each screenshot and confirm:

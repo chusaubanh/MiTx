@@ -1,8 +1,8 @@
 [package]
-name = "transcrible-hub"
+name = "mitx"
 version = "0.2.1"
 edition = "2021"
-description = "Ứng dụng Desktop thuần Native Rust (.exe) cho Transcrible Hub + MCP Server"
+description = "MiTx — Private, Offline Meeting Suite + MCP Server (Native Rust)"
 
 [dependencies]
 eframe = "0.31"

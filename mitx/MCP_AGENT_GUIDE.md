@@ -1,6 +1,6 @@
-# Hướng dẫn kết nối MCP cho AI Agent · Transcrible Hub
+# Hướng dẫn kết nối MCP cho AI Agent · MiTx
 
-Tài liệu này giúp **AI Agent** (Antigravity, Claude Desktop, Cursor, Claude Code) đọc và kết nối trực tiếp vào **Sổ tay Cuộc họp · Transcrible Hub** (`transcrible-hub.exe`).
+Tài liệu này giúp **AI Agent** (Antigravity, Claude Desktop, Cursor, Claude Code) đọc và kết nối trực tiếp vào **MiTx** (`mitx.exe` / `MiTx.exe`).
 
 ---
 
@@ -11,26 +11,26 @@ Hoạt động với mọi AI Client **ngay cả khi người dùng đã đóng 
 ```json
 {
   "mcpServers": {
-    "transcrible-hub": {
-      "command": "D:\\Total_AI\\02_Audio_Voice_AI\\Web_Apps\\Transcrible\\mitx\\target\\release\\transcrible-hub.exe",
+    "mitx": {
+      "command": "C:\\path\\to\\MiTx\\MiTx.exe",
       "args": ["--stdio"]
     }
   }
 }
 ```
 
-> **Lưu ý cho AI Agent:** Khi muốn kiểm thử bằng dữ liệu mẫu (không đụng `Output/` thật), thêm `"--fixtures"` vào `args`.
+> **Lưu ý cho AI Agent:** Khi build từ mã nguồn Cargo, trỏ `command` tới `mitx\target\release\mitx.exe` (Windows) hoặc `mitx/target/release/mitx` (macOS). Khi muốn kiểm thử bằng dữ liệu mẫu (không đụng `Output/` thật), thêm `"--fixtures"` vào `args`.
 
 ---
 
 ## Cách 2: Kết nối Streamable HTTP (khi cửa sổ app đang mở)
 
-Cửa sổ `transcrible-hub.exe` tự mở cổng MCP cục bộ tại `http://127.0.0.1:8765/mcp` (hỗ trợ `POST /mcp`, `OPTIONS /mcp` CORS, `DELETE /mcp`, header `Mcp-Session-Id`, và trả `202 Accepted` cho JSON-RPC notifications như `notifications/initialized`).
+Cửa sổ `mitx.exe` tự mở cổng MCP cục bộ tại `http://127.0.0.1:8765/mcp` (hỗ trợ `POST /mcp`, `OPTIONS /mcp` CORS, `DELETE /mcp`, header `Mcp-Session-Id`, và trả `202 Accepted` cho JSON-RPC notifications như `notifications/initialized`).
 
 ```json
 {
   "mcpServers": {
-    "transcrible-hub": {
+    "mitx": {
       "url": "http://127.0.0.1:8765/mcp"
     }
   }

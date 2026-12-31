@@ -5,7 +5,7 @@ use serde_json::{json, Value};
 use std::sync::Arc;
 
 pub const MCP_INSTRUCTIONS: &str = "\
-Bạn đang kết nối với Transcrible Hub (Sổ tay Cuộc họp cục bộ). Quy trình chuẩn:\n\
+Bạn đang kết nối với MiTx (Sổ tay Cuộc họp cục bộ). Quy trình chuẩn:\n\
 1. Gọi `get_hardware_profile` để đọc cấu hình máy (CPU, RAM, GPU CUDA, FFmpeg).\n\
 2. Tư vấn và gọi `configure_asr` để chốt model gỡ băng + tên người nói phù hợp.\n\
 3. Khi tổng hợp cuộc họp: gọi `list_meetings` -> `get_meeting_transcript` -> phân tích rồi gọi `save_meeting_analysis` và `upsert_action_item` để ghi ngược lên giao diện Desktop.\n\
@@ -54,7 +54,7 @@ pub fn handle_mcp(store: &Arc<HubStore>, req: &Value) -> Option<Value> {
                 "result": {
                     "protocolVersion": "2025-03-26",
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "transcrible-hub", "version": env!("CARGO_PKG_VERSION")},
+                    "serverInfo": {"name": "mitx", "version": env!("CARGO_PKG_VERSION")},
                     "instructions": MCP_INSTRUCTIONS
                 }
             })
@@ -151,7 +151,7 @@ mod tests {
     use std::path::PathBuf;
 
     fn temp_store(name: &str) -> Arc<HubStore> {
-        let dir = std::env::temp_dir().join(format!("transcrible_hub_mcp_test_{name}"));
+        let dir = std::env::temp_dir().join(format!("mitx_mcp_test_{name}"));
         Arc::new(HubStore::new(dir.clone(), dir))
     }
 

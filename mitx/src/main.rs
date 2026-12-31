@@ -23,7 +23,7 @@ use std::sync::Arc;
 use std::thread;
 use tiny_http::{Header, Method, Request, Response, Server, StatusCode};
 
-const MCP_SESSION_ID: &str = "transcrible-hub-local";
+const MCP_SESSION_ID: &str = "mitx-local";
 
 fn add_cors_headers<R: io::Read>(mut resp: Response<R>) -> Response<R> {
     for (k, v) in [
@@ -80,7 +80,7 @@ fn run_stdio(store: Arc<HubStore>) {
 fn run_mcp_http_server(store: Arc<HubStore>, port: u16) {
     let addr = format!("127.0.0.1:{port}");
     let Ok(server) = Server::http(&addr) else {
-        eprintln!("[transcrible-hub] Không mở được cổng MCP {addr}");
+        eprintln!("[mitx] Không mở được cổng MCP {addr}");
         return;
     };
     for mut req in server.incoming_requests() {
@@ -271,7 +271,7 @@ fn main() {
         ..Default::default()
     };
     let _ = eframe::run_native(
-        "Transcrible Hub",
+        "MiTx",
         options,
         Box::new(move |cc| {
             Ok(Box::new(HubApp::new(
