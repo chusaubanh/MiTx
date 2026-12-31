@@ -106,7 +106,11 @@ impl Palette {
 
 pub fn setup_fonts(ctx: &egui::Context) {
     let mut fonts = egui::FontDefinitions::default();
-    for path in ["C:\\Windows\\Fonts\\segoeui.ttf", "C:\\Windows\\Fonts\\arial.ttf"] {
+    for path in [
+        "C:\\Windows\\Fonts\\segoeui.ttf",
+        "C:\\Windows\\Fonts\\arial.ttf",
+        "/System/Library/Fonts/Supplemental/Arial.ttf", // macOS
+    ] {
         if let Ok(bytes) = fs::read(path) {
             fonts
                 .font_data
@@ -119,7 +123,11 @@ pub fn setup_fonts(ctx: &egui::Context) {
             break;
         }
     }
-    for path in ["C:\\Windows\\Fonts\\CascadiaMono.ttf", "C:\\Windows\\Fonts\\consola.ttf"] {
+    for path in [
+        "C:\\Windows\\Fonts\\CascadiaMono.ttf",
+        "C:\\Windows\\Fonts\\consola.ttf",
+        "/System/Library/Fonts/Menlo.ttc", // macOS
+    ] {
         if let Ok(bytes) = fs::read(path) {
             fonts
                 .font_data
