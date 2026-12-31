@@ -1,12 +1,12 @@
 # HANDOFF — MiTx (Private, Offline Meeting Suite)
 
-Cập nhật lần cuối: `2026-12-31` · Commit `main`: `0c003d9` · Phiên bản hiện tại: `v0.2.1`
+Cập nhật lần cuối: `2026-12-31` · Commit `main`: `0c003d9` · Phiên bản hiện tại: `v0.2.2`
 
 ## 1. Mục tiêu
 - Xây dựng **MiTx** — ứng dụng desktop đa nền tảng (**Windows & macOS**) thuần Rust (`eframe`/`egui`), hướng tới **người dùng không rành công nghệ**.
 - Chức năng đầu cuối: kéo thả ghi âm → gỡ băng ngoại tuyến (mặc định `TinyASR` INT4 ~35 MB không cần Python/GPU; tùy chọn `PhoWhisper Large` CUDA) → thao tác 1-click sau khi gỡ băng → đọc biên bản / tìm kiếm / quản lý việc cần làm (`Smart Radar` + FSM) → kết nối AI Agent qua MCP (12 tools, STDIO & Streamable HTTP).
 - Kèm: song ngữ **English (mặc định) + Tiếng Việt**, hiển thị phiên bản & tự động cập nhật 1-click qua GitHub Releases, GitHub Pages giới thiệu sản phẩm chuẩn SEO.
-- Repo public: `https://github.com/chusaubanh/MiTx` · Website: `https://chusaubanh.github.io/MiTx/` · Latest Release: `https://github.com/chusaubanh/MiTx/releases/tag/v0.2.1`.
+- Repo public: `https://github.com/chusaubanh/MiTx` · Website: `https://chusaubanh.github.io/MiTx/` · Latest Release: `https://github.com/chusaubanh/MiTx/releases/tag/v0.2.2`.
 
 ## 2. Đang ở đâu
 - **Đã xong và đã kiểm tra:**
@@ -55,7 +55,7 @@ Cập nhật lần cuối: `2026-12-31` · Commit `main`: `0c003d9` · Phiên b�
 
 ## 5. File quan trọng
 *(Toàn bộ đường dẫn tính từ thư mục gốc sau khi clone repo.)*
-- `mitx/Cargo.toml` — metadata crate (`version = "0.2.1"`), deps (`eframe`, `flate2`, `tinyasr = "0.1.0"`, `tiny_http`, `sysinfo`, `winresource`).
+- `mitx/Cargo.toml` — metadata crate (`version = "0.2.2"`), deps (`eframe`, `flate2`, `tinyasr = "0.1.0"`, `tiny_http`, `sysinfo`, `winresource`).
 - `mitx/src/main.rs` — `#![forbid(unsafe_code)]`, MCP HTTP (`127.0.0.1:8765/mcp`) + `--stdio`, `--headless`, `--fixtures`, `--tab`, `--size`, `--dark`, `--lang`, `--bench-tinyasr`, portable path resolver.
 - `mitx/src/gui.rs` — toàn bộ 4 màn hình, `Ctrl+K`, Drag & Drop, Pre-Meeting Brief, nút `Stop`/`Stop all`, 4 nút sau gỡ băng, EN/VI, thanh phiên bản & banner Auto-Update.
 - `mitx/src/theme.rs` — `Palette::light/dark`, widget Apple Minimalist, `status_label` / `status_pill_lang`, đã merge PR #1 font tiếng Việt macOS.
@@ -68,7 +68,7 @@ Cập nhật lần cuối: `2026-12-31` · Commit `main`: `0c003d9` · Phiên b�
 - `mitx/MACOS_AGENT_GUIDE.md` — checklist 7 lỗi macOS + 5 cổng Harness cho AI Agent bên macOS.
 - `mitx/HARNESS.md` — quy chuẩn thiết kế & kiểm thử UI trên `--fixtures`.
 - `mitx/MCP_AGENT_GUIDE.md` — hướng dẫn chuẩn cho AI Agent kết nối MCP.
-- `docs/index.html` — GitHub Pages song ngữ EN/VI, inline CSS minified, WebP + preload/prefetch, SEO + Schema.org (`Windows & macOS`, `0.2.1`).
+- `docs/index.html` — GitHub Pages song ngữ EN/VI, inline CSS minified, WebP + preload/prefetch, SEO + Schema.org (`Windows & macOS`, `0.2.2`).
 - `docs/styles.css` — file CSS nguồn (lưu ý: `docs/index.html` đang inline bản minify của file này).
 - `docs/screenshots/*.webp` & `*.png` — 5 ảnh `--fixtures` tiếng Anh không viền đen (`.webp` cho web, `.png` cho README & OG tags).
 - `.github/workflows/release.yml` — GitHub Actions tự build Windows ZIP + `SHA256SUMS.txt` khi đẩy tag `v*`.

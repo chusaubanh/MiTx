@@ -14,7 +14,7 @@ Turn messy meeting recordings into structured notes, decisions, and follow-ups â
     <img src="https://img.shields.io/badge/Website-chusaubanh.github.io%2FMiTx-18181B?style=for-the-badge&logo=githubpages&logoColor=white" alt="Visit MiTx Website" />
   </a>
   <a href="https://github.com/chusaubanh/MiTx/releases/latest">
-    <img src="https://img.shields.io/badge/Download-MiTx%20v0.2.1-2563EB?style=for-the-badge&logo=github&logoColor=white" alt="Download MiTx" />
+    <img src="https://img.shields.io/badge/Download-MiTx%20v0.2.2-2563EB?style=for-the-badge&logo=github&logoColor=white" alt="Download MiTx" />
   </a>
 </p>
 
@@ -102,7 +102,7 @@ Pick the engine that matches your computer â€” **MiTx** runs both offline and sw
 
 ### Option 1: Download Portable Release (No Setup Required)
 
-1. Download **`MiTx-v0.2.1-windows-x64.zip`** from the [**Latest Releases page**](https://github.com/chusaubanh/MiTx/releases/latest) *(macOS users: see [`mitx/MACOS_AGENT_GUIDE.md`](mitx/MACOS_AGENT_GUIDE.md) to build natively)*.
+1. Download **`MiTx-v0.2.2-windows-x64.zip`** from the [**Latest Releases page**](https://github.com/chusaubanh/MiTx/releases/latest) *(macOS users: see [`mitx/MACOS_AGENT_GUIDE.md`](mitx/MACOS_AGENT_GUIDE.md) to build natively)*.
 2. Make sure **FFmpeg** is available on your machine:
    ```powershell
    # Windows
