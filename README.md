@@ -4,7 +4,7 @@
 
 # MiTx
 
-### Private, Offline Meeting Suite for Windows
+### Private, Offline Meeting Suite for Windows & macOS
 
 **Fast local speech-to-text · AI-ready meeting notes · Action-item tracker · Built-in MCP server**  
 Turn messy meeting recordings into structured notes, decisions, and follow-ups — 100% on your PC, with zero cloud uploads and zero setup friction.
@@ -14,7 +14,7 @@ Turn messy meeting recordings into structured notes, decisions, and follow-ups �
     <img src="https://img.shields.io/badge/Website-chusaubanh.github.io%2FMiTx-18181B?style=for-the-badge&logo=githubpages&logoColor=white" alt="Visit MiTx Website" />
   </a>
   <a href="https://github.com/chusaubanh/MiTx/releases/latest">
-    <img src="https://img.shields.io/badge/Download-MiTx%20v0.2.1%20(Windows)-2563EB?style=for-the-badge&logo=windows&logoColor=white" alt="Download MiTx for Windows" />
+    <img src="https://img.shields.io/badge/Download-MiTx%20v0.2.1-2563EB?style=for-the-badge&logo=github&logoColor=white" alt="Download MiTx" />
   </a>
 </p>
 
@@ -28,7 +28,7 @@ Turn messy meeting recordings into structured notes, decisions, and follow-ups �
 
 <br />
 
-<img src="docs/screenshots/meetings-light.png" alt="MiTx — Private Offline Meeting Notes & Transcription Desktop App for Windows" width="100%" />
+<img src="docs/screenshots/meetings-light.png" alt="MiTx — Private Offline Meeting Notes & Transcription Desktop App for Windows and macOS" width="100%" />
 
 </div>
 
@@ -38,7 +38,7 @@ Turn messy meeting recordings into structured notes, decisions, and follow-ups �
 
 Most meeting apps either upload private conversations to someone else's cloud, force you to wrestle with Python environments, or stop at a raw wall of text.
 
-**MiTx** is a complete, **local-first meeting productivity suite** compiled to a single lightweight Windows executable. Built for everyday, non-technical users — just drag a recording onto the window and get clean, searchable meeting minutes with one-click actions to read, copy, summarize with AI, and track every commitment.
+**MiTx** is a complete, **local-first meeting productivity suite** compiled to a lightweight native desktop app for **Windows & macOS**. Built for everyday, non-technical users — just drag a recording onto the window and get clean, searchable meeting minutes with one-click actions to read, copy, summarize with AI, and track every commitment.
 
 ### What MiTx Does — End to End
 
@@ -102,10 +102,13 @@ Pick the engine that matches your computer — **MiTx** runs both offline and sw
 
 ### Option 1: Download Portable Release (No Setup Required)
 
-1. Download **`MiTx-v0.2.1-windows-x64.zip`** from the [**Latest Releases page**](https://github.com/chusaubanh/MiTx/releases/latest).
-2. Make sure **FFmpeg** is available on your PC:
+1. Download **`MiTx-v0.2.1-windows-x64.zip`** from the [**Latest Releases page**](https://github.com/chusaubanh/MiTx/releases/latest) *(macOS users: see [`mitx/MACOS_AGENT_GUIDE.md`](mitx/MACOS_AGENT_GUIDE.md) to build natively)*.
+2. Make sure **FFmpeg** is available on your machine:
    ```powershell
+   # Windows
    winget install Gyan.FFmpeg
+   # macOS
+   brew install ffmpeg
    ```
 3. Unzip anywhere (for example `C:\Tools\MiTx\`) and double-click **`MiTx.exe`**.  
    MiTx automatically creates `Input/`, `Output/`, and `data/` right beside the executable — **100% portable**.
@@ -176,7 +179,7 @@ See [`mitx/MCP_AGENT_GUIDE.md`](mitx/MCP_AGENT_GUIDE.md) for the full agent prot
 
 ```text
 MiTx/
-├── .github/workflows/release.yml   # Automated Windows release builds & SHA256SUMS
+├── .github/workflows/release.yml   # Automated release builds & SHA256SUMS
 ├── docs/                           # GitHub Pages website (EN/VI) & border-free previews
 │   ├── index.html
 │   ├── styles.css
@@ -210,7 +213,7 @@ MiTx/
 Yes. MiTx defaults to **TinyASR Lite (`tinyasr-vi-int4`)**, a ~35 MB INT4 speech recognition model running in pure Rust on CPU. On a mid-range Intel i5-10400F, 30 seconds of audio transcribe in **~1.3 seconds**.
 
 **Does MiTx upload my meeting recordings to the cloud?**  
-No. All transcription, search, and storage happen locally on your Windows machine. The only network request MiTx makes on its own is downloading the TinyASR model files from Hugging Face the first time you run TinyASR Lite.
+No. All transcription, search, and storage happen locally on your computer. The only network request MiTx makes on its own is downloading the TinyASR model files from Hugging Face the first time you run TinyASR Lite.
 
 **Can I use MiTx with Claude Desktop, Cursor, or Antigravity?**  
 Yes. MiTx includes a built-in **MCP Server** with 12 tools. Open **Settings & AI → Step 2** to auto-configure detected clients in one click, or copy the prompt into any MCP-compatible assistant.
