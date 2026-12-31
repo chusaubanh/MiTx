@@ -6,10 +6,11 @@ use crate::i18n::Lang;
 use crate::mcp_installer::{self, AiClientTarget};
 use crate::storage::{action_radar, HubStore, RadarAlert};
 use crate::theme::{self, *};
+use crate::updater::{self, UpdateState};
 use eframe::egui::{self, Color32, CornerRadius, Key, Margin, RichText, Stroke, Vec2};
 use serde_json::{json, Value};
 use std::process::Command;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 #[derive(PartialEq, Clone, Copy)]
 pub enum Tab {
@@ -125,6 +126,7 @@ pub struct HubApp {
     palette_query: String,
     palette_focus_pending: bool,
     known_done_jobs: std::collections::HashSet<String>,
+    update_state: Arc<Mutex<UpdateState>>,
     toast: Option<(String, std::time::Instant)>,
 }
 
@@ -166,6 +168,9 @@ impl HubApp {
             Tab::Onboarding
         };
 
+        let is_fixtures = store.base_dir.to_string_lossy().contains("fixtures");
+        let update_state = Arc::new(Mutex::new(UpdateState::Idle));
+
         let mut app = Self {
             store,
             port,
@@ -196,6 +201,7 @@ impl HubApp {
             palette_query: String::new(),
             palette_focus_pending: false,
             known_done_jobs: std::collections::HashSet::new(),
+            update_state: Arc::clone(&update_state),
             toast: None,
         };
         app.refresh_all();
@@ -208,7 +214,38 @@ impl HubApp {
                 }
             }
         }
+        if !is_fixtures {
+            let st = Arc::clone(&update_state);
+            std::thread::spawn(move || {
+                if let Ok(Some(info)) = updater::check_latest_release() {
+                    *st.lock().unwrap() = UpdateState::Available(info);
+                }
+            });
+        }
         app
+    }
+
+    fn trigger_update_check(&self) {
+        let st = Arc::clone(&self.update_state);
+        *st.lock().unwrap() = UpdateState::Checking;
+        std::thread::spawn(move || match updater::check_latest_release() {
+            Ok(Some(info)) => *st.lock().unwrap() = UpdateState::Available(info),
+            Ok(None) => *st.lock().unwrap() = UpdateState::UpToDate,
+            Err(_) => *st.lock().unwrap() = UpdateState::Error,
+        });
+    }
+
+    fn trigger_update_download(&self, info: updater::ReleaseInfo) {
+        let st = Arc::clone(&self.update_state);
+        let msg = match self.lang {
+            Lang::En => format!("Downloading v{}…", info.version),
+            Lang::Vi => format!("Đang tải bản v{}…", info.version),
+        };
+        *st.lock().unwrap() = UpdateState::Downloading(msg);
+        std::thread::spawn(move || match updater::download_and_apply_update(&info) {
+            Ok(()) => *st.lock().unwrap() = UpdateState::ReadyToRestart,
+            Err(_) => *st.lock().unwrap() = UpdateState::Error,
+        });
     }
 
     fn open_meeting(&mut self, meeting_id: &str) {
@@ -520,9 +557,13 @@ impl HubApp {
                         ui.spacing_mut().item_spacing.y = 0.0;
                         ui.label(RichText::new("MiTx").size(16.0).strong().color(pal.ink));
                         ui.label(
-                            RichText::new(lang.t("Meeting Hub", "Sổ tay Cuộc họp"))
-                                .size(11.5)
-                                .color(pal.ink_muted),
+                            RichText::new(format!(
+                                "{} · v{}",
+                                lang.t("Meeting Hub", "Sổ tay Cuộc họp"),
+                                updater::CURRENT_VERSION
+                            ))
+                            .size(11.0)
+                            .color(pal.ink_muted),
                         );
                     });
                 });
@@ -620,6 +661,25 @@ impl HubApp {
                         ui.add_space(4.0);
                         pill(ui, lang.t("Demo Data", "Dữ liệu mẫu"), pal.warn, pal.warn_soft);
                     }
+
+                    let avail_ver = {
+                        let guard = self.update_state.lock().unwrap();
+                        if let UpdateState::Available(ref info) = *guard {
+                            Some(info.version.clone())
+                        } else {
+                            None
+                        }
+                    };
+                    if let Some(ver) = avail_ver {
+                        ui.add_space(4.0);
+                        let lbl = match lang {
+                            Lang::En => format!("Update v{ver}"),
+                            Lang::Vi => format!("Cập nhật v{ver}"),
+                        };
+                        if clickable_pill(ui, &lbl, pal.ink_on_accent, pal.accent).clicked() {
+                            self.tab = Tab::Onboarding;
+                        }
+                    }
                 });
             });
 
@@ -635,14 +695,131 @@ impl HubApp {
         let pal = self.pal;
         let lang = self.lang;
         let mut do_rescan = false;
+        let mut do_check_update = false;
         Self::page_header(ui, &pal, lang.t("Setup & AI Connection", "Cài đặt & Kết nối AI"), |ui| {
             if secondary_button(ui, &pal, lang.t("Rescan PC", "Kiểm tra lại máy")).clicked() {
                 do_rescan = true;
+            }
+            if secondary_button(ui, &pal, lang.t("Check updates", "Kiểm tra bản mới")).clicked() {
+                do_check_update = true;
             }
         });
         if do_rescan {
             self.hw = self.store.scan_hardware_now();
             self.notify(lang.t("Hardware rescanned", "Đã quét lại phần cứng"));
+        }
+        if do_check_update {
+            self.trigger_update_check();
+        }
+
+        let upd_snapshot = self.update_state.lock().unwrap().clone();
+        let mut start_download: Option<updater::ReleaseInfo> = None;
+        let mut open_release_url: Option<String> = None;
+        match upd_snapshot {
+            UpdateState::Idle => {}
+            UpdateState::Checking => {
+                subtle_card(ui, pal.bg_subtle, pal.border_subtle, |ui| {
+                    ui.label(
+                        RichText::new(lang.t(
+                            "Checking GitHub Releases for updates…",
+                            "Đang kiểm tra phiên bản mới trên GitHub…",
+                        ))
+                        .size(13.0)
+                        .color(pal.ink_secondary),
+                    );
+                });
+                ui.add_space(12.0);
+            }
+            UpdateState::UpToDate => {
+                subtle_card(ui, pal.ok_soft, pal.border_subtle, |ui| {
+                    ui.label(
+                        RichText::new(match lang {
+                            Lang::En => format!("You're on the latest version (v{}).", updater::CURRENT_VERSION),
+                            Lang::Vi => format!("Bạn đang dùng phiên bản mới nhất (v{}).", updater::CURRENT_VERSION),
+                        })
+                        .size(13.0)
+                        .strong()
+                        .color(pal.ok),
+                    );
+                });
+                ui.add_space(12.0);
+            }
+            UpdateState::Available(info) => {
+                subtle_card(ui, pal.accent_soft, pal.accent_border, |ui| {
+                    ui.horizontal_wrapped(|ui| {
+                        ui.label(
+                            RichText::new(match lang {
+                                Lang::En => format!(
+                                    "New version v{} is available (current: v{})",
+                                    info.version,
+                                    updater::CURRENT_VERSION
+                                ),
+                                Lang::Vi => format!(
+                                    "Đã có bản mới v{} (hiện tại: v{})",
+                                    info.version,
+                                    updater::CURRENT_VERSION
+                                ),
+                            })
+                            .size(13.5)
+                            .strong()
+                            .color(pal.ink),
+                        );
+                        if info.zip_url.is_some()
+                            && primary_button(
+                                ui,
+                                &pal,
+                                lang.t("Update & Restart", "Cập nhật & Khởi động lại"),
+                            )
+                            .clicked()
+                        {
+                            start_download = Some(info.clone());
+                        }
+                        if secondary_button(ui, &pal, lang.t("Release notes", "Xem thay đổi")).clicked() {
+                            open_release_url = Some(info.html_url.clone());
+                        }
+                    });
+                });
+                ui.add_space(12.0);
+            }
+            UpdateState::Downloading(msg) => {
+                subtle_card(ui, pal.accent_soft, pal.accent_border, |ui| {
+                    ui.label(RichText::new(msg).size(13.0).strong().color(pal.accent));
+                });
+                ui.add_space(12.0);
+            }
+            UpdateState::ReadyToRestart => {
+                subtle_card(ui, pal.ok_soft, pal.border_subtle, |ui| {
+                    ui.label(
+                        RichText::new(lang.t(
+                            "Update ready — restarting MiTx…",
+                            "Bản cập nhật đã sẵn sàng — đang khởi động lại MiTx…",
+                        ))
+                        .size(13.0)
+                        .strong()
+                        .color(pal.ok),
+                    );
+                });
+                ui.add_space(12.0);
+            }
+            UpdateState::Error => {
+                subtle_card(ui, pal.danger_soft, pal.border_subtle, |ui| {
+                    ui.label(
+                        RichText::new(lang.t(
+                            "Could not check or download updates. Please verify your internet connection.",
+                            "Chưa kiểm tra hoặc tải được bản cập nhật. Hãy kiểm tra kết nối mạng.",
+                        ))
+                        .size(13.0)
+                        .color(pal.danger),
+                    );
+                });
+                ui.add_space(12.0);
+            }
+        }
+        if let Some(info) = start_download {
+            self.trigger_update_download(info);
+        }
+        if let Some(url) = open_release_url {
+            updater::open_url_in_browser(&url);
         }
 
         let mcp_connected = self.cfg["mcp_connected"].as_bool().unwrap_or(false);
@@ -1953,6 +2130,10 @@ impl HubApp {
 impl eframe::App for HubApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         ctx.request_repaint_after(std::time::Duration::from_millis(1200));
+        if matches!(*self.update_state.lock().unwrap(), UpdateState::ReadyToRestart) {
+            ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+            return;
+        }
         self.cfg = self.store.get_config();
         self.jobs = self.store.list_jobs();
         let mut newly_done_name: Option<String> = None;

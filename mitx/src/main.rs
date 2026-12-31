@@ -10,6 +10,7 @@ mod mcp_installer;
 mod path_guard;
 mod storage;
 mod theme;
+mod updater;
 
 use crate::gui::{HubApp, Tab};
 use crate::mcp::handle_mcp;

@@ -54,7 +54,7 @@ pub fn handle_mcp(store: &Arc<HubStore>, req: &Value) -> Option<Value> {
                 "result": {
                     "protocolVersion": "2025-03-26",
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "transcrible-hub", "version": "0.2.0"},
+                    "serverInfo": {"name": "transcrible-hub", "version": env!("CARGO_PKG_VERSION")},
                     "instructions": MCP_INSTRUCTIONS
                 }
             })
